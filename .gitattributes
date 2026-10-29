@@ -1,0 +1,3 @@
+# Preserve forensic original-source bytes, including CRLF line endings.
+original_lingo/** -text
+historical_reference/cp70_native_binding_witness.csv -text
