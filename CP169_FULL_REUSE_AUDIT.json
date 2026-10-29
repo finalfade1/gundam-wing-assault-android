@@ -1,0 +1,462 @@
+{
+  "checkpoint": 169,
+  "audit_scope": "CP168 -> CP169 all inherited files, original DCR and Lingo sources; optionally whole CP93 Android source and CP93 full archive",
+  "findings": {
+    "cp168_inherited_files": {
+      "checked": 604,
+      "identical": 602,
+      "expected_changes": [
+        {
+          "file": "android_studio/app/src/main/assets/index.html",
+          "expected": "57f977bdf43dd5f9a93cf87845f1fd828d2cdef8d2b74e9d7c69ae655348e652",
+          "actual": "84034d11eb56f9fa4f2af2d44a1a94948821a13fc9d760369e7baa131cf97356"
+        },
+        {
+          "file": "android_studio/app/src/main/assets/original_combat_cp168_ui.js",
+          "expected": "4fca2e6292ea755ad390d17d307ffd842710a370e05fb7313c7f9f43cab11b91",
+          "actual": "bc0ab2e1ba402dae7c4f3c99a439a066f5ddaea2110615b7c610e27b3d72dad2"
+        }
+      ],
+      "unexpected_changes": 0
+    },
+    "original_dcr": {
+      "size": 459611,
+      "sha256": "7f2b439d1956b465016b62f6d95e083ed21dc322cb1b90ca3230e5ad9b7b63aa",
+      "byte_identical_to_cp167_cp168": true
+    },
+    "original_source": {
+      "original_decompiled_lingo_scripts": 38,
+      "original_bytecode_disassemblies": 38,
+      "handlers_in_38_files": 118,
+      "source_sha256_manifest": [
+        {
+          "path": "original_lingo/Internal/BehaviorScript 30.ls",
+          "sha256": "5bfdc73c45210ffbc9b3c800bdaa6d67d6ef63feb13d8b3eb8731a88b60a7a0c",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Internal/CastScript 133 - Explosions.ls",
+          "sha256": "3624e5eef33397a149bc02d14937aa9c38adcff4d41f255d4235bc4e00141e61",
+          "handlers": [
+            "mouseUp"
+          ]
+        },
+        {
+          "path": "original_lingo/Internal/CastScript 157 - TallgeeseLevitate.ls",
+          "sha256": "3624e5eef33397a149bc02d14937aa9c38adcff4d41f255d4235bc4e00141e61",
+          "handlers": [
+            "mouseUp"
+          ]
+        },
+        {
+          "path": "original_lingo/Internal/CastScript 82 - PilotName.ls",
+          "sha256": "3624e5eef33397a149bc02d14937aa9c38adcff4d41f255d4235bc4e00141e61",
+          "handlers": [
+            "mouseUp"
+          ]
+        },
+        {
+          "path": "original_lingo/Internal/CastScript 83 - WinnerTxt.ls",
+          "sha256": "3624e5eef33397a149bc02d14937aa9c38adcff4d41f255d4235bc4e00141e61",
+          "handlers": [
+            "mouseUp"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 10 - LoopOop.ls",
+          "sha256": "1508becc16b65d276b5a1e17f381788fae76d4ce2a4eba5d53ac2de7dd9a56f4",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 11 - LoopNOOop.ls",
+          "sha256": "1a1d61d810f8961ce445817eab2d02ab6e1c7660093f0fcef704d445b61173ea",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 12 - PlayScript.ls",
+          "sha256": "6d99bb1592045850a0f0ecc853910f3f19cf00941b4f0f9960f1c57479f31f34",
+          "handlers": [
+            "mouseUp"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 13 - Next frame Script.ls",
+          "sha256": "deeccf8d5e893960a6a46121fcb7dc461757d918410d4dea692df4eb28533f66",
+          "handlers": [
+            "mouseDown",
+            "mouseUp",
+            "mouseWithin",
+            "mouseLeave",
+            "endSprite"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 14 - WeaponSelecterScript.ls",
+          "sha256": "469200b2b5631bdeb3067131fdd2f42b2f0a2221318d9272ee744df8bebd5998",
+          "handlers": [
+            "new",
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 15 - WeaponButtonScript.ls",
+          "sha256": "03ffb4685673e81de25f7bfac364d1a9995d93b9e1a55ce9539125f0bd18f9f6",
+          "handlers": [
+            "new",
+            "mouseEnter",
+            "mouseLeave",
+            "doyourthing",
+            "mouseDown"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 16 - AttackScript.ls",
+          "sha256": "ce12230ada5e423db419d70c4e9db04a3bd44ae2708d20c1bcb22ca906f3c2e6",
+          "handlers": [
+            "new",
+            "exitFrame",
+            "timeit"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 17 - AttackButtonScript.ls",
+          "sha256": "369295d36cc548b9e70f6bbfee1d1a7cbf4657a3dec951df4a1d164ac6a0a124",
+          "handlers": [
+            "new",
+            "mouseEnter",
+            "mouseLeave",
+            "doyourthing",
+            "mouseDown"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 18 - Back to the grid Script.ls",
+          "sha256": "c10a74b09dbf417cf0a83802723dc40a4d69cd1737fac445ad8795eff49518b7",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 19 - Continue Fight script.ls",
+          "sha256": "2d54023e840d8b3aef1b7df3c67e6bcc8199a44464c9c9cc3c391ade807f5014",
+          "handlers": [
+            "new",
+            "exitFrame",
+            "mouseEnter",
+            "mouseLeave",
+            "mouseDown",
+            "BattleOver"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 2 - GundamScript.ls",
+          "sha256": "7bdb410d0f8d68883f4aabb364f7a9d97818e816db39420264413a5a0f9ce821",
+          "handlers": [
+            "new",
+            "doyourthing",
+            "mouseEnter",
+            "mouseLeave",
+            "CheckGrid",
+            "mouseDown",
+            "showPossible",
+            "HidePossible",
+            "startmoving",
+            "MOVEIT",
+            "Checkforbattle"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 20 - Showall.ls",
+          "sha256": "5c5e6151e606a2dac220f01d33ccebdbdfa75ab63a1b38c84afdb53579c7188f",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 21 - SoundOut.ls",
+          "sha256": "754850ab981ac7c62add45cdd0250c83c436e57e664dca0d411beaba470b2cab",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 22 - PlayGainScript.ls",
+          "sha256": "675b84114bd3321faf0562647a001a4aa9dfe078bb2dfe4c1f351dad65aa37eb",
+          "handlers": [
+            "mouseUp",
+            "mouseEnter",
+            "mouseLeave"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 23 - ConvertTopict.ls",
+          "sha256": "3a278472f25587cbda5b3e768917719fcd15c9f4d6830c2b91e4526850e93336",
+          "handlers": [
+            "new",
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 24 - Tie Tester.ls",
+          "sha256": "dbb94ba4beb89717de568a438763ed1fafa07f31c9481706341e22d6fd145124",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 25.ls",
+          "sha256": "c9b7234da441c0753b7dff04f87c646be0dbc4de9606d3ae9a13d31aaa6c4fc9",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 26.ls",
+          "sha256": "927e4542217aaeed39204850d52a3e35430ebda3b9b1aa468f6a44cd7122ed79",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 27 - HotContinueToFightScript.ls",
+          "sha256": "d0d01f34c2a70bdeaa4b317200c54c6e3e6f0f5de38a9141c498bd34eaf1c1f3",
+          "handlers": [
+            "mouseDown",
+            "mouseUp",
+            "mouseEnter",
+            "mouseLeave"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 28 - HotEndFightScript.ls",
+          "sha256": "500c81b321fb4508d8822c430757f622271fb1af0f87b5ae74a07f0fc3c1143d",
+          "handlers": [
+            "mouseDown",
+            "mouseUp",
+            "mouseEnter",
+            "mouseLeave"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 29 - LoadingLoop.ls",
+          "sha256": "00baed4d5c0d926a856b963e04c89330d39648dc217013ea070e8ac430362430",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 3 - BotScript.ls",
+          "sha256": "de6756f9aa3e94882365cb4a21413566a2b7c37279d2ae392cb2cbed63ca4ff7",
+          "handlers": [
+            "new",
+            "doyourthing",
+            "mouseEnter",
+            "mouseLeave",
+            "CheckGrid",
+            "startmoving",
+            "MOVEIT",
+            "Checkforbattle"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 30 - GuardBotScript.ls",
+          "sha256": "4ac7aa06a22a66bf3bb1faf07d99eb8bdb61ee9cdd301574c61967e421ddc7f3",
+          "handlers": [
+            "new",
+            "GuardGrids",
+            "DefineGridsToGuard",
+            "protect",
+            "BackToSpot",
+            "doyourthing",
+            "mouseEnter",
+            "mouseLeave",
+            "CheckGrid",
+            "startmoving",
+            "MOVEIT",
+            "Checkforbattle"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 4 - Grid Script.ls",
+          "sha256": "42aafb395c34ce3d3a31fb3180f333d76058aa4b0e3db0c70ce3b7525141ebc5",
+          "handlers": [
+            "new",
+            "mouseEnter",
+            "mouseLeave",
+            "mouseDown",
+            "mouseUp",
+            "doyourthing"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 5 - EarthScript.ls",
+          "sha256": "30a49c8346983b95d4a023535f601fbda5a4e93eac6f8cbecb0ae023e2fe5432",
+          "handlers": [
+            "new",
+            "doyourthing"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 50 - LoopOop.ls",
+          "sha256": "7ef2b5551da2eb20c030b28df31f20fe14a1986857c38742f28a14b1dd2740c1",
+          "handlers": [
+            "exitFrame"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 51 - botstratagy (throw me).ls",
+          "sha256": "e00e1ecbe7cb09c29d81d1e7cc29f7527ec1d3e701a86bdacd24cace8cdbd28a",
+          "handlers": [
+            "new",
+            "mouseDown",
+            "gotoit"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 52 - grid stratagy Script (throw).ls",
+          "sha256": "3bd990fb32f79734843d64898bd5e2c435561afc9462844e0ba7e3051701ad8d",
+          "handlers": [
+            "new",
+            "mouseDown"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 6 - StationScript.ls",
+          "sha256": "30a49c8346983b95d4a023535f601fbda5a4e93eac6f8cbecb0ae023e2fe5432",
+          "handlers": [
+            "new",
+            "doyourthing"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 7 - BATTLEINIT.ls",
+          "sha256": "4befe804cb395a3d077bcd5161c712134b91c631b2e5f96c8518f86025ce0fc5",
+          "handlers": [
+            "new"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 8 - WeaponInit.ls",
+          "sha256": "72beb937f0dd0ebe3fb5edba3561e14d13dd8bb04baa3b91dca4909345c0f8dd",
+          "handlers": [
+            "new"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/BehaviorScript 9 - Static Flash.ls",
+          "sha256": "a9e36e252f78e4c1857fd2d093a29f63dd718864b4685ab2431ea87376d2a098",
+          "handlers": [
+            "new"
+          ]
+        },
+        {
+          "path": "original_lingo/Scripts/MovieScript 1 - Start Script.ls",
+          "sha256": "b17327a77c7fe4771f457e5f2b919863e880706e0b84a14ba379bc4be1bab002",
+          "handlers": [
+            "prepareMovie",
+            "isShocked",
+            "streamStatus",
+            "startMovie",
+            "startit",
+            "stopMovie",
+            "showAll",
+            "FindGrid",
+            "Battle",
+            "FindWinner",
+            "Ozmove",
+            "GuardStation",
+            "ReturnGuards",
+            "RandomGuardMove"
+          ]
+        }
+      ],
+      "scripts_executable_as_original_Director_source": false
+    },
+    "regression_suites": [
+      {
+        "test": "tests/verify_cp167.js",
+        "exit_code": 0,
+        "stdout": "PASS CP167: preserved original source hashes, all seven exact Lingo strategies, roster, armor, AI/grid offsets and runtime source order.",
+        "stderr": ""
+      },
+      {
+        "test": "tests/verify_cp168.js",
+        "exit_code": 0,
+        "stdout": "PASS CP168: 702 independent checks, 27 weapon/stance cases, 55 pilot/enemy mappings, 6 native artwork overrides, kill/draw/timeout and no-mutation regressions.",
+        "stderr": ""
+      },
+      {
+        "test": "tests/verify_cp169.js",
+        "exit_code": 0,
+        "stdout": "{\n  \"checkpoint\": 169,\n  \"status\": \"PASS\",\n  \"checks\": 34,\n  \"score\": {\n    \"original_score_frames\": 363,\n    \"total_saved_layers\": 4439,\n    \"members\": 79\n  },\n  \"original_actor_script_does_not_execute_director_stage\": true,\n  \"case_fold_collision\": \"Laser / LASER -- member binding blocked until cast library precedence established\"\n}",
+        "stderr": ""
+      }
+    ],
+    "integration": {
+      "previous_CP93_Android_project_retained": true,
+      "previous_CP85_damage_model_reused": true,
+      "previous_CP86_grid_CP87_AI_CP88_scheduler_retained": true,
+      "previous_CP89_90_audio_CP91_92_session_retained": true,
+      "previous_CP93_journal_retained": true,
+      "CP168_original_combat_engine_retained": true,
+      "CP169_stage_projection_isolated_from_game_state": true,
+      "on_device_APK_build": false
+    },
+    "cp93_android_source_archive": {
+      "zip_crc_pass": true,
+      "original_files": 510,
+      "byte_identical_in_cp169": 505,
+      "preserved_but_intentionally_modified": [
+        "app/src/main/assets/ai87.js",
+        "app/src/main/assets/battle85_data.js",
+        "app/src/main/assets/grid86.js",
+        "app/src/main/assets/index.html",
+        "app/src/main/assets/strategy86_data.js"
+      ],
+      "missing": []
+    },
+    "cp93_full_research_archive": {
+      "zip_crc_pass": true,
+      "file_count": 10371,
+      "source_results_75_83_87_still_retrievable": 30,
+      "examples": [
+        "checkpoint93/results75/BITD_REFERENCE_METADATA_CP46.json",
+        "checkpoint93/results75/CAST_001_NATIVE_INDICES_NOT_COLORS.png",
+        "checkpoint93/results75/CAST_002_NATIVE_INDICES_NOT_COLORS.png",
+        "checkpoint93/results75/CAST_058_NATIVE_INDICES_NOT_COLORS.png",
+        "checkpoint93/results75/CAST_059_NATIVE_INDICES_NOT_COLORS.png",
+        "checkpoint93/results75/CAST_060_NATIVE_INDICES_NOT_COLORS.png",
+        "checkpoint93/results75/CAST_061_NATIVE_INDICES_NOT_COLORS.png",
+        "checkpoint93/results75/CAST_062_NATIVE_INDICES_NOT_COLORS.png",
+        "checkpoint93/results75/FRAME_001_NATIVE_LAYOUT_ONLY.png",
+        "checkpoint93/results75/FRAME_089_NATIVE_LAYOUT_ONLY.png",
+        "checkpoint93/results75/FRAME_117_NATIVE_LAYOUT_ONLY.png",
+        "checkpoint93/results75/FRAME_149_NATIVE_LAYOUT_ONLY.png",
+        "checkpoint93/results75/INDEX_ONLY_CONTACT_DIAGNOSTIC.jpg",
+        "checkpoint93/results75/NATIVE_BITD_HASH_REVALIDATION.json",
+        "checkpoint93/results75/ORIGINAL_FRAME_LAYER_ASSIGNMENTS.csv",
+        "checkpoint93/results75/PALETTE_TIMELINE_AND_INK_FLAGS.json",
+        "checkpoint93/results83/CP83_363_FRAME_SOURCE_COMPOSITION_RECIPES.json",
+        "checkpoint93/results83/CP83_ALL_511_NESTED_FILM_SOURCE_SPRITES.json"
+      ],
+      "external_archive_not_duplicated_in_cp169_zip": true
+    },
+    "critical_unresolved": [
+      "The original editable Macromedia Director project was NOT recovered: decompiled Lingo != original authoring source.",
+      "363 score frames are saved authoring data, not verified runtime presentation timing.",
+      "4,439 saved sprite score entries are not verified RGB screen output; native palette and ink mapping remain unresolved.",
+      "Case-insensitive LASER name resolves to more than one cast ID in saved source score: require contextual cast-library resolution.",
+      "CP168 original combat logic is a research handler harness, not yet wired into CP93 live game input/rendering.",
+      "Director 7 go() event continuation and sprite behavior lifetimes remain unverified.",
+      "No real Android APK was compiled and no Razr Fold on-device test has been executed."
+    ]
+  },
+  "warnings": [],
+  "status": "PASS_REUSE_AUDIT_WITH_OPEN_FIDELITY_GATES"
+}

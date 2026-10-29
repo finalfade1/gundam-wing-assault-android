@@ -1,0 +1,323 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Wing Assault — Checkpoint 92 Android Readiness and Atomic Playtest</title><style>
+:root{font:14px/1.4 system-ui,sans-serif;color:#e8eff7;background:#0a1422}*{box-sizing:border-box}body{margin:0;min-height:100dvh}header{padding:13px 18px;border-bottom:1px solid #274057;background:#101e31}header h1{font-size:1.05rem;margin:0;font-weight:650}header p{margin:3px 0 0;color:#b1c6d7;font-size:0.8rem}.status{border-bottom:1px solid #364a5e;background:#322716;padding:8px 18px;color:#ffd69c;font-size:.83rem}.layout{display:grid;grid-template-columns:minmax(330px,1.35fr) minmax(295px,1fr);gap:18px;padding:16px;max-width:1350px;margin:auto}.stagebox{padding:13px;border:1px solid #2e4b68;border-radius:12px;background:#0d1b2d}.stage{position:relative;margin:auto;max-width:864px}canvas{display:block;max-width:100%;width:100%;image-rendering:pixelated;background:#192b40;border:1px solid #46627a;aspect-ratio:432/330}.stage-note{color:#acc4d5;font-size:.8rem;margin:8px 2px}.pane{background:#111f31;border:1px solid #2c425a;border-radius:11px;padding:14px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.span2{grid-column:span 2}label{display:block;color:#bacddd;font-size:.8rem;margin:0 0 4px}button,select,input[type=number]{border:1px solid #4b6883;border-radius:7px;background:#1b324c;color:#f0f7ff;padding:8px;min-height:36px;font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #f4bd6a}input[type=range]{width:100%;accent-color:#e7b260}select{width:100%}.quick{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.quick button{font-size:.78rem;padding:5px 9px;min-height:28px}.toggle{display:flex;align-items:center;gap:8px;padding:4px 0}.toggle label{margin:0}input[type=checkbox]{accent-color:#f0b86d}h2{font-size:.9rem;margin:15px 0 10px}.metric{display:flex;justify-content:space-between;gap:10px;color:#d1dce6;border-bottom:1px solid #2b4055;padding:4px 0}.metric strong{color:#f8c786}#layers{font:12px/1.45 ui-monospace,monospace;max-height:245px;overflow-y:auto;border:1px solid #2f4760;border-radius:6px;padding:7px;background:#081625;white-space:pre-wrap}.foot{font-size:.78rem;color:#bdcada;padding:3px 16px 20px}.amber{color:#f5c280}@media(max-width:800px){.layout{grid-template-columns:1fr;padding:8px;gap:8px}.pane{padding:11px}.stagebox{padding:9px}header{padding:10px}}@media (min-aspect-ratio:2/1) and (max-width:900px){.layout{grid-template-columns:1.25fr .9fr}}
+.blocked85{color:#ffb3a5}.info85{color:#b5e6c1}#stage{touch-action:none} #bindingSlot85{width:100%} #scriptProof85{display:block;font-size:10px;color:#99b5c6}
+#gridStage86{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:none;z-index:4;image-rendering:pixelated;background:#051425}
+#gridTrace86{font:11px/1.5 ui-monospace,monospace;background:#081625;color:#e5eef7;min-height:85px;max-height:185px;overflow:auto;white-space:pre-wrap;padding:9px;border:1px solid #29425a}
+#gridControls86 .controls{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+#device92{margin-top:10px}#deviceResult92{max-height:260px;overflow:auto;white-space:pre-wrap;font:11px/1.5 ui-monospace,monospace}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+</style></head><body><header><h1>GUNDAM WING ASSAULT <span class="amber">· SOURCE PORT LAB CP177 (DIAGNOSTIC)</span></h1><p>Offline experimental compositor • 363 saved score frames • verified source bitmap bytes</p></header><div class="status" role="status">DIAGNOSTIC ONLY — not a playable game, authenticated Director 7 capture, or final Android graphics. Frames are saved score states, not gameplay timing.</div><main class="layout"><section class="stagebox"><div class="stage"><canvas id="stage" width="432" height="330" aria-label="Source bitmap compositing candidate"></canvas><canvas id="gridStage86" width="432" height="330" aria-label="Source-derived manual grid gameplay model"></canvas></div><div class="stage-note">Indexed art = numeric grayscale bytes. Amber = unverified layer. Native RGB, masks, registration and film compositions are <strong>conditional screen models</strong>.</div><div class="quick" id="quick"><button data-f="1">Intro</button><button data-f="89">Grid</button><button data-f="112">Grid detail</button><button data-f="117">Combat</button><button data-f="149">Result</button><button data-f="176">Bot win</button><button data-f="266">Gundam win</button><button data-f="348">Terminal</button></div><div id="metrics"></div><button id="shot">Save diagnostic PNG</button></section><section class="pane"><div class="controls"><div class="span2"><label for="frame">Saved score frame: <strong id="fval">1</strong> / 363</label><input id="frame" type="range" min="1" max="363" value="1"></div><button id="prev">◀ Previous</button><button id="next">Next ▶</button><button id="play" class="span2">Play saved states (4 Hz — NOT game timing)</button><div><label for="key">8-bit transparency key hypothesis</label><select id="key"><option value="0">Source index 0</option><option value="255">Source index 255</option></select></div><div><label for="geo">Size mismatch behavior</label><select id="geo"><option value="block">Fail closed (default)</option><option value="native">Crop/native registration hypothesis</option><option value="scale">Proportional scaling hypothesis</option></select></div><div class="span2"><label for="film">Manual film-loop subframe: <strong id="filmval">1</strong></label><input id="film" type="range" min="1" max="85" value="1"></div><div class="span2"><label for="swf">Manual explosion SWF phase: <strong id="swfval">1</strong> / 25</label><input id="swf" type="range" min="1" max="25" value="1"></div><div class="span2"><div class="toggle"><input id="uncertainty" type="checkbox" checked><label for="uncertainty">Show unresolved layers in amber</label></div><div class="toggle"><input id="masks" type="checkbox" checked><label for="masks">Use conditional transparency models</label></div><div class="toggle"><input id="nested" type="checkbox" checked><label for="nested">Include recovered nested film children</label></div><div class="toggle"><input id="swfeffect" type="checkbox" checked><label for="swfeffect">Show source-vector explosion diagnostics when present</label></div></div></div><h2>Original source layers for this score frame</h2><div id="layers" aria-live="polite"></div><p style="font-size:.79rem;color:#a8c3d6">Use arrow keys to step saved frames. All files run offline, including in the Android WebView reference project. No network or external asset requests.</p></section><section class="pane" style="grid-column:1/-1" id="sourceActions85">
+<h2>Original Lingo mouse-event bridge · manual source simulation</h2>
+<p class="stage-note">Tap the original clickable art in the stage, or select an exact native sprite binding. This executes <strong>only recovered whitelisted handler operations</strong>. Unknown gameplay logic stops with a BLOCKED trace; this is not Director gameplay.</p>
+<div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+<div><label for="bindingSlot85">Bound sprite <span id="bindingsCount85"></span></label><select id="bindingSlot85"></select><small id="scriptProof85"></small></div>
+<div><label for="botChoice85">Mock random(3) bot weapon (optional)</label><select id="botChoice85"><option value="">No mock · block</option><option value="LASER">LASER (mock)</option><option value="SWORD">SWORD (mock)</option><option value="GUN">GUN (mock)</option></select></div>
+<button id="dispatchDown85">Dispatch original mouseDown candidate</button><button id="dispatchUp85">Dispatch original mouseUp candidate</button><button id="manualPulse85">Step one source exitFrame candidate</button><button id="exportTrace85">Export event-trace JSON</button></div>
+<p id="eventNotice85" class="info85" role="status">No event submitted.</p>
+<pre id="trace85" aria-live="polite" style="white-space:pre-wrap;font:11px/1.55 ui-monospace,monospace;background:#081625;border:1px solid #39546f;padding:9px;max-height:240px;overflow:auto"></pre>
+<p class="stage-note">Known source calls include go(next frame), go(grid), go(WeaponSelect), hover blend, and attack timer. Unimplemented Battle(), movement, navigation resumption and sound are never silently approximated. Screenshot and visual toggles remain diagnostic.</p>
+</section><section class="pane" style="grid-column:1/-1" id="battleSandbox85">
+<h2>Original FindWinner formula · isolated combat sandbox</h2>
+<p class="stage-note">The 16 original unit names and starting armor values are decoded from MovieScript <code>startit</code>. Set a hypothetical battle pairing and weapon/stance inputs. This panel calculates <strong>source-defined point changes only</strong>, without claiming the game selected these units or applied its sprite effects.</p>
+<div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(165px,1fr))">
+<div><label for="actor85">Original player roster index</label><select id="actor85"></select></div>
+<div><label for="opponent85">Original bot roster index</label><select id="opponent85"></select></div>
+<div><label for="playerWeapon85">Gundam weapon</label><select id="playerWeapon85"><option value="">Use event-bridge state</option><option value="LASER">LASER (manual)</option><option value="SWORD">SWORD (manual)</option><option value="GUN">GUN (manual)</option></select></div>
+<div><label for="opponentWeapon85">Bot weapon</label><select id="opponentWeapon85"><option value="">Use event-bridge state</option><option value="LASER">LASER (manual)</option><option value="SWORD">SWORD (manual)</option><option value="GUN">GUN (manual)</option></select></div>
+<div><label for="battleAttack85">Gundam attack choice</label><select id="battleAttack85"><option value="">Use event-bridge state</option><option value="ATTACK">ATTACK (manual)</option><option value="DEFEND">DEFEND (manual)</option><option value="NONE">NONE (manual)</option></select></div>
+<button id="initState85">Initialize LOCAL startit armor values</button>
+<button id="calculateBattle85">Calculate recovered combat formula</button>
+<button id="commitBattle85">Commit damage to LOCAL model only</button></div>
+<pre id="battleResult85" aria-live="polite" style="white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace;background:#081625;border:1px solid #39546f;padding:9px;min-height:65px">Select both weapons and ATTACK/DEFEND/NONE before calculating. No saved game state changes without explicit local initialization and commit.</pre>
+</section><section class="pane" style="grid-column:1/-1" id="gridControls86">
+<h2>Checkpoint 86 · Original-source grid/movement/combat state machine</h2>
+<p class="stage-note">A playable-input <strong>research model</strong>, not Director 7 runtime emulation. Native startit roster and grid positions, PossibleL offsets, GundamScript/BotScript MOVEIT interpolation, and FindWinner arithmetic. Grid stage uses verified bitmap bytes with provisional displayed colors. No automatic AI, frame scheduler, or fabricated battle transition.</p>
+<div class="controls">
+<button id="gridActivate86">Show grid simulation</button><div><label>Current phase</label><strong id="gridTurn86">Gundam</strong></div>
+<div><label for="gridActor86">Choose Gundam</label><select id="gridActor86"></select></div><button id="gridSelect86">Select player unit</button>
+<div><label for="gridDest86">Legal move destination</label><select id="gridDest86"></select></div><button id="gridMove86">Begin source move</button>
+<button id="gridTick86">MOVEIT one manual tick</button><button id="gridFinish86">Finish movement (manual batch)</button>
+<div><label for="gridBot86">Bot (explicit manual action only)</label><select id="gridBot86"></select></div><div><label for="gridBotDest86">Bot destination (test override)</label><select id="gridBotDest86"></select></div>
+<button id="gridBotMove86">Manually move bot (AI NOT simulated)</button><button id="gridResumePlayer86">Force player phase (TEST ONLY)</button><button id="gridResumeBot86">Force bot phase (TEST ONLY)</button>
+</div><p id="gridEncounter86" class="stage-note">No pending combat</p>
+<div class="controls">
+<div><label for="gridPlayerWeapon86">Gundam weapon</label><select id="gridPlayerWeapon86"><option>LASER</option><option>SWORD</option><option>GUN</option></select></div>
+<div><label for="gridBotWeapon86">Bot weapon (manual mock of random)</label><select id="gridBotWeapon86"><option>SWORD</option><option>LASER</option><option>GUN</option></select></div>
+<div><label for="gridStance86">Gundam stance</label><select id="gridStance86"><option>ATTACK</option><option>DEFEND</option><option>NONE</option></select></div>
+<button id="gridPreview86">Preview encounter damage</button><button id="gridCommit86">Apply armor in LOCAL model only</button>
+</div>
+<h2>Recovered bot strategy data · guarded, preview only</h2><div class="controls"><div><label for="gridStrategy86">Original startit table</label><select id="gridStrategy86"><option value="1">Strategy 1</option><option value="2">Strategy 2</option><option value="3">Strategy 3</option><option value="4">Strategy 4</option><option value="5">Strategy 5</option><option value="6">Strategy 6</option><option value="7">Strategy 7</option></select></div><button id="gridStrategyNext86">Inspect next source pair</button><button id="gridTraceExport86">Export full grid event trace</button></div>
+<p id="gridStrategyProof86" class="stage-note"></p><p id="gridStatus86" class="info85" role="status">Original-source movement research model initialized.</p><pre id="gridTrace86"></pre>
+</section><section class="pane" style="grid-column:1/-1" id="aiControls87">
+<h2>Checkpoint 87 · Source-ordered AI / battle-continuation bridge</h2>
+<p class="stage-note">Ozmove → GuardStation → ReturnGuards / Stratagy / RandomGuardMove. Original choices <strong>must be supplied explicitly</strong>; no guessed RNG or automatic Director scheduling. This bridge uses Checkpoint 86's actual grid state.</p>
+<div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(185px,1fr))">
+<div><label for="aiStrategy87">Original startit random(7) result</label><input id="aiStrategy87" type="number" min="1" max="7" placeholder="1–7, required"></div>
+<button id="aiSelectStrategy87">Set source strategy (once)</button>
+<div><label for="aiGuardDraw87">GuardStation random draw (only if threatened)</label><input id="aiGuardDraw87" type="number" min="1" max="3" placeholder="Leave blank if not needed"></div>
+<div><label for="aiFallbackDraw87">RandomGuardMove draw (only if exhausted)</label><input id="aiFallbackDraw87" type="number" min="1" max="3" placeholder="Leave blank if not needed"></div>
+<button id="aiDecide87">Compute next Ozmove candidate</button>
+<button id="aiCommit87">Apply exact candidate to test grid</button>
+<button id="aiFinish87">Finish bot MOVEIT manually</button>
+<button id="aiCancel87">Clear candidate without acting</button>
+</div><p id="aiCycle87" class="stage-note">Source strategy cycle not selected</p>
+<pre id="aiStatus87" style="white-space:pre-wrap;max-height:290px;overflow:auto;font:12px ui-monospace,monospace"></pre>
+<h2>Post-battle continuation · evidence-only plan</h2>
+<div class="controls"><div><label for="aiAssumedTurn87">Hypothetical gTurn at script entry</label><select id="aiAssumedTurn87"><option value="-1">Bot (−1)</option><option value="1">Gundam (+1)</option></select></div><button id="aiPlan87">Inspect Back to Grid source operations</button><button id="aiCheckbox87">Inspect Checkbox3 continuation</button><button id="aiExport87">Export complete source AI trace</button></div>
+<pre id="aiPostBattle87" style="white-space:pre-wrap;max-height:260px;overflow:auto;font:12px ui-monospace,monospace">No combat continuation inspected. Plans are not executed.</pre>
+<h2>Last 18 source decision records</h2><pre id="aiTrace87" style="white-space:pre-wrap;max-height:210px;overflow:auto;font:11px ui-monospace,monospace"></pre>
+</section>
+<section class="pane" id="schedulerControls88" style="grid-column:1/-1">
+<h2>Checkpoint 88 · Bounded turn coordinator (research model)</h2>
+<p class="stage-note">Original roster/movement, strategy order and combat arithmetic are source-derived. This controller <strong>automatically steps only the existing model</strong>, not the original Director clock. It pauses for player input, source RNG choices, battles, unsafe moves, and every unverified navigation/continuation boundary. <strong>No historical autoplay claim.</strong></p>
+<strong id="schedPhase88" aria-live="polite">Research scheduler ready</strong>
+<div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+<div><label for="schedStart88">Startit random(7) draw, 1–7</label><input id="schedStart88" type="number" min="1" max="7" placeholder="Required once"></div><button id="schedStrategy88">Choose original strategy</button>
+<div><label for="schedActor88">Select original Gundam</label><select id="schedActor88"></select></div><div><label for="schedDest88">Source-valid destination</label><select id="schedDest88"></select></div>
+<button id="schedRefresh88">Refresh player cells</button><button id="schedPlayer88">Dispatch player move</button>
+<div><label for="schedGuard88">Guard draw if required</label><input id="schedGuard88" type="number" min="1" max="3" placeholder="Explicit draw"></div><div><label for="schedFallback88">Fallback draw if required</label><input id="schedFallback88" type="number" min="1" max="3" placeholder="Explicit draw"></div>
+<button id="schedStep88">Run one model event</button><button id="schedRun88">Run until next safety boundary (≤100 steps)</button>
+</div><h2>Source battle handoff</h2><div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+<div><label for="schedGunWeapon88">Gundam weapon</label><select id="schedGunWeapon88"><option>LASER</option><option>GUN</option><option>SWORD</option></select></div><div><label for="schedBotWeapon88">Bot weapon (explicit mock of RNG)</label><select id="schedBotWeapon88"><option>SWORD</option><option>GUN</option><option>LASER</option></select></div>
+<div><label for="schedStance88">Player stance</label><select id="schedStance88"><option>ATTACK</option><option>DEFEND</option><option>NONE</option></select></div>
+<div><label for="schedSourceTurn88">Assumed gTurn at Back to Grid entry</label><select id="schedSourceTurn88"><option value="">Required hypothesis</option><option value="-1">Bot −1</option><option value="1">Gundam +1</option></select></div>
+<button id="schedBattle88">Commit source damage; pause at go(GridPlay)</button>
+</div><h2>Provisional continuation · explicit opt-in only</h2>
+<p class="stage-note">The original exitFrame issues <code>go("GridPlay")</code> before later calls. Continuing assumes those calls remain reachable. If approved, use recovered MOVEIT for surviving-mover retreat; choose the next turn explicitly. This is a <strong>hypothesis branch</strong>, never certified original execution.</p>
+<div class="controls"><div><label for="schedResumeTurn88">Assumed next gTurn</label><select id="schedResumeTurn88"><option value="">Required hypothesis</option><option value="1">Gundam +1</option><option value="-1">Bot −1</option></select></div><label class="toggle"><input type="checkbox" id="schedApprove88">I understand this executes an unverified continuation hypothesis</label><button id="schedAccept88">Apply conditional continuation</button><button id="schedDownload88">Download event and evidence trace</button></div>
+<pre id="schedOutput88" role="status" aria-live="polite" style="font:12px ui-monospace,monospace;white-space:pre-wrap;max-height:250px;overflow:auto"></pre><pre id="schedTrace88" style="font:11px ui-monospace,monospace;white-space:pre-wrap;max-height:150px;overflow:auto"></pre>
+</section><section class="pane" id="audioControls89" style="grid-column:1/-1"><h2>Checkpoint 89 · Original 1990s Mac sound recovery (audio research)</h2><p class="stage-note">All 11 original <code>snd</code> resources decoded to lossless 22,050 Hz mono 8-bit WAV. One central playback manager replaces audio on a channel rather than playing duplicates. Sound playback is <strong>opt-in and gesture-gated</strong>. Timing, looping, volume mixing, and the original Director scheduler have not been certified. The 3.566s native <code>gundam_fight_loop</code> can be loop-tested manually to investigate previous stutter.</p><div class="controls"><label class="toggle"><input type="checkbox" id="sndEnabled89">Enable local audio playback</label><div><label for="sndName89">Native source sound</label><select id="sndName89"></select></div><label class="toggle"><input type="checkbox" id="sndLoop89">Loop playback (diagnostic only)</label><button id="sndPlay89">Play selected native sound</button><button id="sndStop89">Stop all source sounds</button><button id="sndExport90">Export sound/event trace</button></div><p id="sndStatus89" role="status">Audio disabled until explicitly enabled.</p><pre id="sndTrace89" style="font:11px ui-monospace,monospace;white-space:pre-wrap;max-height:150px;overflow:auto"></pre></section></main><div class="foot">Source DCR is preserved unchanged. This is a rendering research harness, not a recompilation of executable Lingo gameplay. The rendering assumptions can be altered without changing the original assets.</div><section class="pane" style="grid-column:1/-1" id="cp168SourceExecution">
+<h2>CP168 · Original Lingo battle handlers compiled for Android JavaScript</h2>
+<p class="stage-note">This executes verified recovered Lingo handler rules, while reusing the CP85/CP167 original <code>FindWinner</code> calculator. Visual sprites, audio, Director clocks and frame navigation remain unexecuted and are reported as <strong>ordered effects requiring integration</strong>. No fictional combat animations or hidden random-number seed.</p>
+<div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+<div><label for="cp168Player">Original player sprite</label><select id="cp168Player"></select></div>
+<div><label for="cp168Bot">Original enemy sprite</label><select id="cp168Bot"></select></div>
+<div><label for="cp168Weapon">Source weapon cast name</label><select id="cp168Weapon"><option>LASER</option><option>SWORD</option><option>GUN</option></select></div>
+<div><label for="cp168Roll">Manual Director random(3) outcome (1–3)</label><select id="cp168Roll"><option value="1">1 · LASER</option><option value="2">2 · SWORD</option><option value="3">3 · GUN</option></select></div>
+<div><label for="cp168Attack">Source attack member</label><select id="cp168Attack"><option>ATTACK</option><option>DEFEND</option></select></div>
+<button id="cp168Begin">1 · BATTLEINIT.new</button>
+<button id="cp168Select">2 · WeaponButtonScript.mouseDown</button>
+<button id="cp168Tie">3a · Tie Tester.exitFrame</button>
+<button id="cp168AttackNew">3b · AttackScript.new (non-tie)</button>
+<button id="cp168AttackClick">4a · AttackButtonScript.mouseDown</button>
+<button id="cp168Timeout">4b · Manual timeout (21 events)</button>
+<button id="cp168GridPlan">5 · Source GridPlay continuation plan</button>
+<button id="cp168Continue">5b · Original Checkbox3 end-fight choice</button>
+<button id="cp168Trace">Inspect complete source-state and effects</button>
+<button id="cp168Reset">Reset original combat handler model</button>
+</div>
+<p id="cp168State" role="status">Source handler phase: IDLE</p>
+<pre id="cp168Output" aria-live="polite" style="white-space:pre-wrap;overflow:auto;max-height:460px;font:11px/1.5 ui-monospace,monospace;background:#081625;border:1px solid #39546f;padding:10px">Initialize a battle to run the original Lingo handlers.</pre>
+<p class="stage-note">Research harness only. Click paths are explicit because the original Director 7 event scheduler is not yet verified. This section does not modify the existing CP93 game, saved sessions, or playback status.</p>
+</section><script src="data.js"></script><script src="engine.js"></script><script src="ui.js"></script><script src="behavior85_data.js"></script><script src="behavior85.js"></script><script src="ui85.js"></script><script src="compiled_source_cp167.js"></script><script src="battle85_data.js"></script><script src="battle85.js"></script><script src="battle85_ui.js"></script><script src="combat_rules_cp168.js"></script><script src="original_combat_cp168.js"></script><script src="original_combat_cp168_ui.js"></script><script src="strategy86_data.js"></script><script src="grid86.js"></script><script src="ui86.js"></script><script src="ai87.js"></script><script src="continuation87.js"></script><script src="ui87.js"></script><script src="scheduler88.js"></script><script src="session91.js"></script><script src="scheduler92.js"></script><script src="ui88.js"></script><script src="native_audio89_data.js"></script><script src="native_pcm90_data.js"></script><script src="audio90.js"></script><script src="ui89.js"></script><script src="playtest90.js"></script><script src="session91_ui.js"></script><script src="device92.js"></script><script src="journal93.js"></script><script src="journal93_ui.js"></script><section class="pane" id="cp169SourceProjection" style="grid-column:1/-1">
+<h2>CP169 · Original stage-command projection (audited, no shortcuts)</h2>
+<p class="stage-note">Uses original 363-frame source score and CP168 recovered Lingo commands to show exactly which stage effects can be matched to unique native cast resources. Never executes navigation, sound, original Lingo scheduler, original ink/palette, or game state. An unresolved operation blocks further preview actions; the original CP84 canvas and all CP93 model states remain unchanged.</p>
+<div class="controls"><label>Recorded native score frame <input id="cp169Frame" type="number" min="1" max="363" value="114"></label><button id="cp169Project">Inspect latest CP168 handler effects</button><button id="cp169BoundLaser">Select LASER via original frame 114 channel 30 script</button><button id="cp169BoundAttack">Choose ATTACK via original frame 130 channel 31 script</button></div>
+<canvas id="cp169Stage" width="432" height="330" aria-label="CP169 source effect projection summary, not a gameplay screenshot" style="width:100%;max-width:432px;image-rendering:pixelated;border:1px solid #53758e"></canvas>
+<pre id="cp169Projection" style="white-space:pre-wrap;max-height:300px;overflow:auto;font:12px ui-monospace,monospace" aria-live="polite">Awaiting manual CP168 source-handler execution.</pre>
+</section><script src="source_stage_bridge_cp169.js"></script><script src="original_event_binding_cp169.js"></script><script src="source_stage_bridge_cp169_ui.js"></script><section class="pane" id="cp170SourceEncounter" style="grid-column:1/-1">
+<h2>CP170 · Source-verified grid → battle handoff (experimental, not the game runtime)</h2>
+<p class="stage-note">Reuses the <strong>existing</strong> CP86 legal grid movement and CP168 original Lingo combat handlers. Move Gundams using the grid lab until an enemy collision is pending. The result can then be applied <strong>once</strong> after exact armor and actor verification. Director event clocks, original <code>go()</code>, palette, sound and fight animations still require separate verification.</p>
+<div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+<div><label for="cp170SourceTurn">Original gTurn (explicit research input)</label><select id="cp170SourceTurn"><option value="1">1 · Gundam</option><option value="-1">-1 · Enemy</option></select></div>
+<div><label for="cp170WeaponChannel">Original weapon sprite</label><select id="cp170WeaponChannel"><option value="30">LASER · channel 30</option><option value="31">SWORD · channel 31</option><option value="32">GUN · channel 32</option></select></div>
+<div><label for="cp170Random">Original random(3) outcome (supplied, not guessed)</label><select id="cp170Random"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+<div><label for="cp170AttackChannel">Original stance sprite (not used on ties)</label><select id="cp170AttackChannel"><option value="31">ATTACK · channel 31</option><option value="32">DEFEND · channel 32</option></select></div>
+<button id="cp170Open">1 · Open actual CP86 encounter</button><button id="cp170WeaponButton">2 · Execute bound weapon handler</button>
+<button id="cp170Resolve">3 · Execute original combat path</button><button id="cp170Commit">4 · Apply checked armor result once</button>
+<button id="cp170Inspect">Inspect recorded source state</button>
+</div><pre id="cp170Output" role="status" aria-live="polite" style="font:11px/1.5 ui-monospace,monospace;white-space:pre-wrap;max-height:360px;overflow:auto;background:#081625;border:1px solid #39546f;padding:9px">Awaiting CP86 original-grid collision.</pre>
+<p class="stage-note">Do not also commit the same encounter using the older CP86 or CP88 laboratory controls. The original Director continuation remains unresolved after any armor update.</p>
+</section><script src="source_encounter_bridge_cp170.js"></script><script src="source_encounter_bridge_cp170_ui.js"></script><script src="source_touch_cp171.js"></script><script src="source_touch_cp171_ui.js"></script><script src="source_director_scheduler_cp172.js"></script><script src="source_director_scheduler_cp172_ui.js"></script><script src="source_continuation_cp173.js"></script><script src="source_continuation_cp173_ui.js"></script><script src="source_ai_turn_bridge_cp174.js"></script><script src="source_ai_turn_bridge_cp174_ui.js"></script><section class="pane" id="cp175OriginalEventAudit" style="grid-column:1/-1" aria-label="Director 7 source event audit">
+<h2>CP175 · Director 7 source event runtime — validation gate</h2>
+<p class="stage-note">New bounded event dispatcher, original 363-frame source binding input, executable handler registry and strict stop-on-missing-source policy. Not yet a complete Director 7 runtime: runtime dispatch of recovered score scripts, numerous other original Lingo handlers, actual Director timing and rendering remain unverified. Existing CP174 gameplay stays unchanged.</p>
+<div class="controls"><button type="button" id="cp175AuditEvent">Inspect original event coverage and unresolved callbacks</button></div>
+<pre id="cp175EventStatus" role="status" style="white-space:pre-wrap;max-height:280px;overflow:auto">Event runtime is opt-in and separate from the active game.</pre>
+</section>
+<script src="source_handler_catalog_cp175.js"></script>
+<script src="source_frame_evidence_cp175.js"></script>
+<script src="source_score_actions_cp175.js"></script>
+<script src="director7_event_runtime_cp175.js"></script>
+<script src="source_frame_handlers_cp175.js"></script>
+<script src="director_source_ports_cp176.js"></script>
+<script src="director7_event_runtime_cp175_ui.js"></script>
+<section class="pane" id="cp176PortAudit" style="grid-column:1/-1" aria-label="Reused original source handler bridge">
+<h2>CP176 · Reused original source handlers</h2>
+<p class="stage-note">The original weapon/attack handlers have been wired to our earlier CP168–CP170 combat implementation in an isolated, verified source-runtime test. This is not an automatic battle mode: missing original movie bootstrap, stage pixel effects, native RNG, and full Director scheduling are deliberately not approximated. The existing CP170–CP174 controls remain unchanged.</p>
+<div class="controls"><button id="cp176InspectPorts" type="button">Inspect source-handler bridge availability</button></div>
+<pre id="cp176PortStatus" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere">Source port available for verified isolated testing; complete runtime not enabled.</pre>
+</section>
+<script src="director_source_ports_cp176_ui.js"></script>
+
+<section class="pane" id="cp177SourceStartup" style="grid-column:1/-1" aria-label="CP177 original Director movie startup research">
+<h2>CP177 — Original Movie Initialization / Entire Source Score</h2>
+<p class="stage-note"><strong>Strict diagnostic only, NOT autonomous original playback.</strong> The new source callback executes the original <code>prepareMovie</code>, <code>startMovie</code>, and, only at the original grid frame 89, <code>startit</code>. CP70 uncovered a previously wrong three-sprite <code>GuardBotScript</code> library mapping. All 363 score frames and all recovered behavior bindings are provided. The experimental Grid jump <strong>skips unported original menu/script events</strong>; it does not prove continuous gameplay. Source stage edits are logged rather than rendered.</p>
+<div class="controls"><div><label for="cp177Draw">Original random(7) result — explicit research input, NOT original RNG</label><input id="cp177Draw" type="number" min="1" max="7" value="1" style="width:100%"></div>
+<button id="cp177Boot" type="button">Boot recovered movie from frame 1</button>
+<button id="cp177Step" type="button">Execute next recovered frame event</button>
+<button id="cp177GridJump" type="button">RESEARCH JUMP to original grid frame 89</button>
+<button id="cp177Audit" type="button">Inspect missing source handlers</button></div>
+<pre id="cp177Trace" aria-live="polite" style="white-space:pre-wrap;max-height:340px;overflow:auto;overflow-wrap:anywhere;font-size:11px">Not started. No simulated Director playback is running.</pre>
+</section>
+<script src="original_guard_binding_evidence_cp177.js"></script>
+<script src="source_binding_correction_cp177.js"></script>
+<script src="director_movie_bootstrap_cp177.js"></script>
+<script src="director_movie_bootstrap_cp177_ui.js"></script>
+
+<section class="pane" id="cp178SourceBattlefield" style="grid-column:1/-1" aria-label="CP178 original battlefield event loop">
+<h2>CP178 — Original Source GridPlay Loop / CP75 Native Cast Recovery</h2>
+<p class="stage-note"><strong>Diagnostic only — no Director runtime or playable game claim.</strong> Runs original recovered full-score frame 89 with all 90 behaviors via CP175/CP177, reuses CP86 movement, CP75 cast catalog and CP177 initialization. Pointer slot, sound busy status and random(7) are provided manually for testing. Original pixel hit masks, bitmap rendering, native audio playback, clock, menu navigation and Ozmove remain unverified; missing behavior stops instead of guessing.</p>
+<div class="controls">
+<label>Original random(7) research result <select id="cp178Draw"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+<label>Explicit soundBusy(2) research result<select id="cp178Busy"><option value="0">0 — not busy (manual)</option><option value="1">1 — busy (manual)</option></select></label>
+<label>Gundam channel<select id="cp178Unit"><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option></select></label>
+<label>Original score channel (manual)<input type="number" id="cp178Channel" min="3" max="113" placeholder="e.g. 27" /></label>
+<button id="cp178Boot" type="button">Boot movie and EXPLICIT research jump to frame89</button>
+<button id="cp178Step" type="button">Execute one source frame89 tick</button>
+<button id="cp178Select" type="button">Select original Gundam channel</button>
+<button id="cp178Pointer" type="button">Set pointer to channel (blank = outside)</button>
+<button id="cp178GridClick" type="button">Dispatch native GridScript.mouseDown</button>
+</div>
+<pre id="cp178Trace" aria-live="polite" style="white-space:pre-wrap;max-height:440px;overflow:auto;overflow-wrap:anywhere;font-size:11px">Source battlefield research not initialized.</pre>
+</section>
+<script src="native_cast_evidence_cp178.js"></script>
+<script src="director_battlefield_cp178.js"></script>
+<script src="director_battlefield_cp178_ui.js"></script>
+
+<section class="pane" id="cp179SourceTurn" style="grid-column:1/-1" aria-label="CP179 source cast lookup and turn research">
+<h2>CP179 — Original Director Cast Precedence / Source-Ordered CheckGrid / First AI Turn</h2>
+<p class="stage-note"><strong>Controlled research runtime, not a finished game.</strong> Macromedia documentation specifies first/lowest cast member on duplicate names (Grid6 = original member 20); this is not yet compared to an authentic Director 7 binary trace. CheckGrid runs before the final MOVEIT position commit. Uses the existing CP86 movement and CP87 strategy interpreter. Original pointer/ink masks, RNG, guard double-call semantics, authentic tempo, rendering and menu progression remain unverified. Sprite channels and random results below are manually supplied test inputs.</p>
+<div class="controls">
+<label>Original random(7) outcome (manual) <select id="cp179Draw"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+<label>Optional explicit guard-choice random draw (blank = refuse)<input type="number" id="cp179GuardDraw" min="1" max="3" placeholder="not supplied"></label>
+<label>Original player sprite channel <select id="cp179Unit"><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option></select></label>
+<label>Original grid destination (manual)<input type="number" id="cp179Dest" min="3" max="78" placeholder="e.g. 13"></label>
+<button id="cp179Boot" type="button">Boot recovered movie (explicit jump to frame89)</button>
+<button id="cp179Select" type="button">Select Gundam via source sprite event</button>
+<button id="cp179Move" type="button">Click original destination channel</button>
+<button id="cp179Run" type="button">Advance bounded source event ticks</button>
+</div>
+<pre id="cp179Trace" aria-live="polite" style="white-space:pre-wrap;max-height:420px;overflow:auto;overflow-wrap:anywhere;font-size:11px">Original source event test not initialized.</pre>
+</section>
+<script src="director_battlefield_cp179.js"></script>
+<script src="director_battlefield_cp179_ui.js"></script>
+<section class="pane" id="cp180SourceGuard" style="grid-column:1/-1" aria-label="CP180 source guard reentrancy and native combat handoff">
+<h2>CP180 — Native GuardStation Double Callback + CP170 Combat Handoff</h2>
+<p class="stage-note"><strong>Source-research only.</strong> Uses recovered original <code>ReturnGuards</code> twice, including the nested original <code>BackToSpot → startmoving</code> events. Only CP87-proven no-threat cases are supported. Android pixels, Director timing, native hit masks, full score navigation and completed combat are not verified. The guard displacement button is a <strong>research-only turn override</strong>, not natural gameplay. Collisions reach CP170 exactly once, but nested Director <code>go</code> navigation still blocks rather than being guessed.</p>
+<div class="controls">
+<label>Explicit original random(7) result<select id="cp180Draw"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+<label>Gundam sprite channel<select id="cp180Unit"><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option></select></label>
+<label>Source destination channel<input id="cp180Dest" type="number" min="3" max="78" value="13"></label>
+<button id="cp180Boot" type="button">Boot source movie / labeled grid research jump</button>
+<button id="cp180GuardSetup" type="button">Prepare displaced guard105 research case</button>
+<button id="cp180Select" type="button">Select native Gundam channel</button>
+<button id="cp180Move" type="button">Source grid click (explicit channel)</button>
+<button id="cp180Run" type="button">Run bounded original event ticks</button>
+</div><pre id="cp180Trace" aria-live="polite" style="font:11px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto">CP180 source diagnostic not initialized.</pre>
+</section>
+<script src="director_guard_reentrancy_cp180.js"></script>
+<script src="director_guard_reentrancy_cp180_ui.js"></script>
+
+<section class="pane" id="cp181SourceNavigation" style="grid-column:1/-1" aria-label="CP181 source navigation and Stage Strobes audit">
+<h2>CP181 — Source-derived nested go() suspension and original Strobes transition</h2>
+<p class="stage-note"><strong>Research mode only, NOT Director 7-certified behavior.</strong> The recovered source handlers and ScummVM Director Lingo freeze-state implementation motivate a narrowly bounded resume rule for frame89/114/130. Original behavior on Adobe Director 7 remains unmeasured. Frame103 uses the original ConvertTopict code and correctly stops because live stage.picture pixels were unavailable; CP182 subsequently proved Strobes is the original internal cast #4. Input channels and random draws are supplied explicitly, not read from native hit testing.</p>
+<div class="controls">
+<label>Explicit strategy random(7)<select id="cp181Draw"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+<label>Optional explicit guard random(3) <select id="cp181GuardDraw"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
+<label>Gundam sprite channel<select id="cp181Unit"><option value="91">91</option><option value="92">92</option><option value="93" selected>93</option><option value="94">94</option><option value="95">95</option></select></label>
+<label>Original grid destination (3–78)<input id="cp181Dest" type="number" min="3" max="78" value="13" /></label>
+<button id="cp181Boot" type="button">Boot recovered movie / labeled grid research jump</button>
+<button id="cp181Select" type="button">Select original Gundam</button>
+<button id="cp181Move" type="button">Dispatch source grid click</button>
+<button id="cp181Step" type="button">Single event tick</button>
+<button id="cp181Run" type="button">Bounded event ticks</button>
+</div><pre id="cp181Trace" aria-live="polite" style="font:11px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto">CP181 has not started. This is not native Director gameplay.</pre>
+</section>
+<script src="director_navigation_cp181.js"></script>
+<script src="source_transition_cp181.js"></script>
+<script src="director_navigation_cp181_ui.js"></script>
+
+<section class="pane" id="cp182OriginalStage" style="grid-column:1/-1" aria-label="CP182 original stage capture and Strobes fidelity audit">
+<h2>CP182 — Original Flash Stage and Strobes Cast Audit</h2>
+<p class="stage-note"><strong>Source evidence only; not a rendered original game.</strong> Checkpoint 182 has an in-memory, source-ordered bitmap and named-cast model and a source-backed frame105 BATTLEINIT handler. Native score frames103/104 depend on original Flash/Xtra <code>s1</code>/<code>s2</code>, whose stage pixels are not yet rendered faithfully. The original .dir now proves that Strobes is castLib 4, initially empty; its two bitmap slots have a tested data model. The five original Flash SWFs have been recovered, but no fake stage picture is supplied: faithful Flash/Xtra stage rendering is still required. Synthetic fixtures are used only in offline tests.</p>
+<button id="cp182Inspect" type="button">Audit native score frames 103–149 and missing media support</button>
+<pre id="cp182Trace" aria-live="polite" style="font:11px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto">Not inspected. No new playable APK is claimed.</pre>
+</section>
+<script src="native_strobes_cast_cp182.js"></script>
+<script src="original_stage_cast_cp182.js"></script>
+<script src="source_transition_cp182.js"></script>
+<script src="source_battleinit_cp182.js"></script>
+<script src="source_transition_cp182_ui.js"></script>
+
+<section class="pane" id="cp183FlashRender" style="grid-column:1/-1" aria-label="Original SWF vector rendering source proof">
+<h2>CP183 — Original s1 / s2: recovered SWF vectors, rendered</h2>
+<p class="stage-note"><strong>Reconstructed from byte-identical SWF4 originals; not a Director 7 pixel parity certificate.</strong>
+Source vector shapes, line thickness, nested sprite placements, alpha and CXFORM are decoded directly from native FWS.
+The score-composition previews apply frame103's 585×333 and frame104's 533×331 original sprite rectangles centered at (216,165). Original Flash-Xtra rasterization and the stage.picture pixel format remain to be verified against an authentic reference.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<figure style="margin:0"><figcaption><strong>s1.swf</strong> — full source viewport</figcaption><img id="cp183S1" src="original_s1_cp183.png" width="432" height="330" alt="Original recovered s1 diagonal blue vector strokes" style="max-width:100%;height:auto;image-rendering:auto"></figure>
+<figure style="margin:0"><figcaption><strong>s2.swf</strong> — full source viewport</figcaption><img id="cp183S2" src="original_s2_cp183.png" width="432" height="330" alt="Original recovered s2 diagonal blue vector strokes" style="max-width:100%;height:auto;image-rendering:auto"></figure>
+<figure style="margin:0"><figcaption>Frame 103 — source-score geometry projection, <em>not native pixel capture</em></figcaption><img id="cp183Stage103" src="original_frame103_source_geometry_cp183.png" width="432" height="330" alt="S1 placed at original frame 103 score rectangle" style="max-width:100%;height:auto;image-rendering:auto"></figure>
+<figure style="margin:0"><figcaption>Frame 104 — source-score geometry projection, <em>not native pixel capture</em></figcaption><img id="cp183Stage104" src="original_frame104_source_geometry_cp183.png" width="432" height="330" alt="S2 placed at original frame 104 score rectangle" style="max-width:100%;height:auto;image-rendering:auto"></figure>
+</div>
+<p class="stage-note">Original SWF binaries and independent SVG vector representations are preserved in the CP183 checkpoint. This panel is read-only and does not replace CP182's authentic stage-picture capture gate.</p>
+</section>
+<section class="pane" id="cp184OriginalStage" style="grid-column:1/-1" aria-label="CP184 source-derived Flash stage compositor">
+<h2>CP184 — Original Flash scaling audit and source-derived Stage capture</h2>
+<p class="stage-note"><strong>Evidence-backed research image, not Director 7-certified pixel capture.</strong> The original s1/s2 FWS resources, identical original FLSH options, original cast IDs, CP83/84 stage recipes, palette instructions, and one-layer score geometry are verified. Historical #showAll versus #noScale remains unresolved. CP183's #exactFit stage candidates must not be treated as original screenshots. The CP182 original Strobes runtime is not silently activated.</p>
+<div style="display:flex;flex-wrap:wrap;gap:15px">
+<figure style="margin:0"><figcaption>Source-derived frame103 s1 — <strong>showAll candidate</strong></figcaption><img src="original_frame103_showAll_cp184.png" width="432" height="330" style="max-width:100%;height:auto" alt="Research showAll rendering of original s1.swf, not native Director output"></figure>
+<figure style="margin:0"><figcaption>Source-derived frame104 s2 — <strong>showAll candidate</strong></figcaption><img src="original_frame104_showAll_cp184.png" width="432" height="330" style="max-width:100%;height:auto" alt="Research showAll rendering of original s2.swf, not native Director output"></figure>
+</div>
+<button type="button" id="cp184Audit">Audit strict mode and explicitly experimental captures</button>
+<pre id="cp184Trace" aria-live="polite" style="font:11px/1.4 ui-monospace,monospace;white-space:pre-wrap;max-height:400px;overflow:auto">The production stage capture remains blocked on unverified Flash scaleMode. This panel only inspects source-derived candidate pixels.</pre>
+</section>
+<script src="source_stage_pixels_cp184.js"></script>
+<script src="source_stage_compositor_cp184.js"></script>
+<script src="source_transition_cp184.js"></script>
+<script src="source_stage_cp184_ui.js"></script>
+
+<section class="pane" id="cp185OriginalWeapon" style="grid-column:1/-1" aria-label="CP185 original weapon phase handler audit">
+<h2>CP185 — Original weapon and attack screen integration</h2>
+<p class="stage-note">The original WeaponInit.new and Continue Fight script.new callbacks are source-port verified; prior CP175/CP176 callbacks are reused. The complete original score can reach frame 130 with an explicit original-weapon input in Node integration tests. Original Flash scaleMode, rendered stage changes, complete fight continuation, and Android device playback remain unverified. This is an <strong>opt-in source audit only</strong>.</p>
+<button type="button" id="cp185Audit">Audit original frame114/130 weapon bindings</button>
+<pre id="cp185Trace" role="status" aria-live="polite" style="font:11px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto">Awaiting CP185 source verification. No gameplay or native pixel parity is claimed.</pre>
+</section>
+<script src="source_weapon_init_cp185.js"></script>
+<script src="source_weapon_init_cp185_ui.js"></script>
+
+<section class="pane" id="cp186SourceContinuation" style="grid-column:1/-1" aria-label="CP186 original attack and continuation provenance">
+<h2>CP186 — Original AttackScript Timeit and Continue Fight source handlers</h2>
+<p class="stage-note"><strong>Source audit, not playable battle output.</strong> CP186 reuses the original CP168 one-shot FindWinner and CP170 grid. AttackScript ticks count Director source exitFrame events, not elapsed seconds. Missing native timeout go() resumption blocks before damage in strict mode. Original results button/hotspot handlers are integrated, but frame149 score-loop priority suppresses Continue sprite exitFrame in the existing CP175 scheduler. No source-independent timer, automatic grid return, native stage visuals or certified Flash scale mode is claimed.</p>
+<button type="button" id="cp186Audit">Inspect original attack and result handler bindings</button>
+<pre id="cp186Trace" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;font:11px/1.45 ui-monospace,monospace">Source research audit not started.</pre>
+</section>
+<script src="source_battle_continue_cp186.js"></script>
+<script src="source_battle_continue_cp186_ui.js"></script>
+<section class="pane" id="cp187NativeEvents" style="grid-column:1/-1" aria-label="CP187 source event routing research">
+<h2>CP187 — Director source exitFrame order and BattleOver delivery</h2>
+<p class="stage-note"><strong>Evidence-based, opt-in research behavior only.</strong> CP187 preserves CP175/CP176 and tests the documented sprite-before-frame event priority on original score frames130–149. It delivers only the existing CP168 FindWinner sendSprite(51, BattleOver) effect on a source-calculated neutralization. The SourceContinue timer can reach the authored end-fight route, but original native clock, stage rendering, nested go semantics, grid return and real Android playback remain unverified.</p>
+<button type="button" id="cp187Audit">Audit source event ordering and original frame scripts</button>
+<pre id="cp187Trace" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;font:11px/1.45 ui-monospace,monospace">Source research audit not started; no Director game runtime has been activated.</pre>
+</section>
+<script src="source_event_routing_cp187.js"></script>
+<script src="source_event_routing_cp187_ui.js"></script>
+<section class="pane" id="cp188GridReturn" style="grid-column:1/-1" aria-label="CP188 original MovieState one return audit">
+<h2>CP188 — Original Back to Grid, single damage commit, and persistent state</h2>
+<p class="stage-note"><strong>Opt-in source-research evidence, not native Director 7 or a playable Android build.</strong>
+The original frame165 Back to the grid Script can return to frame89 using the prior CP170 damage commitment exactly once and original MovieState=1 constructor branches. Existing CP179/CP86 movement resumes a tested surviving enemy-initiated retreat; all 90 original grid behavior instances are recreated. The historical post-go event continuation, source request to move a neutralized unit, Flash pixel parity and original game clock remain unresolved.</p>
+<button type="button" id="cp188Audit">Inspect verified CP188 source integrations</button>
+<pre id="cp188Trace" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;font:11px/1.45 ui-monospace,monospace">No gameplay changes occur through this read-only audit.</pre>
+</section>
+<script src="source_grid_return_cp188.js"></script>
+<script src="source_grid_return_cp188_ui.js"></script>
+<section class="pane" id="cp189SourceTail" style="grid-column:1/-1" aria-label="CP189 original player initiated return and AI evidence">
+<h2>CP189 — Original player-initiated battle retreat and AI follow-up</h2>
+<p class="stage-note"><strong>Explicit research-only integration, not an original Director 7 certificate.</strong>
+A source-legal Gundam 93 path (35→36→37→38) reaches enemy 99 without teleports. The existing CP188 return, CP178 GundamScript handler, CP86 movement and CP179/180 Ozmove are reused. The one-occupant battlefield index is restored before source AI examines it. The post-go callback timing, neutralized initiator movement, bitmap hit tests and physical Android gameplay are not verified.</p>
+<button type="button" id="cp189Audit">Inspect CP189 source reuse and unresolved behaviors</button>
+<pre id="cp189Trace" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font:11px/1.4 ui-monospace,monospace">CP189 leaves normal gameplay unchanged.</pre>
+</section>
+<script src="source_post_battle_tail_cp189.js"></script>
+<script src="source_post_battle_tail_cp189_ui.js"></script>
+</body></html>

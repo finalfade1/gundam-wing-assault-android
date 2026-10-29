@@ -1,0 +1,281 @@
+{
+  "source": "extracted Checkpoint 93 archived historical workspace",
+  "context": "independent standalone source-level checks, not real Director runtime or Android build",
+  "count": 39,
+  "passed": 39,
+  "checks": [
+    {
+      "name": "test54_native.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.7,
+      "tail": "{\n  \"status\": \"PASS\",\n  \"original_lscr_files\": 38,\n  \"native_handlers\": 118,\n  \"native_instructions\": 4635,\n  \"original_compiled_handler_bytes_verified\": 11053,\n  \"mutation_checks\": 354,\n  \"source_is_not_a_runtime_trace\": true\n}"
+    },
+    {
+      "name": "test55_source_only.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.7,
+      "tail": "{\n  \"status\": \"PASS\",\n  \"verified_main_score_sha256\": \"4c22763228617a2d0c1cfd7cd5029db125fff2cbd7a4b8bdcc963a2f52f4c9f0\",\n  \"frame_script_intervals\": 20,\n  \"original_handlers\": 118,\n  \"verified_native_branches\": 223,\n  \"explicit_script_message_calls\": 29,\n  \"runtime_event_count_measured\": false,\n  \"android_package_created\": false\n}"
+    },
+    {
+      "name": "test56_behavior_source.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.7,
+      "tail": "PASS source checks, all native detail digests, 211 negative byte mutations, 5 initializer params"
+    },
+    {
+      "name": "test57_source_coverage.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.8,
+      "tail": "PASS checkpoint57: 10 film loops, 391 frames, 511 sprite-frame records, 0 attached behavior entries\nPASS checkpoint57: main 363 frames, 700 referenced details, 652 linear-score runs, 147 binding changes\nPASS checkpoint57: frame script 103/104 is not a sprite behavior instance count\nPASS checkpoint57: 11 deliberate original-binary checksum corruptions detected"
+    },
+    {
+      "name": "test58_source.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.3,
+      "tail": "PASS checkpoint58: 10 original CASt/SCVW pairs, 511 score sprite references\nPASS checkpoint58: 490 -1 references, 21 explicit Internal; 0 missing native cast members\nPASS checkpoint58: flags 0x0e / 0x06 and sound disabled for Strobe1\nPASS checkpoint58: 10 original KEY owner corruption tests rejected\nPASS checkpoint58: 10 original CASt corruption tests rejected\nPASS checkpoint58: all original loop flags and saved main-score placements verified"
+    },
+    {
+      "name": "test59_source.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 2.9,
+      "tail": "PASS checkpoint59 native links, collision preservation, source armor precedence, compiled handlers"
+    },
+    {
+      "name": "test60_source.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.7,
+      "tail": "PASS Checkpoint 60 full native bytecode chain, source-based button->weapon mapping, name precedence, Grid6 scanline metadata"
+    },
+    {
+      "name": "test61_battle_controls.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.8,
+      "tail": "PASS checkpoint61 native compiled-handler, native score, all 9 control channels, event sources, timer thresholds and regression checks"
+    },
+    {
+      "name": "test62_source.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.6,
+      "tail": "PASS Checkpoint62 source/disassembly, original labels, conditional trace thresholds, unknown-state requirements"
+    },
+    {
+      "name": "test63_dispatch.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.7,
+      "tail": "PASS CP63 source metadata, cross-decoder parity, source+lasm send-sites, target channel ambiguity checks"
+    },
+    {
+      "name": "test64_cast_classification.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.4,
+      "tail": "PASS CP64: 166 native cast members; 211 native attachment entries; all 39 non-script frame references typed from original bytes"
+    },
+    {
+      "name": "test65_film_source.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.5,
+      "tail": "PASS CP65: all 29 film detail groups (including two unused), 511 original film sprite refs, zero native attachments and scripts, 10 negative tests, 143 original CP64 hashed source files unchanged"
+    },
+    {
+      "name": "test66_navigation_source.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.7,
+      "tail": "PASS CP66 28 source+assembly aligned goto sites, 118 original bytecode handlers, 8 cross-proofs, 3 negative mutations, 155 original CP65 files unchanged"
+    },
+    {
+      "name": "test67_multimedia_source.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.8,
+      "tail": "PASS checkpoint67: 5 independent SWF scans; 14 targeted mutation cases; 22 XMED owners; 15 registered Xtras"
+    },
+    {
+      "name": "test69_hypothesis_models.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.7,
+      "tail": "PASS CP69 33 traces, anchored source/lasm positions, 5 deliberate mutations rejected"
+    },
+    {
+      "name": "test70_native_cfg.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.8,
+      "tail": "PASS CP70 118 handlers, 4635 instructions, 28 go sites, 223 branches, six targeted mutations"
+    },
+    {
+      "name": "test71_runtime_acceptance.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.4,
+      "tail": "PASS CP71: all source anchors; reject simulation; four corruption classes detected; capture schema enforced"
+    },
+    {
+      "name": "test72_flash_displaylists.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.7,
+      "tail": "PASS Checkpoint 72 display-list tests 5 SWFs 5 negative cases"
+    },
+    {
+      "name": "test73_native_vectors.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.9,
+      "tail": "PASS CP73: 24 native shape definitions 2709 logical edges 6 mutations and 25 previews"
+    },
+    {
+      "name": "test74_render_consistency.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.9,
+      "tail": "PASS checkpoint74 50 comparisons, seven spot-checks, 3 negative mutations, final transparency"
+    },
+    {
+      "name": "test75_stage_source.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.1,
+      "tail": "PASS Checkpoint75: original VWSC 363 frames, 4439 sprite entries, 87 BITD payloads; palette Web216 frames 314 stretch 420\nPASS Checkpoint75 independent validations; 7 negative/input guards; native source retained"
+    },
+    {
+      "name": "test76_index_compositor.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.9,
+      "tail": "PASS checkpoint76: exact 8-bit source-copy projection; mask+depth+dimension fail-closed; synthetic ordering, clipping, native hashes, 363 scores"
+    },
+    {
+      "name": "test77_highdepth_provenance.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.8,
+      "tail": "PASS CP77: 8 independently cross-checked high-depth casts; 363 score frames; synthetic packing, source hash, layering, 2 corruption families; alpha remains unverified"
+    },
+    {
+      "name": "test78_conditional_matte.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.1,
+      "tail": "PASS checkpoint 78: flood-fill semantics, hole vs bg key, RGB, fail closed, all original mask usages"
+    },
+    {
+      "name": "test79_palette_geometry.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.2,
+      "tail": "{\n  \"mismatch_entries\": 65,\n  \"unique_geometry_patterns\": 9,\n  \"native_members\": 8,\n  \"index_key_comparisons\": {\n    \"different\": 23\n  },\n  \"source_palette_metadata\": \"-7\",\n  \"score_palette_command\": \"-8 frames 1..314\"\n}\nPASS checkpoint79 geometry, source provenance, corruption and ambiguity tests"
+    },
+    {
+      "name": "test80_registration.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.0,
+      "tail": "   \"update_flags\": 64\n    }\n  },\n  \"regression_notes\": [\n    \"Past stage source compositor used a geometric midpoint candidate, not embedded CASt bitmap regpoint.\",\n    \"Correct source registration != proof of which score dimensions Director applied.\",\n    \"Earlier data for 75 SHENLONG SWORD must interpret 0xFFD1 as signed -47; unsigned value is invalid registration.\"\n  ]\n}\nPASS CP80 87 original reg records, 3805 score rows, signed negative, source-corruption and model checks"
+    },
+    {
+      "name": "test81_integrated_multistep.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.1,
+      "tail": "PASS CP81: independent registration rows 3805, source candidates 2343, ambiguous sizes 80, optional ink models 1353, 363 frames, native corruption fixtures"
+    },
+    {
+      "name": "test82_source_types_scene_handoff.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.8,
+      "tail": "PASS CHECKPOINT82: original-CASt type census, complete frame accounting, conditional palette, six corruption checks, no historical claims"
+    },
+    {
+      "name": "test83_scene_bridge.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.4,
+      "tail": "PASS CP83: 363 frames, 4439 rows, 634 non-BITD original-source references, 511 film children; 6 corruption tests"
+    },
+    {
+      "name": "test84_source_export.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.2,
+      "tail": "PASS CP84 source assets {\"passed\": true, \"source_bitmaps_byte_checked\": 87, \"exported_native_pngs_pixel_exact\": 87, \"exported_conditional_rgba_images_pixel_checked\": 332, \"nested_source_children\": 511, \"source_metadata_stage_frames\": 363, \"main_score_layers\": 4439, \"negative_mutation_tests_passed\": 2, \"android_importable_source_only\": true, \"android_compiled\": false, \"historical_director_runtime_tested\": false}"
+    },
+    {
+      "name": "test85_project_contract.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": "independent re-run",
+      "tail": "PASS CP85 project parity 458 shared browser/Android assets; 409 saved sprite bindings, 370 native scripts, 38 source hashes"
+    },
+    {
+      "name": "test89_native_audio.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.8,
+      "tail": "PASS CP89 PCM source/WAV 123 assertions, 11 native sounds, 12 literal source calls"
+    },
+    {
+      "name": "test90_project.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 0.8,
+      "tail": "PASS CP90: 488 mirrored offline files; 11 original PCM resources exact; unique UI ids; Android/JS static controls; no network permission"
+    },
+    {
+      "name": "test91_android_java.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.4,
+      "tail": "PASS CP91 Java source syntax against offline interface stubs (NOT Android SDK)"
+    },
+    {
+      "name": "test91_project.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.0,
+      "tail": "PASS CP91 project mirror, DOM and local lifecycle security: 490 matching Android/browser assets"
+    },
+    {
+      "name": "test92_android_java.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.4,
+      "tail": "PASS CP92 Java source syntax against offline interface stubs (NOT Android SDK)"
+    },
+    {
+      "name": "test92_project.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.3,
+      "tail": "PASS CP92 browser/Android mirrored source 492 files; Java-only build prerequisites checked; NO APK compiled"
+    },
+    {
+      "name": "test93_java.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.4,
+      "tail": "PASS CP93 Java source syntax and separate legacy/journal slots (NOT Android SDK)"
+    },
+    {
+      "name": "test93_project.py",
+      "status": "PASS",
+      "code": 0,
+      "seconds": 1.4,
+      "tail": "PASS CP93 mirrored browser/Android: 494 files; runtime source checks; original DCR unchanged; no APK"
+    }
+  ]
+}

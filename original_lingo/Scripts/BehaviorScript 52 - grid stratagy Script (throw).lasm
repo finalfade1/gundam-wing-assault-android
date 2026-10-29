@@ -1,0 +1,30 @@
+property sprt
+global StratagyL, ActiveBot
+
+on new me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 99 ........................... <me.spriteNum>
+  [  5] setprop 98 .............................. sprt = me.spriteNum
+  [  8] pusharglist 0 ........................... <[]>
+  [ 10] pushlist ................................ <[]>
+  [ 11] setglobal 158 ........................... StratagyL = []
+  [ 14] pushzero ................................ <0>
+  [ 15] setglobal 159 ........................... ActiveBot = 0
+  [ 18] ret
+end
+
+on mouseDown me
+  [  0] getglobal 158 ........................... <StratagyL>
+  [  3] getprop 98 .............................. <sprt>
+  [  6] pusharglistnoret 2 ...................... <StratagyL, sprt>
+  [  8] extcall 33 .............................. append(StratagyL, sprt)
+  [ 11] getglobal 159 ........................... <ActiveBot>
+  [ 14] getprop 98 .............................. <sprt>
+  [ 17] pushint8 33 ............................. <33>
+  [ 20] get 6 ................................... <the loc of sprite sprt>
+  [ 22] pushint8 33 ............................. <33>
+  [ 25] set 6 ................................... set the loc of sprite ActiveBot to the loc of sprite sprt
+  [ 27] pushzero ................................ <0>
+  [ 28] setglobal 159 ........................... ActiveBot = 0
+  [ 31] ret
+end

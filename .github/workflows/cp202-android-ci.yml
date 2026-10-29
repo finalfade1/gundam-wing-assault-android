@@ -1,0 +1,86 @@
+name: Gundam Wing Assault CP202 - test and build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  source-audit-and-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out full CP202 reconstruction source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Audit preserved Director source and CP202 reconstruction tests
+        run: python cp202/audit202.py
+
+      - name: Test APK validator against synthetic failure cases
+        run: python -m unittest discover -s tests -p 'test_ci_*.py' -v
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Install Android SDK 35
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android API 35 and Build Tools
+        run: sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0'
+
+      # To keep the same install signature across CI runs, set the optional
+      # GUNDAM_DEBUG_KEYSTORE_BASE64 repository secret to a base64 encoding
+      # of your own, standard Android debug keystore. Never commit that key.
+      - name: Restore optional stable debug signing key
+        env:
+          GUNDAM_DEBUG_KEYSTORE_BASE64: ${{ secrets.GUNDAM_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$GUNDAM_DEBUG_KEYSTORE_BASE64" ]; then
+            mkdir -p "$HOME/.android"
+            printf '%s' "$GUNDAM_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
+            chmod 600 "$HOME/.android/debug.keystore"
+            echo 'Supplied private debug signing key installed.'
+          else
+            echo 'No stable debug key configured: CI builds may require uninstalling older debug APKs.'
+          fi
+
+      - name: Compile actual CP202 Android debug APK
+        working-directory: android_studio
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Verify APK asset fidelity and record checksum
+        run: python android_studio/validate_cp202_apk.py
+
+      - name: Upload CP202 APK, validation report and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gundam-Wing-CP202-Android-debug
+          path: |
+            android_studio/app/build/outputs/apk/debug/app-debug.apk
+            android_studio/CI_CP202_APK_BUILD_RESULT.json
+            android_studio/CI_CP202_APK_SHA256.txt
+          if-no-files-found: error
+          retention-days: 14

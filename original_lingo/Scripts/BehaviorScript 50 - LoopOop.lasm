@@ -1,0 +1,19 @@
+global gHitPntsList
+
+on exitFrame
+  [  0] pushsymb 89 ............................. <#doyourthing>
+  [  3] pusharglistnoret 1 ...................... <#doyourthing>
+  [  5] extcall 118 ............................. sendAllSprites(#doyourthing)
+  [  8] pusharglist 0 ........................... <>
+  [ 10] thebuiltin 19 ........................... <the frame>
+  [ 12] pusharglistnoret 1 ...................... <the frame>
+  [ 14] extcall 20 .............................. go(the frame)
+  [ 16] getglobal 155 ........................... <gHitPntsList>
+  [ 19] pusharglist 0 ........................... <[]>
+  [ 21] pushlist ................................ <[]>
+  [ 22] eq ...................................... <gHitPntsList = []>
+  [ 23] jmpifz [ 31] ............................ if gHitPntsList = [] then
+  [ 26] pusharglistnoret 0 ...................... <>
+  [ 28] extcall 156 ............................. InitPointList()
+  [ 31] ret
+end

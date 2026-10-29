@@ -1,0 +1,108 @@
+{
+  "checkpoint": 168,
+  "source_type": "decompiled Director Lingo from original game",
+  "original_dcr_sha256": "7f2b439d1956b465016b62f6d95e083ed21dc322cb1b90ca3230e5ad9b7b63aa",
+  "scripts": {
+    "movie": {
+      "path": "original_lingo/Scripts/MovieScript 1 - Start Script.ls",
+      "sha256": "b17327a77c7fe4771f457e5f2b919863e880706e0b84a14ba379bc4be1bab002"
+    },
+    "init": {
+      "path": "original_lingo/Scripts/BehaviorScript 7 - BATTLEINIT.ls",
+      "sha256": "4befe804cb395a3d077bcd5161c712134b91c631b2e5f96c8518f86025ce0fc5"
+    },
+    "weapon": {
+      "path": "original_lingo/Scripts/BehaviorScript 15 - WeaponButtonScript.ls",
+      "sha256": "03ffb4685673e81de25f7bfac364d1a9995d93b9e1a55ce9539125f0bd18f9f6"
+    },
+    "tie": {
+      "path": "original_lingo/Scripts/BehaviorScript 24 - Tie Tester.ls",
+      "sha256": "dbb94ba4beb89717de568a438763ed1fafa07f31c9481706341e22d6fd145124"
+    },
+    "attack": {
+      "path": "original_lingo/Scripts/BehaviorScript 16 - AttackScript.ls",
+      "sha256": "ce12230ada5e423db419d70c4e9db04a3bd44ae2708d20c1bcb22ca906f3c2e6"
+    },
+    "attack_button": {
+      "path": "original_lingo/Scripts/BehaviorScript 17 - AttackButtonScript.ls",
+      "sha256": "369295d36cc548b9e70f6bbfee1d1a7cbf4657a3dec951df4a1d164ac6a0a124"
+    },
+    "retreat": {
+      "path": "original_lingo/Scripts/BehaviorScript 18 - Back to the grid Script.ls",
+      "sha256": "c10a74b09dbf417cf0a83802723dc40a4d69cd1737fac445ad8795eff49518b7"
+    },
+    "continue": {
+      "path": "original_lingo/Scripts/BehaviorScript 19 - Continue Fight script.ls",
+      "sha256": "2d54023e840d8b3aef1b7df3c67e6bcc8199a44464c9c9cc3c391ade807f5014"
+    }
+  },
+  "pilot_by_unit": {
+    "WING GUNDAM": "HEERO",
+    "DEATH SCYTHE": "DUO",
+    "HEAVY ARMS": "TROWA",
+    "SANDROCK": "QUATRE",
+    "SHENLONG": "CHANG"
+  },
+  "bot_sprite_art": {
+    "BATTLEDOLL 2 BIG": [
+      98,
+      99,
+      100,
+      104,
+      106
+    ],
+    "BATTLEDOLL BIG": [
+      96,
+      97,
+      101,
+      102,
+      103
+    ],
+    "TALLGEESE BIG": [
+      105
+    ]
+  },
+  "special_weapon_art": [
+    {
+      "unit": "DEATH SCYTHE",
+      "weapon": "SWORD",
+      "cast_member": "DEATH SCYTHE SWORD"
+    },
+    {
+      "unit": "SANDROCK",
+      "weapon": "SWORD",
+      "cast_member": "SANDROCK SWORD"
+    },
+    {
+      "unit": "SHENLONG",
+      "weapon": "SWORD",
+      "cast_member": "SHENLONG SWORD"
+    },
+    {
+      "unit": "HEAVY ARMS",
+      "weapon": "GUN",
+      "cast_member": "HEAVYARMS Gun"
+    },
+    {
+      "unit": "WING GUNDAM",
+      "weapon": "LASER",
+      "cast_member": "WING GUNDAM LASER"
+    },
+    {
+      "unit": "TALLGEESE",
+      "weapon": "GUN",
+      "cast_member": "TALLGEESE Gun"
+    }
+  ],
+  "random3": {
+    "1": "LASER",
+    "2": "SWORD",
+    "3": "GUN"
+  },
+  "unverified": [
+    "Original Director7 scheduling / automatic score advancement",
+    "Director random(3) internal RNG state",
+    "Native palette/ink film-loop rendering and audio timing",
+    "Screen output and Android hardware parity"
+  ]
+}

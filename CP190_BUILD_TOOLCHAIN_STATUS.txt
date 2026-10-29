@@ -1,0 +1,11 @@
+{
+  "checkpoint": 190,
+  "sdk_platform_35": false,
+  "gradle": "UNAVAILABLE",
+  "java": "/usr/bin/java",
+  "apk_compiled": false,
+  "native_director_7_fidelity_certified": false,
+  "target_app": "game_cp190.html",
+  "research_compatibility_explicit": true
+}
+BLOCKED (no APK generated): Install Android Studio, Platform 35 and Gradle 8.9; open android_studio/ and Build APK(s).

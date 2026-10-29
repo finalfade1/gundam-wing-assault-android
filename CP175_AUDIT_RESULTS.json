@@ -1,0 +1,57 @@
+{
+  "checkpoint": 175,
+  "status": "PASS_SOURCE_AND_TEST_AUDIT_NOT_FULL_DIRECTOR",
+  "cp174_files_preserved": 666,
+  "cp174_files_byte_identical": 665,
+  "cp174_files_changed": [
+    "android_studio/app/src/main/assets/index.html"
+  ],
+  "cp174_files_missing": [],
+  "cp175_new_files": [
+    "CP175_AUDIT_RESULTS.json",
+    "CP175_FILE_MANIFEST.json",
+    "CP175_ORIGINAL_SCORE_ACTION_MAP.json",
+    "CP175_SCUMMVM_FRAME_TRACE_EVIDENCE.json",
+    "CP175_SOURCE_HANDLER_CATALOG.json",
+    "README_CP175.md",
+    "android_studio/app/src/main/assets/director7_event_runtime_cp175.js",
+    "android_studio/app/src/main/assets/director7_event_runtime_cp175_ui.js",
+    "android_studio/app/src/main/assets/source_frame_evidence_cp175.js",
+    "android_studio/app/src/main/assets/source_frame_handlers_cp175.js",
+    "android_studio/app/src/main/assets/source_handler_catalog_cp175.js",
+    "android_studio/app/src/main/assets/source_score_actions_cp175.js",
+    "tests/verify_cp175_runtime.js",
+    "tools/build_cp175_catalog.py",
+    "tools/build_cp175_frame_evidence.py",
+    "tools/build_cp175_score_action_map.py",
+    "tools/verify_cp175_all.py"
+  ],
+  "original_dcr_sha256": "7f2b439d1956b465016b62f6d95e083ed21dc322cb1b90ca3230e5ad9b7b63aa",
+  "recovered_scripts_verified": 38,
+  "recovered_handlers_verified": 118,
+  "original_authored_behavior_records": 409,
+  "original_score_frames": 363,
+  "original_frame_script_sources_mapped": true,
+  "source_score_script_intervals": 20,
+  "source_score_action_frames": 21,
+  "original_frame_execution_order_fully_certified": false,
+  "observed_score_exitframe_ScummVM": [
+    114,
+    126,
+    130,
+    149
+  ],
+  "compiled_native_android_apk": false,
+  "native_Adobe_Director7_playback_parity": false,
+  "cp175_test": {
+    "checkpoint": 175,
+    "status": "PASS",
+    "tests": 17,
+    "sourceScripts": 38,
+    "sourceHandlers": 118,
+    "fullDirectorRuntimeCertified": false,
+    "originalScoreSourceUsed": true,
+    "nativeSourceGraphicsChanged": false
+  },
+  "cp174_legacy_tests_passed": 15
+}

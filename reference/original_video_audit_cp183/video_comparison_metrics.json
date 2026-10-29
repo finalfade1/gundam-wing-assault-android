@@ -1,0 +1,118 @@
+{
+  "method": "luminance Pearson correlation after reducing compressed 1920x1080 original recording to 432x330",
+  "not_pixel_parity": true,
+  "samples": [
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 31.9,
+      "candidate_mode": "exactFit",
+      "luminance_Pearson_r": 0.2977,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 31.9,
+      "candidate_mode": "showAll",
+      "luminance_Pearson_r": 0.6555,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 31.9,
+      "candidate_mode": "noBorder",
+      "luminance_Pearson_r": 0.1439,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 31.9,
+      "candidate_mode": "noScale",
+      "luminance_Pearson_r": 0.6418,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 32.0,
+      "candidate_mode": "exactFit",
+      "luminance_Pearson_r": 0.3238,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 32.0,
+      "candidate_mode": "showAll",
+      "luminance_Pearson_r": 0.7114,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 32.0,
+      "candidate_mode": "noBorder",
+      "luminance_Pearson_r": 0.1301,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 32.0,
+      "candidate_mode": "noScale",
+      "luminance_Pearson_r": 0.7067,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 32.1,
+      "candidate_mode": "exactFit",
+      "luminance_Pearson_r": 0.3238,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 32.1,
+      "candidate_mode": "showAll",
+      "luminance_Pearson_r": 0.7114,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 32.1,
+      "candidate_mode": "noBorder",
+      "luminance_Pearson_r": 0.1301,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s1",
+      "original_video_timestamp_seconds": 32.1,
+      "candidate_mode": "noScale",
+      "luminance_Pearson_r": 0.7067,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s2",
+      "original_video_timestamp_seconds": 32.2,
+      "candidate_mode": "exactFit",
+      "luminance_Pearson_r": 0.4891,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s2",
+      "original_video_timestamp_seconds": 32.2,
+      "candidate_mode": "showAll",
+      "luminance_Pearson_r": 0.7578,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s2",
+      "original_video_timestamp_seconds": 32.2,
+      "candidate_mode": "noBorder",
+      "luminance_Pearson_r": 0.3793,
+      "reference_is_lossy_scaled_video": true
+    },
+    {
+      "transition": "s2",
+      "original_video_timestamp_seconds": 32.2,
+      "candidate_mode": "noScale",
+      "luminance_Pearson_r": 0.7583,
+      "reference_is_lossy_scaled_video": true
+    }
+  ]
+}

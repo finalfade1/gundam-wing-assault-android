@@ -1,0 +1,30 @@
+{
+  "checkpoint": 187,
+  "audited_at_utc": "2026-10-21T18:40:27Z",
+  "published_cp186_manifest_files": 859,
+  "identical_inherited_files": 858,
+  "changed_inherited_files": [
+    "android_studio/app/src/main/assets/index.html"
+  ],
+  "prior_validation_runs": 52,
+  "new_integration_test_commands": 1,
+  "new_dom_test_commands": 1,
+  "new_js_syntax_checks": 2,
+  "total_passed_validation_runs": 56,
+  "new_behavior_test_groups": 7,
+  "original_source_verified": true,
+  "original_Lingo_scripts_preserved": 38,
+  "cp175_runtime_source_unchanged": true,
+  "cp168_damage_source_unchanged": true,
+  "cp170_commit_source_unchanged": true,
+  "battleOver_delivered_only_on_source_neutralization": true,
+  "score149_sprite_timer_advances_in_optin_mode": true,
+  "research_lethal_auto_choice_frame150_reached": true,
+  "original_frame150_showall_reused": true,
+  "research_score165_reached": true,
+  "grid_armor_committed": false,
+  "returned_to_grid89": false,
+  "nativeDirector7ParityVerified": false,
+  "historical_flash_scalemode_certified": false,
+  "modern_android_apk_built": false
+}

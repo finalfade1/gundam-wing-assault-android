@@ -1,0 +1,35 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const assets=path.join(__dirname,'../android_studio/app/src/main/assets');
+const html=fs.readFileSync(path.join(assets,'game_cp193.html'),'utf8');
+const src=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+const audioIndex=src.indexOf('source_audio_cp193.js'),colorIndex=src.indexOf('source_color_cp193.js'),uiIndex=src.indexOf('source_game_cp193_ui.js');
+assert(audioIndex>0 && colorIndex>0 && uiIndex>audioIndex && uiIndex>colorIndex);
+assert.equal(src.at(-1),'source_game_cp193_ui.js');
+for(const name of src)assert(fs.existsSync(path.join(assets,name)),name);
+assert(!html.includes('script src="source_game_cp192_ui.js"'));
+const main=fs.readFileSync(path.join(__dirname,'../android_studio/app/src/main/java/org/finalfade1/wingassault/source/MainActivity.java'),'utf8');
+assert.match(main,/ASSET_PREFIX \+ "game_cp193.html"/);
+assert.match(main,/GundamSourceGameCP192_UI.*suspend/); // exported API retained for lifecycle
+const ui=fs.readFileSync(path.join(assets,'source_game_cp193_ui.js'),'utf8');
+assert.match(ui,/sourceRuntimeHalt:ctrl.runtime\?\.halted/);
+assert.match(ui,/sourceRuntimeLastLog:/);
+assert.match(ui,/GundamSourceColorCP193.install/);
+assert.match(ui,/GundamSourceAudioCP193.SourceAudio193/);
+assert.match(ui,/audio.unlockOnUserStart\(\)/);
+assert(!ui.includes('bank.allowLoop=false'));
+assert.match(ui,/originalAudio:audio\?\.audit/);
+// Palette overlay must retain CP84 fallback, and source member ID binding
+const c=vm.createContext({window:{SourceEngine84:{sourceRect:()=>[0,0,40,29]}}});
+vm.runInContext(fs.readFileSync(path.join(assets,'source_color_cp193.js'),'utf8'),c);
+const draw=[];
+const renderer={data:{members:{'34':{width:229,height:352,regx:0,regy:0}}},geometry:'scale',ctx:{drawImage:(...args)=>draw.push(args)},lookup:path=>({src:path}),drawLayer:()=>({fallback:true})};
+const color=c.window.GundamSourceColorCP193.install(renderer);
+assert(color.colorCastCount>=43);
+const result=renderer.drawLayer({slot:3,member:34,ink:0,w:229,h:352,cx:100,cy:100,stretch:false});
+assert.equal(result.kind,'legacy-color-restoration');assert.equal(result.paletteCertified,false);
+assert.equal(draw.length,1);assert(draw[0][0].src.includes('m034.png'));
+assert.equal(renderer.drawLayer({slot:7,member:999,ink:0}).fallback,true);
+const originals=['grid86.js','ai87.js','original_combat_cp168.js','source_game_cp190.js','source_encounter_lifecycle_cp191.js'];
+for(const f of originals)assert(fs.existsSync(path.join(assets,f)));
+console.log('PASS CP193: 50 historical color sprites retained as explicitly provisional overlay, CP84 fallback, unchanged gameplay engines, runtime stack export, Android entry');

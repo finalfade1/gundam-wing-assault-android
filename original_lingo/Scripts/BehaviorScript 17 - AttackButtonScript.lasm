@@ -1,0 +1,71 @@
+property sprt, opacity, DIRECTION
+global GundamAttack, BotAttack
+
+on new me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 133 ............................. opacity = 0
+  [  4] getparam 0 .............................. <me>
+  [  6] getobjprop 99 ........................... <me.spriteNum>
+  [  9] setprop 98 .............................. sprt = me.spriteNum
+  [ 12] getprop 98 .............................. <sprt>
+  [ 15] getprop 133 ............................. <opacity>
+  [ 18] pushint8 28 ............................. <28>
+  [ 21] set 6 ................................... set the blend of sprite sprt to opacity
+  [ 23] pushzero ................................ <0>
+  [ 24] setprop 134 ............................. DIRECTION = 0
+  [ 27] ret
+end
+
+on mouseEnter me
+  [  0] pushint8 20 ............................. <20>
+  [  3] setprop 134 ............................. DIRECTION = 20
+  [  6] ret
+end
+
+on mouseLeave me
+  [  0] pushint8 20 ............................. <20>
+  [  3] inv ..................................... <-20>
+  [  4] setprop 134 ............................. DIRECTION = -20
+  [  7] ret
+end
+
+on doyourthing me
+  [  0] getprop 133 ............................. <opacity>
+  [  3] getprop 134 ............................. <DIRECTION>
+  [  6] add ..................................... <opacity + DIRECTION>
+  [  7] setprop 133 ............................. opacity = opacity + DIRECTION
+  [ 10] getprop 133 ............................. <opacity>
+  [ 13] pushint8 100 ............................ <100>
+  [ 16] gt ...................................... <opacity > 100>
+  [ 17] jmpifz [ 26] ............................ if opacity > 100 then
+  [ 20] pushint8 100 ............................ <100>
+  [ 23] setprop 133 ............................. opacity = 100
+  [ 26] getprop 133 ............................. <opacity>
+  [ 29] pushzero ................................ <0>
+  [ 30] lt ...................................... <opacity < 0>
+  [ 31] jmpifz [ 38] ............................ if opacity < 0 then
+  [ 34] pushzero ................................ <0>
+  [ 35] setprop 133 ............................. opacity = 0
+  [ 38] getprop 98 .............................. <sprt>
+  [ 41] getprop 133 ............................. <opacity>
+  [ 44] pushint8 28 ............................. <28>
+  [ 47] set 6 ................................... set the blend of sprite sprt to opacity
+  [ 49] ret
+end
+
+on mouseDown me
+  [  0] pushint8 2 .............................. <2>
+  [  3] pushcons 0 .............................. <"click.aif ">
+  [  5] pusharglistnoret 2 ...................... <2, "click.aif ">
+  [  7] extcall 105 ............................. puppetSound(2, "click.aif ")
+  [ 10] getprop 98 .............................. <sprt>
+  [ 13] pushint8 35 ............................. <35>
+  [ 16] get 6 ................................... <the memberNum of sprite sprt>
+  [ 18] pusharglist 1 ........................... <the memberNum of sprite sprt>
+  [ 20] extcall 17 .............................. <member(the memberNum of sprite sprt)>
+  [ 22] getobjprop 106 .......................... <member(the memberNum of sprite sprt).name>
+  [ 25] setglobal 56 ............................ GundamAttack = member(the memberNum of sprite sprt).name
+  [ 28] pusharglistnoret 0 ...................... <>
+  [ 30] extcall 8 ............................... Battle()
+  [ 32] ret
+end

@@ -1,0 +1,672 @@
+[
+  {
+    "source_script": "BehaviorScript 15 - WeaponButtonScript.ls",
+    "line": 47,
+    "handler": "mouseDown",
+    "source_text": "set the member of sprite 5 to gGundamWeapon",
+    "sprite_target_expression": "5",
+    "member_expression": "gGundamWeapon",
+    "assignment_kind": "computed_or_variable",
+    "literal_name": null,
+    "native_internal_candidates": [],
+    "resolution": "not_literal",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 15 - WeaponButtonScript.ls",
+    "line": 48,
+    "handler": "mouseDown",
+    "source_text": "set the member of sprite 6 to gBotWeapon",
+    "sprite_target_expression": "6",
+    "member_expression": "gBotWeapon",
+    "assignment_kind": "computed_or_variable",
+    "literal_name": null,
+    "native_internal_candidates": [],
+    "resolution": "not_literal",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 15 - WeaponButtonScript.ls",
+    "line": 51,
+    "handler": "mouseDown",
+    "source_text": "set the member of sprite 5 to \"DEATH SCYTHE SWORD\"",
+    "sprite_target_expression": "5",
+    "member_expression": "\"DEATH SCYTHE SWORD\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "DEATH SCYTHE SWORD",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 77,
+        "source_name": "DEATH SCYTHE SWORD",
+        "CASt_resource": 1964
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 15 - WeaponButtonScript.ls",
+    "line": 54,
+    "handler": "mouseDown",
+    "source_text": "set the member of sprite 5 to \"SANDROCK SWORD\"",
+    "sprite_target_expression": "5",
+    "member_expression": "\"SANDROCK SWORD\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "SANDROCK SWORD",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 76,
+        "source_name": "SANDROCK SWORD",
+        "CASt_resource": 2038
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 15 - WeaponButtonScript.ls",
+    "line": 57,
+    "handler": "mouseDown",
+    "source_text": "set the member of sprite 5 to \"SHENLONG SWORD\"",
+    "sprite_target_expression": "5",
+    "member_expression": "\"SHENLONG SWORD\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "SHENLONG SWORD",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 75,
+        "source_name": "SHENLONG SWORD",
+        "CASt_resource": 2078
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 15 - WeaponButtonScript.ls",
+    "line": 60,
+    "handler": "mouseDown",
+    "source_text": "set the member of sprite 5 to \"HEAVYARMS Gun\"",
+    "sprite_target_expression": "5",
+    "member_expression": "\"HEAVYARMS Gun\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "HEAVYARMS Gun",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 78,
+        "source_name": "HEAVYARMS Gun",
+        "CASt_resource": 2090
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 15 - WeaponButtonScript.ls",
+    "line": 63,
+    "handler": "mouseDown",
+    "source_text": "set the member of sprite 5 to \"WING GUNDAM LASER\"",
+    "sprite_target_expression": "5",
+    "member_expression": "\"WING GUNDAM LASER\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "WING GUNDAM LASER",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 74,
+        "source_name": "WING GUNDAM LASER",
+        "CASt_resource": 2324
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 15 - WeaponButtonScript.ls",
+    "line": 67,
+    "handler": "mouseDown",
+    "source_text": "set the member of sprite 6 to \"TALLGEESE Gun\"",
+    "sprite_target_expression": "6",
+    "member_expression": "\"TALLGEESE Gun\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "TALLGEESE Gun",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 81,
+        "source_name": "TALLGEESE Gun",
+        "CASt_resource": 2037
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 2 - GundamScript.ls",
+    "line": 50,
+    "handler": "CheckGrid",
+    "source_text": "set the member of sprite grid to \"grid5\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid5\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid5",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 18,
+        "source_name": "Grid5",
+        "CASt_resource": 171
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 2 - GundamScript.ls",
+    "line": 52,
+    "handler": "CheckGrid",
+    "source_text": "set the member of sprite grid to \"grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 2 - GundamScript.ls",
+    "line": 81,
+    "handler": "showPossible",
+    "source_text": "set the member of sprite g to \"grid4\"",
+    "sprite_target_expression": "g",
+    "member_expression": "\"grid4\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid4",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 19,
+        "source_name": "Grid4",
+        "CASt_resource": 180
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 2 - GundamScript.ls",
+    "line": 93,
+    "handler": "HidePossible",
+    "source_text": "set the member of sprite i to \"Grid1\"",
+    "sprite_target_expression": "i",
+    "member_expression": "\"Grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "Grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 2 - GundamScript.ls",
+    "line": 114,
+    "handler": "startmoving",
+    "source_text": "set the member of sprite grid to \"grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 2 - GundamScript.ls",
+    "line": 145,
+    "handler": "MOVEIT",
+    "source_text": "set the member of sprite grid to \"Grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"Grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "Grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 3 - BotScript.ls",
+    "line": 52,
+    "handler": "CheckGrid",
+    "source_text": "set the member of sprite grid to \"grid6\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid6\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid6",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 20,
+        "source_name": "Grid6",
+        "CASt_resource": 184
+      },
+      {
+        "cast_library": 1,
+        "cast_member": 32,
+        "source_name": "Grid6",
+        "CASt_resource": 1589
+      }
+    ],
+    "resolution": "ambiguous_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 3 - BotScript.ls",
+    "line": 54,
+    "handler": "CheckGrid",
+    "source_text": "set the member of sprite grid to \"grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 3 - BotScript.ls",
+    "line": 62,
+    "handler": "startmoving",
+    "source_text": "set the member of sprite grid to \"grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 3 - BotScript.ls",
+    "line": 65,
+    "handler": "startmoving",
+    "source_text": "set the member of sprite grid to \"grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 3 - BotScript.ls",
+    "line": 93,
+    "handler": "MOVEIT",
+    "source_text": "set the member of sprite grid to \"Grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"Grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "Grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 30 - GuardBotScript.ls",
+    "line": 115,
+    "handler": "CheckGrid",
+    "source_text": "set the member of sprite grid to \"grid6\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid6\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid6",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 20,
+        "source_name": "Grid6",
+        "CASt_resource": 184
+      },
+      {
+        "cast_library": 1,
+        "cast_member": 32,
+        "source_name": "Grid6",
+        "CASt_resource": 1589
+      }
+    ],
+    "resolution": "ambiguous_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 30 - GuardBotScript.ls",
+    "line": 117,
+    "handler": "CheckGrid",
+    "source_text": "set the member of sprite grid to \"grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 30 - GuardBotScript.ls",
+    "line": 125,
+    "handler": "startmoving",
+    "source_text": "set the member of sprite grid to \"grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 30 - GuardBotScript.ls",
+    "line": 128,
+    "handler": "startmoving",
+    "source_text": "set the member of sprite grid to \"grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 30 - GuardBotScript.ls",
+    "line": 156,
+    "handler": "MOVEIT",
+    "source_text": "set the member of sprite grid to \"Grid1\"",
+    "sprite_target_expression": "grid",
+    "member_expression": "\"Grid1\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "Grid1",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 16,
+        "source_name": "Grid1",
+        "CASt_resource": 132
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 4 - Grid Script.ls",
+    "line": 15,
+    "handler": "mouseEnter",
+    "source_text": "set the member of sprite the currentSpriteNum to member(\"Grid2\")",
+    "sprite_target_expression": "the currentSpriteNum",
+    "member_expression": "member(\"Grid2\")",
+    "assignment_kind": "direct_member_call",
+    "literal_name": "Grid2",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 17,
+        "source_name": "Grid2",
+        "CASt_resource": 186
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 4 - Grid Script.ls",
+    "line": 26,
+    "handler": "mouseLeave",
+    "source_text": "set the member of sprite the currentSpriteNum to member(\"Grid4\")",
+    "sprite_target_expression": "the currentSpriteNum",
+    "member_expression": "member(\"Grid4\")",
+    "assignment_kind": "direct_member_call",
+    "literal_name": "Grid4",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 19,
+        "source_name": "Grid4",
+        "CASt_resource": 180
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 4 - Grid Script.ls",
+    "line": 51,
+    "handler": "mouseUp",
+    "source_text": "set the member of sprite the currentSpriteNum to member(\"Grid5\")",
+    "sprite_target_expression": "the currentSpriteNum",
+    "member_expression": "member(\"Grid5\")",
+    "assignment_kind": "direct_member_call",
+    "literal_name": "Grid5",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 18,
+        "source_name": "Grid5",
+        "CASt_resource": 171
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 7 - BATTLEINIT.ls",
+    "line": 21,
+    "handler": "new",
+    "source_text": "set the member of sprite 26 to RealName",
+    "sprite_target_expression": "26",
+    "member_expression": "RealName",
+    "assignment_kind": "computed_or_variable",
+    "literal_name": null,
+    "native_internal_candidates": [],
+    "resolution": "not_literal",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 7 - BATTLEINIT.ls",
+    "line": 23,
+    "handler": "new",
+    "source_text": "set the member of sprite 3 to nmeBig",
+    "sprite_target_expression": "3",
+    "member_expression": "nmeBig",
+    "assignment_kind": "computed_or_variable",
+    "literal_name": null,
+    "native_internal_candidates": [],
+    "resolution": "not_literal",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "BehaviorScript 7 - BATTLEINIT.ls",
+    "line": 34,
+    "handler": "new",
+    "source_text": "set the member of sprite 4 to nmeBig",
+    "sprite_target_expression": "4",
+    "member_expression": "nmeBig",
+    "assignment_kind": "computed_or_variable",
+    "literal_name": null,
+    "native_internal_candidates": [],
+    "resolution": "not_literal",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "MovieScript 1 - Start Script.ls",
+    "line": 96,
+    "handler": "FindGrid",
+    "source_text": "set the member of sprite i to \"grid5\"",
+    "sprite_target_expression": "i",
+    "member_expression": "\"grid5\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid5",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 18,
+        "source_name": "Grid5",
+        "CASt_resource": 171
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "MovieScript 1 - Start Script.ls",
+    "line": 99,
+    "handler": "FindGrid",
+    "source_text": "set the member of sprite i to \"grid7\"",
+    "sprite_target_expression": "i",
+    "member_expression": "\"grid7\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "grid7",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 21,
+        "source_name": "Grid7",
+        "CASt_resource": 616
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "MovieScript 1 - Start Script.ls",
+    "line": 112,
+    "handler": "Battle",
+    "source_text": "set the member of sprite 5 to nme && \"shield\"",
+    "sprite_target_expression": "5",
+    "member_expression": "nme && \"shield\"",
+    "assignment_kind": "computed_or_variable",
+    "literal_name": null,
+    "native_internal_candidates": [],
+    "resolution": "not_literal",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "MovieScript 1 - Start Script.ls",
+    "line": 180,
+    "handler": "FindWinner",
+    "source_text": "set the member of sprite 5 to \"Explosions2\"",
+    "sprite_target_expression": "5",
+    "member_expression": "\"Explosions2\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "Explosions2",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 120,
+        "source_name": "Explosions2",
+        "CASt_resource": 1919
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  },
+  {
+    "source_script": "MovieScript 1 - Start Script.ls",
+    "line": 195,
+    "handler": "FindWinner",
+    "source_text": "set the member of sprite 6 to \"Explosions2\"",
+    "sprite_target_expression": "6",
+    "member_expression": "\"Explosions2\"",
+    "assignment_kind": "direct_literal",
+    "literal_name": "Explosions2",
+    "native_internal_candidates": [
+      {
+        "cast_library": 1,
+        "cast_member": 120,
+        "source_name": "Explosions2",
+        "CASt_resource": 1919
+      }
+    ],
+    "resolution": "unique_name",
+    "dispatch_observed": false
+  }
+]

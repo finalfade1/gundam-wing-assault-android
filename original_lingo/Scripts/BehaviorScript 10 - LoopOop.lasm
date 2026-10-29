@@ -1,0 +1,18 @@
+global MovieState
+
+on exitFrame
+  [  0] getglobal 29 ............................ <MovieState>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <MovieState = 0>
+  [  4] jmpifz [ 11] ............................ if MovieState = 0 then
+  [  7] pusharglistnoret 0 ...................... <>
+  [  9] extcall 4 ............................... startit()
+  [ 11] pushsymb 89 ............................. <#doyourthing>
+  [ 14] pusharglistnoret 1 ...................... <#doyourthing>
+  [ 16] extcall 118 ............................. sendAllSprites(#doyourthing)
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] thebuiltin 19 ........................... <the frame>
+  [ 23] pusharglistnoret 1 ...................... <the frame>
+  [ 25] extcall 20 .............................. go(the frame)
+  [ 27] ret
+end

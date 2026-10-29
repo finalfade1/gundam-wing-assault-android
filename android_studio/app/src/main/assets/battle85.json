@@ -1,0 +1,71 @@
+{
+  "checkpoint": 85,
+  "source_script": "MovieScript 1 - Start Script.ls",
+  "sha256": "b17327a77c7fe4771f457e5f2b919863e880706e0b84a14ba379bc4be1bab002",
+  "original_startit_not_executed": true,
+  "original_roster": [
+    "WING GUNDAM",
+    "DEATH SCYTHE",
+    "HEAVY ARMS",
+    "SANDROCK",
+    "SHENLONG",
+    "MOBILE DOLL ALPHA",
+    "MOBILE DOLL BRAVO",
+    "MOBILE DOLL CHARLIE",
+    "MOBILE DOLL DELTA",
+    "MOBILE DOLL ECHO",
+    "MOBILE DOLL FOXTROT",
+    "MOBILE DOLL GOLF",
+    "MOBILE DOLL HOTEL",
+    "MOBILE DOLL INDIA",
+    "TALLGEESE",
+    "MOBILE DOLL JUPITER"
+  ],
+  "original_armor": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    4,
+    5,
+    4
+  ],
+  "battle_rules": {
+    "GUNDAM_beats": [
+      [
+        "LASER",
+        "SWORD"
+      ],
+      [
+        "GUN",
+        "LASER"
+      ],
+      [
+        "SWORD",
+        "GUN"
+      ]
+    ],
+    "GUNDAM_armor_damage_if_bot_wins": {
+      "ATTACK": 2,
+      "DEFEND": 1,
+      "NONE": 3
+    },
+    "BOT_armor_damage_if_gundam_wins": {
+      "ATTACK": 2,
+      "DEFEND": 0,
+      "NONE": 0
+    },
+    "tie_override_for_same_weapon": true,
+    "none_attack_forces_bot_win": true
+  },
+  "warning": "Pure candidate calculation of recovered Lingo only; actual stage/score runtime, actor identities and side effects unverified."
+}

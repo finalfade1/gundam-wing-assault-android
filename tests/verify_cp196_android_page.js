@@ -1,0 +1,13 @@
+'use strict';const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const A=path.join(__dirname,'../android_studio/app/src/main/assets');
+const html=fs.readFileSync(path.join(A,'game_cp196.html'),'utf8'),scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(x=>x[1]);
+for(const file of scripts)assert(fs.existsSync(path.join(A,file)),'Missing script '+file);
+assert(scripts.indexOf('wing_score_stage195.js')<scripts.indexOf('wing_source_fidelity196.js'));
+assert(scripts.indexOf('wing_source_fidelity196.js')<scripts.indexOf('wing_app196.js'));
+assert(scripts.indexOf('wing_event_clock195.js')<scripts.indexOf('wing_app196.js'));
+assert(fs.readFileSync(path.join(__dirname,'../android_studio/app/src/main/java/org/finalfade1/wingassault/source/MainActivity.java'),'utf8').includes('game_cp196.html'));
+assert(fs.readFileSync(path.join(__dirname,'../android_studio/app/build.gradle'),'utf8').includes('versionCode 196'));
+assert(/WingPresentation196\(canvas\)/.test(fs.readFileSync(path.join(A,'wing_app196.js'),'utf8')));
+assert(/root.GundamSourceGameCP191/.test(fs.readFileSync(path.join(A,'wing_runtime194.js'),'utf8')),'Single-source gameplay engine changed');
+assert(!/setTimeout\(clockStep,\s*85\)/.test(fs.readFileSync(path.join(A,'wing_app196.js'),'utf8')));
+console.log('PASS CP196 Android page: correct launch, original renderer inheritance, event-clock independence, preserved CP191 game authority');

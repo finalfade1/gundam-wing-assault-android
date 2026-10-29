@@ -1,0 +1,13 @@
+property sprt
+
+on new me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 99 ........................... <me.spriteNum>
+  [  5] setprop 98 .............................. sprt = me.spriteNum
+  [  8] getprop 98 .............................. <sprt>
+  [ 11] pusharglist 1 ........................... <sprt>
+  [ 13] extcall 49 .............................. <sprite(sprt)>
+  [ 16] pushint8 1 .............................. <1>
+  [ 19] setobjprop 127 .......................... sprite(sprt).static = 1
+  [ 22] ret
+end

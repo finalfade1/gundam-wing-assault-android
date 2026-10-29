@@ -1,0 +1,26 @@
+{
+  "original_assets": [
+    "XMED-3178.bin",
+    "XMED-3180.bin"
+  ],
+  "s1_nested_depths": 40,
+  "s2_nested_depths": 34,
+  "shared_depths": 34,
+  "different_shared_depths": 29,
+  "s1_unique_depths": [
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40"
+  ],
+  "s2_unique_depths": [],
+  "nested_color_multiply": [
+    256,
+    256,
+    256,
+    102
+  ],
+  "warning": "Saved SWF placement geometry only; not the Director 7 composite or runtime playback"
+}

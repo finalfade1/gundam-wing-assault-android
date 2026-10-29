@@ -1,0 +1,42 @@
+{
+  "checkpoint": 168,
+  "title": "Original-Lingo source-driven Android battle handler port",
+  "previous_checkpoint_preserved": true,
+  "previous_cp167_files": 593,
+  "previous_cp167_files_byte_identical": 592,
+  "previous_cp167_files_deliberately_modified": {
+    "android_studio/app/src/main/assets/index.html": {
+      "old": "56af9eba38b52de0c007609e79680fc1e6dfcb7c9d9845d8cf6b0b5f3382640c",
+      "new": "57f977bdf43dd5f9a93cf87845f1fd828d2cdef8d2b74e9d7c69ae655348e652"
+    }
+  },
+  "new_files": [
+    "CP168_RECOVERED_SOURCE_RULES.json",
+    "CP168_SOURCE_HANDLER_CENSUS.json",
+    "README_CP168.md",
+    "android_studio/app/src/main/assets/combat_rules_cp168.js",
+    "android_studio/app/src/main/assets/original_combat_cp168.js",
+    "android_studio/app/src/main/assets/original_combat_cp168_ui.js",
+    "tests/test_cp168_browser.py",
+    "tests/verify_cp168.js",
+    "tools/audit_source_coverage_cp168.py",
+    "tools/derive_cp168_rules.py"
+  ],
+  "full_lingo_compiler": false,
+  "Android_APK_compiled": false,
+  "android_build_reason": "Android SDK 35 and Gradle unavailable in this environment",
+  "offline_source_runtime_JS_tests": "PASSED",
+  "browser_manual_test": "BLOCKED_BY_ADMINISTRATOR",
+  "source_scripts_preserved": 38,
+  "native_lingo_handlers_total": 118,
+  "bounded_compiled_or_planned_handler_count": 12,
+  "handlers_not_yet_translated": 106,
+  "unit_regression_checks": 702,
+  "original_DCR_sha256": "7f2b439d1956b465016b62f6d95e083ed21dc322cb1b90ca3230e5ad9b7b63aa",
+  "exact_original_201x_movie_editable_project_unavailable": true,
+  "warnings": [
+    "Original Director 7 stage effects are emitted as ordered commands, not executed by this experimental renderer.",
+    "Random(3) Director RNG sequence not inferred; supplied outcome is explicit.",
+    "Unverified stage/event ordering and original RGB palettes remain blocked."
+  ]
+}

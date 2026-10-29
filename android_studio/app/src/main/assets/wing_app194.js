@@ -1,0 +1,66 @@
+/* CP194 user-facing game. One input controller, one canvas, one sound bank.
+ * Developer diagnostics can be opened separately and never overlay play.
+ */
+(function(root){'use strict';
+const el=id=>document.getElementById(id),canvas=el('game'),stage=new root.GundamWingStage194.WingPresentation194(canvas);
+let audio=null,bank=null,clock=0,paused=false,blocked=null,sourceErrors=[];
+const rng=n=>1+Math.floor(Math.random()*n);
+let controller=new root.GundamWingUnified194.UnifiedWing194({random7:()=>rng(7),random3:()=>rng(3),guardDraw:()=>rng(3),fallbackDraw:()=>rng(3)});
+root.addEventListener('error',e=>{sourceErrors.push({message:String(e.message),source:e.filename,line:e.lineno});});
+root.addEventListener('unhandledrejection',e=>{sourceErrors.push({message:String(e.reason?.stack||e.reason)});});
+const diagnostics=el('diagnostics');
+function exportTrace(){const trace=JSON.stringify({checkpoint:194,at:new Date().toISOString(),controller:controller.audit(),presentation:stage.audit(),audio:audio?.audit(),
+ errors:sourceErrors,viewport:{width:root.innerWidth,height:root.innerHeight,devicePixelRatio:root.devicePixelRatio}},null,2);
+ if(root.LocalDiagnosticExport?.exportSourceTrace)root.LocalDiagnosticExport.exportSourceTrace(trace);
+ else {const blob=new Blob([trace],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Gundam_CP194_Trace.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+}
+function ensureAudio(){if(bank)return;try{bank=new root.SourceAudio90.SoundBank90(root.SOURCE_AUDIO89,root.SOURCE_PCM90);audio=new root.GundamWingAudio194.WingSound194(bank);}catch(e){sourceErrors.push({message:'Audio init failed: '+String(e)});}}
+function dispatch(type,value){let result;
+ try{
+  if(type==='RESTART'){controller.restart();result={status:'RESTARTED'};if(audio)audio.change('INTRO');}
+  else {
+   if(type==='INTRO_NEXT'&&!audio){ensureAudio();audio?.startOnGesture();}
+   if(audio&&!audio.unlocked){audio.resumeGesture();audio.change(controller.game?'GRID':'INTRO');}
+   result=controller.dispatch(type,value);
+   if(result.status!=='IGNORED_LOCKED'&&result.status!=='IGNORED_TRANSITION_OR_NONINTERACTIVE')audio?.action(type);
+  }
+ }catch(e){blocked={message:String(e.message),stack:String(e.stack||e)};sourceErrors.push(blocked);}
+ render();return result;
+}
+function render(){const snap=controller.snapshot();stage.draw(snap,controller.game);
+ if(controller.game){audio?.update(snap,controller.game);}
+ if(snap.error||blocked){el('devError').hidden=false;el('devError').textContent=(snap.error?.message||blocked?.message||'Unknown error').slice(0,400);}
+ else el('devError').hidden=true;
+ el('phase').textContent=['TITLE','BRIEFING','INSTRUCTIONS','BATTLE_KEY'].includes(snap.scene)?'':snap.scene;
+ if(!diagnostics.hidden){el('debugText').textContent=`${snap.scene}  ·  frame ${snap.frame}  ·  ${snap.phase}\n${snap.error?.stack||''}\n${controller.history.slice(-6).map(v=>v.name+' '+v.frame).join('\n')}`;}
+}
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*432/r.width,y:(e.clientY-r.top)*330/r.height};}
+function onPoint(e){if(paused||blocked)return;const p=point(e),hit=stage.hit(p.x,p.y);
+ if(hit){dispatch(hit.type,hit.value);return;}
+ const s=controller.snapshot();if(s.scene!=='GRID'||s.locked||s.control!=='GRID')return;
+ const g=s.state;
+ // Original CP86 gives all legal move cells. Never synthesize a new route.
+ const unit=g.units.filter(u=>u.alive&&u.side==='player').map(u=>({u,d:Math.hypot(u.x-p.x,u.y-p.y)})).sort((a,b)=>a.d-b.d)[0];
+ if(unit&&unit.d<19){dispatch('SELECT',unit.u.slot);return;}
+ const target=(g.legal||[]).map(n=>controller.game.boot.grid.grid[n]).filter(Boolean)
+  .map(h=>({h,d:Math.hypot(h.x-p.x,h.y-p.y)})).sort((a,b)=>a.d-b.d)[0];
+ if(target&&target.d<22)dispatch('MOVE',target.h.slot);
+}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();onPoint(e);});
+el('menu').addEventListener('click',()=>{diagnostics.hidden=!diagnostics.hidden;render();});
+el('export').addEventListener('click',exportTrace);
+el('pause').addEventListener('click',()=>{paused=!paused;el('pause').textContent=paused?'Resume':'Pause';if(paused)audio?.suspend();else {audio?.resumeGesture();audio?.change(controller.game?'GRID':'INTRO');}render();});
+el('mute').addEventListener('click',()=>{ensureAudio();audio?.mute(!audio.muted);el('mute').textContent=audio?.muted?'Sound on':'Mute';});
+root.addEventListener('blur',()=>{paused=true;audio?.suspend();});
+root.addEventListener('pagehide',()=>{paused=true;audio?.suspend();});
+root.addEventListener('focus',()=>{if(paused){el('resumeHint').hidden=false;}});
+el('resumeHint').addEventListener('click',()=>{paused=false;audio?.resumeGesture();audio?.change(controller.game?'GRID':'INTRO');el('resumeHint').hidden=true;render();});
+function clockStep(){if(!paused&&!blocked){const r=controller.step();if(r?.status==='BLOCKED')sourceErrors.push({event:'game blocked',snapshot:controller.snapshot()});}
+ render();clock=setTimeout(clockStep,85);}
+root.GundamWingApp194={state:()=>controller.snapshot(),dispatch,step:()=>controller.step(),audit:()=>controller.audit(),exportTrace,
+ suspend:()=>{paused=true;audio?.suspend();}};
+// The CP192-compiled WebView host is intentionally reused by the offline APK.
+// Its native onPause() already calls this legacy bridge by name.
+root.GundamSourceGameCP192_UI={suspend:()=>root.GundamWingApp194.suspend(),state:()=>controller.snapshot()};
+render();clockStep();
+})(window);

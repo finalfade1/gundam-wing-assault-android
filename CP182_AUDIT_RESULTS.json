@@ -1,0 +1,214 @@
+{
+  "checkpoint": 182,
+  "time_utc": "2026-10-21T14:17:26Z",
+  "original_DCR_SHA256": "7f2b439d1956b465016b62f6d95e083ed21dc322cb1b90ca3230e5ad9b7b63aa",
+  "recovered_original_Lingo_sources": 38,
+  "source_handler_declarations": 118,
+  "original_score_frames": 363,
+  "prior_CP181_manifest_files": 756,
+  "inherited_file_preserved_byte_identical": 755,
+  "intentionally_edited_inherited_files": [
+    "android_studio/app/src/main/assets/index.html"
+  ],
+  "new_test_commands": [
+    "tests/verify_cp182_capture_safety.js",
+    "tests/verify_cp182_fixture_bridge.js",
+    "tests/verify_cp182_battleinit_matrix.js",
+    "tests/verify_cp182_dom.js",
+    "tests/verify_cp182_original_dir.js"
+  ],
+  "all_regression_commands": 34,
+  "results": [
+    {
+      "file": "tests/verify_cp167.js",
+      "status": "PASS",
+      "last_line": "PASS CP167: preserved original source hashes, all seven exact Lingo strategies, roster, armor, AI/grid offsets and runtime source order."
+    },
+    {
+      "file": "tests/verify_cp168.js",
+      "status": "PASS",
+      "last_line": "PASS CP168: 110 independent checks, 27 weapon/stance cases, 55 pilot/enemy mappings, 6 native artwork overrides, kill/draw/timeout and no-mutation regressions."
+    },
+    {
+      "file": "tests/verify_cp169.js",
+      "status": "PASS",
+      "last_line": "}"
+    },
+    {
+      "file": "tests/verify_cp170.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":170,\"status\":\"PASS\",\"checks\":19,\"native_legal_movement_tested\":true,\"source_original_damage_used_once\":true,\"go_runtimes_executed\":false}"
+    },
+    {
+      "file": "tests/verify_cp171.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":171,\"status\":\"PASS\",\"assertion_groups\":22,\"source_hitboxes\":5,\"damage_engine\":\"existing CP168/CP85\",\"original_event_loop_executed\":false,\"device_tested\":false}"
+    },
+    {
+      "file": "tests/verify_cp172.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":172,\"status\":\"PASS\",\"tests\":14,\"non_tie_automated_calculation_paths\":12,\"original_Director_full_execution\":false,\"experimental_score_playback_not_certified\":true,\"return_to_grid_blocked\":true}"
+    },
+    {
+      "file": "tests/verify_cp173.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":173,\"status\":\"PASS\",\"cases\":22,\"core_engine_reused\":true,\"source_score_not_native_runtime\":true,\"AI_next_turn_NOT_verified\":true}"
+    },
+    {
+      "file": "tests/verify_cp174.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":174,\"status\":\"PASS\",\"groups\":17,\"original_AI_reused\":true,\"original_Director_scheduler_verified\":false,\"original_rng_seed_verified\":false,\"physical_android_tested\":false}"
+    },
+    {
+      "file": "tests/verify_cp175_runtime.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":175,\"status\":\"PASS\",\"tests\":17,\"sourceScripts\":38,\"sourceHandlers\":118,\"fullDirectorRuntimeCertified\":false,\"originalScoreSourceUsed\":true,\"nativeSourceGraphicsChanged\":false}"
+    },
+    {
+      "file": "tests/verify_cp176_live_bridge.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":176,\"status\":\"PASS\",\"checks\":12,\"authored_battle_handlers\":\"CP168/CP169/CP170 reused\",\"native_source_collision\":true,\"fullDirectorRuntimeCertified\":false,\"physicalAPKTested\":false}"
+    },
+    {
+      "file": "tests/verify_cp177_startup.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":177,\"status\":\"PASS\",\"checks\":15,\"nativeDirectorRuntimeEquivalent\":false,\"completeGamePlayable\":false,\"startitFromUnfilteredOriginalScore\":true}"
+    },
+    {
+      "file": "tests/verify_cp177_dom.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":177,\"status\":\"PASS\",\"actualAppUIHandlersExecuted\":true,\"nativeSourceBindingsUnfiltered\":true,\"originalMovieStartup\":true,\"stageEffectsRendered\":false,\"realBrowserTested\":false}"
+    },
+    {
+      "file": "tests/verify_cp178_battlefield.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":178,\"status\":\"PASS\",\"checks\":13,\"fullOriginalFrame89Bindings\":true,\"cp86Reused\":true,\"nativeDirectorTimingVerified\":false,\"actualAndroidPixelsVerified\":false}"
+    },
+    {
+      "file": "tests/verify_cp178_dom.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":178,\"status\":\"PASS\",\"actualInterfaceHandlers\":true,\"nativeDirectorCompatible\":false,\"sourceScoreFull\":true}"
+    },
+    {
+      "file": "tests/verify_cp171_dom.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":171,\"status\":\"PASS\",\"simulated_dom_events\":true,\"native_score_pointer_verified\":true,\"touch_then_accessible_click\":true,\"damage_once\":true,\"fold_doesnt_replace_bank\":true,\"real_browser\":false}"
+    },
+    {
+      "file": "tests/verify_cp172_dom.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":172,\"status\":\"PASS\",\"actual_UI_script_loaded\":true,\"one_shared_CP170_bridge\":true,\"reused_audio_manager\":true,\"research_score_playback_only\":true,\"real_browser\":false}"
+    },
+    {
+      "file": "tests/verify_cp173_dom.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":173,\"status\":\"PASS\",\"real_UI_handlers_tested\":true,\"reuses_CP172_scheduler\":true,\"reuses_CP170_bridge\":true,\"reuses_CP86_grid\":true,\"no_second_audio_bank\":true,\"real_browser\":false}"
+    },
+    {
+      "file": "tests/verify_cp174_dom.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":174,\"status\":\"PASS\",\"actual_cp174_UI_handlers_loaded\":true,\"shared_CP86_CP87_CP173\":true,\"no_duplicate_audio_bank\":true,\"explicit_research_gate\":true,\"real_browser\":false}"
+    },
+    {
+      "file": "historical_reference/v821/smoke_v821.cjs",
+      "status": "PASS",
+      "last_line": "PASS: 3 weapons x 3 stances, 5 pilot swords and shields, independent opponent equipment, intro audio loop and transition"
+    },
+    {
+      "file": "tests/verify_cp179_source_turn.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":179,\"status\":\"PASS\",\"testGroups\":11,\"nativeBitmapRolloverImplemented\":false,\"director7SameCastLookupVerifiedByManual\":true,\"originalMovieCycleParity\":false}"
+    },
+    {
+      "file": "tests/verify_cp179_dom.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":179,\"status\":\"PASS\",\"simulatedUIActions\":true,\"sourceTurnDemo\":true,\"actualAndroidDisplayTested\":false,\"originalDirectorRolloverTested\":false}"
+    },
+    {
+      "file": "tests/verify_cp180_guard_reentrancy.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":180,\"checks\":8,\"passed\":true,\"sourceGuardDoubleInvocation\":true,\"oneMotionPerReturn\":true,\"realDirectorParityCertified\":false}"
+    },
+    {
+      "file": "tests/verify_cp180_native_collision_bridge.js",
+      "status": "PASS",
+      "last_line": "}"
+    },
+    {
+      "file": "tests/verify_cp180_dom.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":180,\"status\":\"PASS\",\"sourceGuardResearchUI\":true,\"originalSourceNestedCallbacks\":2,\"AndroidDeviceTested\":false}"
+    },
+    {
+      "file": "tests/verify_cp181_collision_go.js",
+      "status": "PASS",
+      "last_line": "}"
+    },
+    {
+      "file": "tests/verify_cp181_navigation_safety.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":181,\"checks\":5,\"sourceGoSamples\":[89,114,130],\"noNativeDirector7EquivalenceClaim\":true,\"originalSourceUntouched\":true}"
+    },
+    {
+      "file": "tests/verify_cp181_dom.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":181,\"status\":\"PASS\",\"sourceNavigationResearchUI\":true,\"originalSourceInputAndMotion\":true,\"AndroidDeviceTested\":false}"
+    },
+    {
+      "file": "tests/verify_cp182_capture_safety.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":182,\"tests\":6,\"passed\":true,\"authenticNativeDirectorStagePixels\":false,\"syntheticFixtureOnly\":true}"
+    },
+    {
+      "file": "tests/verify_cp182_fixture_bridge.js",
+      "status": "PASS",
+      "last_line": "PASS CP182 explicitly NON-ORIGINAL stage fixture executes source ConvertTopict and BATTLEINIT to next fidelity boundary"
+    },
+    {
+      "file": "tests/verify_cp182_battleinit_matrix.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":182,\"matrix\":55,\"passed\":true,\"originalBATTLEINITHandler\":true,\"originalStageRenderingCertified\":false,\"sourceCastNamesMayRequireRuntimeResolution\":true}"
+    },
+    {
+      "file": "tests/verify_cp182_dom.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":182,\"domControlActivated\":true,\"originalFlashSourcePagesVerified\":true,\"traceHonestAboutMissingRenderer\":true,\"passed\":true}"
+    },
+    {
+      "file": "tests/verify_cp182_original_dir.js",
+      "status": "PASS",
+      "last_line": "{\"checkpoint\":182,\"passed\":true,\"originalDirBytes\":1244550,\"originalNativeStrobesCast\":{\"number\":4,\"initialCount\":0},\"originalEmbeddedFWSCount\":5,\"allOriginalAssetsByteVerified\":true,\"originalNativePixelParity\":false}"
+    },
+    {
+      "file": "tools/recover_cp182_original_dir.py",
+      "status": "PASS"
+    },
+    {
+      "file": "tools/audit_cp182_original_swf.py",
+      "status": "PASS"
+    }
+  ],
+  "original_swf_stage_s1_s2_identified": true,
+  "originalUncompressedDirectorDirRecovered": true,
+  "originalInternalStrobesCast4WithZeroMembersVerified": true,
+  "fiveOriginalEmbeddedSWFPayloadsRecoveredAndByteVerified": true,
+  "original_native_stage_renderer_verified": false,
+  "source_bitmap_copy_and_two_cast_slots_verified_with_explicit_test_fixture": true,
+  "synthetic_stage_fixture_is_original_pixels": false,
+  "source_BATTLEINIT_new_ported": true,
+  "synthetic_stage_fixture_reaches_frame106": true,
+  "no_fabricated_stage_in_real_program": true,
+  "actual_full_native_battle_playthrough": false,
+  "historical_Director7_event_parity": false,
+  "apk_compiled": false,
+  "Razr_Fold_tested": false,
+  "modern_android_build_tools": {
+    "java": "/usr/bin/java",
+    "javac": "/usr/bin/javac",
+    "gradle": null,
+    "adb": null,
+    "aapt2": null,
+    "apksigner": null,
+    "zipalign": null
+  }
+}

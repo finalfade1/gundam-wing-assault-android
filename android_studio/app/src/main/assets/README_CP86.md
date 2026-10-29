@@ -1,0 +1,2 @@
+# CP86 browser test rig
+Open `index.html`, then **Show grid simulation**. Original startit positions, unit slots, armor, and offsets are used. The overlay supports manual movement ticks and combat context linked to the original FindWinner formula. This is NOT original runtime timing, AI, or approved game parity. The earlier CP85 sprite-script inspector and combat sandbox remain accessible. If local file loading fails, serve as localhost with Python. No internet needed.

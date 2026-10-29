@@ -1,0 +1,38 @@
+{
+  "source": "original uncompressed Director RIFX project",
+  "s1_s2_FLSH_option_bytes_equal": true,
+  "FLSH_record_bytes": 200,
+  "FLSH_SHA256": "7319bde0d2e8e85e09400b4a56308128857dbb841953441cd35559570d7e9f7e",
+  "nativeFlashMovieFrameCountsVerified": {
+    "kaboom": {
+      "fps": 12.0,
+      "declaredFrames": 25,
+      "physicalShowFrames": 25
+    },
+    "LaserBeam": {
+      "fps": 12.0,
+      "declaredFrames": 2,
+      "physicalShowFrames": 1
+    },
+    "s1": {
+      "fps": 12.0,
+      "declaredFrames": 1,
+      "physicalShowFrames": 1
+    },
+    "s2": {
+      "fps": 12.0,
+      "declaredFrames": 1,
+      "physicalShowFrames": 1
+    },
+    "BanDai": {
+      "fps": 15.0,
+      "declaredFrames": 1,
+      "physicalShowFrames": 1
+    }
+  },
+  "originalScaleModeNumericDecoded": false,
+  "originalLoopFlagDecoded": false,
+  "originalDirectToStageFlagDecoded": false,
+  "originalDirector7XtraRenderingConfirmed": false,
+  "remark": "Physical native SWF content confirmed; Director 7 Flash Asset Xtra settings and in-process playback still require a historical runtime probe."
+}

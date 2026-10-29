@@ -1,0 +1,429 @@
+{
+  "scope": "preserved uploaded Windows diagnostic evidence CP135-166, CRC and index only",
+  "result_archives": 37,
+  "unique_zip_sha256": 36,
+  "duplicate_identical_groups": [
+    [
+      "CP135_RESULT_UPLOAD_THIS(1).zip",
+      "CP135_RESULT_UPLOAD_THIS(2).zip"
+    ]
+  ],
+  "archives": [
+    {
+      "name": "CP135_RESULT_UPLOAD_THIS(1).zip",
+      "sha256": "e0db89af2eacd113b37084282988204709ad35ba67b477e9a757087dded7754b",
+      "size_bytes": 44996,
+      "CRC": "PASS",
+      "files": 11,
+      "key_reports": [
+        "cp135_patch_report.json"
+      ]
+    },
+    {
+      "name": "CP135_RESULT_UPLOAD_THIS(2).zip",
+      "sha256": "e0db89af2eacd113b37084282988204709ad35ba67b477e9a757087dded7754b",
+      "size_bytes": 44996,
+      "CRC": "PASS",
+      "files": 11,
+      "key_reports": [
+        "cp135_patch_report.json"
+      ]
+    },
+    {
+      "name": "CP136C_RESULT_UPLOAD_THIS.zip",
+      "sha256": "58682d8f6b0b53d74ee53f35848fcb66c9dcaa222a8901b2ab1faf0b9e00eff3",
+      "size_bytes": 12202,
+      "CRC": "PASS",
+      "files": 5,
+      "key_reports": [
+        "cp136_report.json"
+      ]
+    },
+    {
+      "name": "CP136_RESULT_UPLOAD_THIS.zip",
+      "sha256": "4e65ef6c6ae334bfe937ae865dd5ce311621962c7868c94c5a6857dc7b6242ef",
+      "size_bytes": 4373,
+      "CRC": "PASS",
+      "files": 7,
+      "key_reports": [
+        "cp136_patch_report.json"
+      ]
+    },
+    {
+      "name": "CP137_RESULT_UPLOAD_THIS.zip",
+      "sha256": "a3f75027848b4794d055eb49dffe2e5cd55259859cdf1dab54c48d02c8ba8616",
+      "size_bytes": 83658,
+      "CRC": "PASS",
+      "files": 8,
+      "key_reports": [
+        "cp137_report.json"
+      ]
+    },
+    {
+      "name": "CP138A_RESULT_UPLOAD_THIS.zip",
+      "sha256": "6af8ba56fed8799ca7ef7478f49824e096b5d4b75629ad85bc151c2fe697b394",
+      "size_bytes": 2185,
+      "CRC": "PASS",
+      "files": 5,
+      "key_reports": [
+        "cp138a_report.json"
+      ]
+    },
+    {
+      "name": "CP138B_RESULT_UPLOAD_THIS.zip",
+      "sha256": "8c2f74d37d3aee3c3ce6eb1fea93110ae3df26c7f5c1e38005b3d080f5422225",
+      "size_bytes": 7624,
+      "CRC": "PASS",
+      "files": 4,
+      "key_reports": [
+        "cp138b_report.json"
+      ]
+    },
+    {
+      "name": "CP139_RESULT_UPLOAD_THIS.zip",
+      "sha256": "1cf9de014190151cbaac79353a2ebde3f9c9443c7ca40a2abcee330d024fa27f",
+      "size_bytes": 45562,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp139_report.json"
+      ]
+    },
+    {
+      "name": "CP140_RESULT_UPLOAD_THIS.zip",
+      "sha256": "c7ea26a2a29c419fb45f30d155d0894f84fd4a114fea7b9ea4c66673b37f5a85",
+      "size_bytes": 4927,
+      "CRC": "PASS",
+      "files": 5,
+      "key_reports": [
+        "cp140_report.json"
+      ]
+    },
+    {
+      "name": "CP141_RESULT_UPLOAD_THIS.zip",
+      "sha256": "b70a6ae01bfed15887d357455146884ba2fc42c52017f97478668173d7f08354",
+      "size_bytes": 19213,
+      "CRC": "PASS",
+      "files": 5,
+      "key_reports": [
+        "cp141_report.json"
+      ]
+    },
+    {
+      "name": "CP142_RESULT_UPLOAD_THIS.zip",
+      "sha256": "e9561a954dce724e6823f35cbd6a92cc84ffc94e5bf0b4d1d900bb6c4b4a77c6",
+      "size_bytes": 8229,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp142_report.json"
+      ]
+    },
+    {
+      "name": "CP143_RESULT_UPLOAD_THIS.zip",
+      "sha256": "e1cd3f8328d19284bf3343bf46b3ea703e34466dfe73fcbe9b6815f54f315cdf",
+      "size_bytes": 13002,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp143_report.json"
+      ]
+    },
+    {
+      "name": "CP144_RESULT_UPLOAD_THIS.zip",
+      "sha256": "aa6efb1c4e93d7102ac4354eea38f55e2f0653cf66a39dc3c2ed3e5c078b9fa1",
+      "size_bytes": 7794,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp144_report.json"
+      ]
+    },
+    {
+      "name": "CP145_RESULT_UPLOAD_THIS.zip",
+      "sha256": "2d3154b0f3d996942ac76f3e4e5f0248cac07ff71f6cac889dc551155f7f707a",
+      "size_bytes": 10421,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp145_report.json"
+      ]
+    },
+    {
+      "name": "CP146_RESULT_UPLOAD_THIS.zip",
+      "sha256": "04207f613c03aa900927d52e524e5adf3f290602431f67987c18af590fb376e0",
+      "size_bytes": 5582,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp146_report.json"
+      ]
+    },
+    {
+      "name": "CP147_RESULT_UPLOAD_THIS.zip",
+      "sha256": "7fb7fec35a296a80b7dcf2cb1efa23089da2dda48b85fa3820df0cac97a8f5b6",
+      "size_bytes": 7771,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp147_report.json"
+      ]
+    },
+    {
+      "name": "CP148_RESULT_UPLOAD_THIS.zip",
+      "sha256": "8863ba4754e1a5afa67e6327dc31d7a970bc571b4c2470f3e56d30958070d75e",
+      "size_bytes": 10202,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp148_report.json"
+      ]
+    },
+    {
+      "name": "CP149_RESULT_UPLOAD_THIS.zip",
+      "sha256": "e8d9878d4c0ce4507bf862b615f85417bdbea3b51f5c456dd4a0183a7d8cbd9a",
+      "size_bytes": 10783,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp149_report.json"
+      ]
+    },
+    {
+      "name": "CP150_RESULT_UPLOAD_THIS.zip",
+      "sha256": "e803ed1ca86d27dd58180827ca1c6fd0d7f9651846a3b59bfb851c5da486ff1b",
+      "size_bytes": 11525,
+      "CRC": "PASS",
+      "files": 7,
+      "key_reports": [
+        "cp150_report.json"
+      ]
+    },
+    {
+      "name": "CP151_RESULT_UPLOAD_THIS.zip",
+      "sha256": "327186cf9a70609405a0050f193c831c33006eb9148764c13bb301207160abe2",
+      "size_bytes": 15479,
+      "CRC": "PASS",
+      "files": 7,
+      "key_reports": [
+        "cp151_report.json"
+      ]
+    },
+    {
+      "name": "CP152_RESULT_UPLOAD_THIS.zip",
+      "sha256": "18e39191e9fbce74d1d6f98c93482314ff2a1ade66e2146605d1e581c8e3e955",
+      "size_bytes": 178421,
+      "CRC": "PASS",
+      "files": 22,
+      "key_reports": [
+        "cp152_report.json"
+      ]
+    },
+    {
+      "name": "CP153_RESULT_UPLOAD_THIS.zip",
+      "sha256": "e674ea9d2d444979958a5d35b753f674737a3cf2cd21896c092a8f6e4f6d766c",
+      "size_bytes": 35587,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp153_report.json"
+      ]
+    },
+    {
+      "name": "CP154_RESULT_UPLOAD_THIS.zip",
+      "sha256": "d2f4c2411713c6f8dcfa69edb32819c433e6a29b19b493b7570bf897f4307a8b",
+      "size_bytes": 126850,
+      "CRC": "PASS",
+      "files": 22,
+      "key_reports": [
+        "cp154_report.json"
+      ]
+    },
+    {
+      "name": "CP155_RESULT_UPLOAD_THIS.zip",
+      "sha256": "1499b93b823725f29309c3648caf600f6bd5a9554c029443b32bb8c9b188f2a0",
+      "size_bytes": 20172,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp155_report.json"
+      ]
+    },
+    {
+      "name": "CP156_RESULT_UPLOAD_THIS.zip",
+      "sha256": "8a1fb53c35e9a6137bd27bf291e48d5117c60c97224682f257c369b2482baf75",
+      "size_bytes": 39672,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp156_report.json"
+      ]
+    },
+    {
+      "name": "CP157_RESULT_UPLOAD_THIS.zip",
+      "sha256": "2cfd49b381e835dacbef93f257299ca1567e42857b91ebb06974651ddaad5b98",
+      "size_bytes": 27344,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp157_report.json"
+      ]
+    },
+    {
+      "name": "CP158R_RESULT_UPLOAD_THIS.zip",
+      "sha256": "612ee89a6c86aadcc426304c2fcb54c35d7ce67a67fcf561b03b20dfbb65b503",
+      "size_bytes": 24192,
+      "CRC": "PASS",
+      "files": 4,
+      "key_reports": [
+        "cp158r_report.json"
+      ]
+    },
+    {
+      "name": "CP158_RESULT_UPLOAD_THIS.zip",
+      "sha256": "54ff96d6207c038082255a860e7049ac291d71b85a405b8433c23bf05319d34c",
+      "size_bytes": 22029,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp158_report.json"
+      ]
+    },
+    {
+      "name": "CP159_RESULT_UPLOAD_THIS.zip",
+      "sha256": "103a5d72711696bb6c4630ccda37ecf98eb671035a4cf888a6b5b24c5c887e7e",
+      "size_bytes": 50612,
+      "CRC": "PASS",
+      "files": 7,
+      "key_reports": [
+        "cp159_report.json"
+      ]
+    },
+    {
+      "name": "CP160_RESULT_UPLOAD_THIS.zip",
+      "sha256": "faaddd6916d5dd4175bb5e19ee760bf9d0fd5c2f491b387ed4dc65184156d2ff",
+      "size_bytes": 32648,
+      "CRC": "PASS",
+      "files": 7,
+      "key_reports": [
+        "cp160_report.json"
+      ]
+    },
+    {
+      "name": "CP161_RESULT_UPLOAD_THIS.zip",
+      "sha256": "abfef57240263e5ffd6b669b68b169e3e69e219483b0f295473df91b9a53ec12",
+      "size_bytes": 41056,
+      "CRC": "PASS",
+      "files": 7,
+      "key_reports": [
+        "cp161_report.json"
+      ]
+    },
+    {
+      "name": "CP162_RESULT_UPLOAD_THIS.zip",
+      "sha256": "3f40ca3544db2956b05ea057bd1639b4f5e1c641e64ac01d901fac3cd425bdc9",
+      "size_bytes": 110926,
+      "CRC": "PASS",
+      "files": 6,
+      "key_reports": [
+        "cp162_report.json"
+      ]
+    },
+    {
+      "name": "CP163A_RESULT_UPLOAD_THIS.zip",
+      "sha256": "e69b8bb10312a1845972922196d5ec03b3130c898ffd815f19664b0defb3dd58",
+      "size_bytes": 36686,
+      "CRC": "PASS",
+      "files": 4,
+      "key_reports": [
+        "cp163a_report.json"
+      ]
+    },
+    {
+      "name": "CP163_RESULT_UPLOAD_THIS.zip",
+      "sha256": "d7aa2a60e78469cc4e7a1c9f3fbe8df87d04f09b77cc93b623ebf1d01888c224",
+      "size_bytes": 1055,
+      "CRC": "PASS",
+      "files": 3,
+      "key_reports": [
+        "cp163_report.json"
+      ]
+    },
+    {
+      "name": "CP164_RESULT_UPLOAD_THIS.zip",
+      "sha256": "a4c7c63925389582647233753bfd45cecd30c70d7447a71fb7b1d3e8b94ac31e",
+      "size_bytes": 57308,
+      "CRC": "PASS",
+      "files": 7,
+      "key_reports": [
+        "cp164_report.json"
+      ]
+    },
+    {
+      "name": "CP165_RESULT_UPLOAD_THIS.zip",
+      "sha256": "6b59a345ee884fff76596fb139cf280680f8fcc4f20086f17d253cc73c10b502",
+      "size_bytes": 109211,
+      "CRC": "PASS",
+      "files": 7,
+      "key_reports": [
+        "cp165_report.json"
+      ]
+    },
+    {
+      "name": "CP166_RESULT_UPLOAD_THIS.zip",
+      "sha256": "3095373f03bec639184ac3bdf001d247eb4e733f87677fc2fa6a10ae9a7d2375",
+      "size_bytes": 76109,
+      "CRC": "PASS",
+      "files": 7,
+      "key_reports": [
+        "cp166_report.json"
+      ]
+    }
+  ],
+  "selected_trace_presence": {
+    "CP147": {
+      "archive": "CP147_RESULT_UPLOAD_THIS.zip",
+      "trace_marker_occurrences": {
+        "CP147_": 107
+      },
+      "meaning": "marker presence only; interpreter historical fidelity remains unverified"
+    },
+    "CP149": {
+      "archive": "CP149_RESULT_UPLOAD_THIS.zip",
+      "trace_marker_occurrences": {
+        "CP149_": 5
+      },
+      "meaning": "marker presence only; interpreter historical fidelity remains unverified"
+    },
+    "CP162": {
+      "archive": "CP162_RESULT_UPLOAD_THIS.zip",
+      "trace_marker_occurrences": {
+        "CP161_KILL_CLEARED": 3,
+        "CP163_MOUSE_EVENT": 0,
+        "CP156_INPUT_RECEIVED": 75
+      },
+      "meaning": "marker presence only; interpreter historical fidelity remains unverified"
+    },
+    "CP164": {
+      "archive": "CP164_RESULT_UPLOAD_THIS.zip",
+      "trace_marker_occurrences": {
+        "gGundamWeapon": 2541,
+        "gBotWeapon": 2541
+      },
+      "meaning": "marker presence only; interpreter historical fidelity remains unverified"
+    },
+    "CP166": {
+      "archive": "CP166_RESULT_UPLOAD_THIS.zip",
+      "trace_marker_occurrences": {
+        "CP165_PHASE_RESOLVE": 1051,
+        "CP165_FRAME_BOUNDARY": 7
+      },
+      "meaning": "marker presence only; interpreter historical fidelity remains unverified"
+    }
+  },
+  "warnings": [
+    "CRC proves transport integrity, not that any previous root-cause theory was correct",
+    "The original Lingo bytecode and CP93 research engine remain separate from patched Windows ScummVM sources",
+    "Not all earlier patch source ZIPs are in this results-only catalogue"
+  ]
+}

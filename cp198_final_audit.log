@@ -1,0 +1,8 @@
+PASS Inherited CP197 suite (165 source checks)
+PASS CP198 stage and film geometry integration
+PASS CP198 production frontend actual script boot
+PASS CP198 Android native launcher and assets
+PASS CP198 stage syntax
+PASS CP198 clock syntax
+PASS CP198 app syntax
+SUMMARY 165 / 165 inherited; 6 / 6 new; originals unchanged

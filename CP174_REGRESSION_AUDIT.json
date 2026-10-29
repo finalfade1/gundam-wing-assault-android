@@ -1,0 +1,130 @@
+{
+  "checkpoint": 174,
+  "status": "PASS",
+  "checks_run": 15,
+  "checks_passed": 15,
+  "android_apk_built": false,
+  "native_Director_event_order_verified": false,
+  "results": [
+    {
+      "command": "node tests/verify_cp167.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.029,
+      "output_tail": "PASS CP167: preserved original source hashes, all seven exact Lingo strategies, roster, armor, AI/grid offsets and runtime source order.\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp168.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.071,
+      "output_tail": "PASS CP168: 702 independent checks, 27 weapon/stance cases, 55 pilot/enemy mappings, 6 native artwork overrides, kill/draw/timeout and no-mutation regressions.\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp169.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.064,
+      "output_tail": "{\n  \"checkpoint\": 169,\n  \"status\": \"PASS\",\n  \"checks\": 34,\n  \"score\": {\n    \"original_score_frames\": 363,\n    \"total_saved_layers\": 4439,\n    \"members\": 79\n  },\n  \"original_actor_script_does_not_execute_director_stage\": true,\n  \"case_fold_collision\": \"Laser / LASER -- member binding blocked until cast library precedence established\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp170.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.065,
+      "output_tail": "{\"checkpoint\":170,\"status\":\"PASS\",\"checks\":19,\"native_legal_movement_tested\":true,\"source_original_damage_used_once\":true,\"go_runtimes_executed\":false}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp171.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.073,
+      "output_tail": "{\"checkpoint\":171,\"status\":\"PASS\",\"assertion_groups\":22,\"source_hitboxes\":5,\"damage_engine\":\"existing CP168/CP85\",\"original_event_loop_executed\":false,\"device_tested\":false}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp172.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.072,
+      "output_tail": "{\"checkpoint\":172,\"status\":\"PASS\",\"tests\":14,\"non_tie_automated_calculation_paths\":12,\"original_Director_full_execution\":false,\"experimental_score_playback_not_certified\":true,\"return_to_grid_blocked\":true}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp173.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.105,
+      "output_tail": "{\"checkpoint\":173,\"status\":\"PASS\",\"cases\":22,\"core_engine_reused\":true,\"source_score_not_native_runtime\":true,\"AI_next_turn_NOT_verified\":true}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp174.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.087,
+      "output_tail": "{\"checkpoint\":174,\"status\":\"PASS\",\"groups\":17,\"original_AI_reused\":true,\"original_Director_scheduler_verified\":false,\"original_rng_seed_verified\":false,\"physical_android_tested\":false}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp171_dom.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.053,
+      "output_tail": "{\"checkpoint\":171,\"status\":\"PASS\",\"simulated_dom_events\":true,\"native_score_pointer_verified\":true,\"touch_then_accessible_click\":true,\"damage_once\":true,\"fold_doesnt_replace_bank\":true,\"real_browser\":false}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp172_dom.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.057,
+      "output_tail": "{\"checkpoint\":172,\"status\":\"PASS\",\"actual_UI_script_loaded\":true,\"one_shared_CP170_bridge\":true,\"reused_audio_manager\":true,\"research_score_playback_only\":true,\"real_browser\":false}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp173_dom.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.052,
+      "output_tail": "{\"checkpoint\":173,\"status\":\"PASS\",\"real_UI_handlers_tested\":true,\"reuses_CP172_scheduler\":true,\"reuses_CP170_bridge\":true,\"reuses_CP86_grid\":true,\"no_second_audio_bank\":true,\"real_browser\":false}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node tests/verify_cp174_dom.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.058,
+      "output_tail": "{\"checkpoint\":174,\"status\":\"PASS\",\"actual_cp174_UI_handlers_loaded\":true,\"shared_CP86_CP87_CP173\":true,\"no_duplicate_audio_bank\":true,\"explicit_research_gate\":true,\"real_browser\":false}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "node historical_reference/v821/smoke_v821.cjs",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.045,
+      "output_tail": "LASER stance/attack/defend drawings checked\nSWORD stance/attack/defend drawings checked\nGUN stance/attack/defend drawings checked\nPASS damage matrix 27 cases\nPASS six transparent effect keys selected at 18-frame cadence\nPASS hand anchors 18 cases\nPASS: 3 weapons x 3 stances, 5 pilot swords and shields, independent opponent equipment, intro audio loop and transition\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "python tools/verify_cp173_preservation.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.733,
+      "output_tail": "inherited_count\": 646,\n  \"CP172_files_byte_identical\": 644,\n  \"CP172_files_intentionally_modified\": [\n    \"android_studio/app/src/main/assets/index.html\",\n    \"android_studio/app/src/main/assets/original_combat_cp168.js\"\n  ],\n  \"missing\": [],\n  \"original_DCR_sha256_verified\": true,\n  \"original_Lingo_sources\": 38,\n  \"original_Lingo_disassemblies\": 38,\n  \"historical_source_reference_modules_untouched\": true,\n  \"real_Director_event_dispatch_verified\": false,\n  \"real_Android_device_tested\": false\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "python tools/verify_cp174_preservation.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.681,
+      "output_tail": "{\n  \"checkpoint\": 174,\n  \"status\": \"PASS\",\n  \"inherited_CP173_files\": 656,\n  \"inherited_byte_identical\": 655,\n  \"inherited_changed\": [\n    \"android_studio/app/src/main/assets/index.html\"\n  ],\n  \"missing\": [],\n  \"original_script_files\": 38,\n  \"original_lasm_files\": 38,\n  \"historic_files_immutable_checked\": 84,\n  \"original_DCR_sha256_verified\": true,\n  \"original_Android_resources_untouched\": true,\n  \"actual_Director_runtime_trace_collected\": false,\n  \"native_APK_compiled_or_tested\": false\n}\n",
+      "stderr_tail": ""
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+'use strict';const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const A=path.join(__dirname,'../android_studio/app/src/main/assets');
+const page=fs.readFileSync(path.join(A,'game_cp195.html'),'utf8');
+for(const s of [...page.matchAll(/<script src="([^"]+)"/g)].map(x=>x[1]))assert(fs.existsSync(path.join(A,s)),'missing script '+s);
+const end=page.matchAll(/<script src="([^"]+)"/g);const scripts=[...end].map(x=>x[1]);
+assert(scripts.indexOf('data.js')<scripts.indexOf('wing_score_stage195.js'));
+assert(scripts.indexOf('wing_stage194.js')<scripts.indexOf('wing_score_stage195.js'));
+assert(scripts.indexOf('wing_event_clock195.js')<scripts.indexOf('wing_app195.js'));
+assert(!/setTimeout\(clockStep,\s*85\)/.test(fs.readFileSync(path.join(A,'wing_app195.js'),'utf8')));
+assert(/requestAnimationFrame/.test(fs.readFileSync(path.join(A,'wing_app195.js'),'utf8')));
+assert(/game_cp195\.html/.test(fs.readFileSync(path.join(__dirname,'../android_studio/app/src/main/java/org/finalfade1/wingassault/source/MainActivity.java'),'utf8')));
+console.log('PASS CP195 Android page script loading and native entry: source score, separate event clock, production canvas');

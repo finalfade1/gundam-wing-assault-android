@@ -1,0 +1,119 @@
+global gGundamList, gBattleGun, gBattleBot
+
+on new me
+  [  0] getglobal 30 ............................ <gGundamList>
+  [  2] getglobal 59 ............................ <gBattleGun>
+  [  5] pushint8 90 ............................. <90>
+  [  8] sub ..................................... <gBattleGun - 90>
+  [  9] pusharglist 2 ........................... <gGundamList, gBattleGun - 90>
+  [ 11] extcall 58 .............................. <getAt(gGundamList, gBattleGun - 90)>
+  [ 14] setlocal 0 .............................. nme = getAt(gGundamList, gBattleGun - 90)
+  [ 16] pushcons 0 .............................. <EMPTY>
+  [ 18] setlocal 8 .............................. RealName = EMPTY
+  [ 20] getlocal 0 .............................. <nme>
+  [ 22] pushcons 8 .............................. <"WING GUNDAM">
+  [ 24] eq ...................................... <nme = "WING GUNDAM">
+  [ 25] jmpifz [ 32] ............................ if nme = "WING GUNDAM" then
+  [ 28] pushcons 16 ............................. <"HEERO">
+  [ 30] setlocal 8 .............................. RealName = "HEERO"
+  [ 32] getlocal 0 .............................. <nme>
+  [ 34] pushcons 24 ............................. <"DEATH SCYTHE">
+  [ 36] eq ...................................... <nme = "DEATH SCYTHE">
+  [ 37] jmpifz [ 44] ............................ if nme = "DEATH SCYTHE" then
+  [ 40] pushcons 32 ............................. <"DUO">
+  [ 42] setlocal 8 .............................. RealName = "DUO"
+  [ 44] getlocal 0 .............................. <nme>
+  [ 46] pushcons 40 ............................. <"HEAVY ARMS">
+  [ 48] eq ...................................... <nme = "HEAVY ARMS">
+  [ 49] jmpifz [ 56] ............................ if nme = "HEAVY ARMS" then
+  [ 52] pushcons 48 ............................. <"TROWA">
+  [ 54] setlocal 8 .............................. RealName = "TROWA"
+  [ 56] getlocal 0 .............................. <nme>
+  [ 58] pushcons 56 ............................. <"SANDROCK">
+  [ 60] eq ...................................... <nme = "SANDROCK">
+  [ 61] jmpifz [ 68] ............................ if nme = "SANDROCK" then
+  [ 64] pushcons 64 ............................. <"QUATRE">
+  [ 66] setlocal 8 .............................. RealName = "QUATRE"
+  [ 68] getlocal 0 .............................. <nme>
+  [ 70] pushcons 72 ............................. <"SHENLONG">
+  [ 72] eq ...................................... <nme = "SHENLONG">
+  [ 73] jmpifz [ 80] ............................ if nme = "SHENLONG" then
+  [ 76] pushcons 80 ............................. <"CHANG">
+  [ 78] setlocal 8 .............................. RealName = "CHANG"
+  [ 80] pushint8 26 ............................. <26>
+  [ 83] getlocal 8 .............................. <RealName>
+  [ 85] pushint8 37 ............................. <37>
+  [ 88] set 6 ................................... set the member of sprite 26 to RealName
+  [ 90] getlocal 0 .............................. <nme>
+  [ 92] pushcons 88 ............................. <"big">
+  [ 94] joinpadstr .............................. <nme && "big">
+  [ 95] setlocal 16 ............................. nmeBig = nme && "big"
+  [ 97] pushint8 3 .............................. <3>
+  [100] getlocal 16 ............................. <nmeBig>
+  [102] pushint8 37 ............................. <37>
+  [105] set 6 ................................... set the member of sprite 3 to nmeBig
+  [107] getlocal 8 .............................. <RealName>
+  [109] pushcons 96 ............................. <"PilotName">
+  [111] pusharglist 1 ........................... <"PilotName">
+  [113] extcall 17 .............................. <member("PilotName")>
+  [115] swap
+  [116] pusharglistnoret 2 ...................... <member("PilotName"), RealName>
+  [118] objcall 57 .............................. put RealName into member "PilotName"
+  [121] getglobal 63 ............................ <gBattleBot>
+  [124] pushint8 98 ............................. <98>
+  [127] eq ...................................... <gBattleBot = 98>
+  [128] getglobal 63 ............................ <gBattleBot>
+  [131] pushint8 99 ............................. <99>
+  [134] eq ...................................... <gBattleBot = 99>
+  [135] or ...................................... <(gBattleBot = 98) or (gBattleBot = 99)>
+  [136] getglobal 63 ............................ <gBattleBot>
+  [139] pushint8 100 ............................ <100>
+  [142] eq ...................................... <gBattleBot = 100>
+  [143] or ...................................... <(gBattleBot = 98) or (gBattleBot = 99) or (gBattleBot = 100)>
+  [144] getglobal 63 ............................ <gBattleBot>
+  [147] pushint8 104 ............................ <104>
+  [150] eq ...................................... <gBattleBot = 104>
+  [151] or ...................................... <(gBattleBot = 98) or (gBattleBot = 99) or (gBattleBot = 100) or (gBattleBot = 104)>
+  [152] getglobal 63 ............................ <gBattleBot>
+  [155] pushint8 106 ............................ <106>
+  [158] eq ...................................... <gBattleBot = 106>
+  [159] or ...................................... <(gBattleBot = 98) or (gBattleBot = 99) or (gBattleBot = 100) or (gBattleBot = 104) or (gBattleBot = 106)>
+  [160] jmpifz [167] ............................ if (gBattleBot = 98) or (gBattleBot = 99) or (gBattleBot = 100) or (gBattleBot = 104) or (gBattleBot = 106) then
+  [163] pushcons 104 ............................ <"BATTLEDOLL 2 BIG">
+  [165] setlocal 16 ............................. nmeBig = "BATTLEDOLL 2 BIG"
+  [167] getglobal 63 ............................ <gBattleBot>
+  [170] pushint8 96 ............................. <96>
+  [173] eq ...................................... <gBattleBot = 96>
+  [174] getglobal 63 ............................ <gBattleBot>
+  [177] pushint8 97 ............................. <97>
+  [180] eq ...................................... <gBattleBot = 97>
+  [181] or ...................................... <(gBattleBot = 96) or (gBattleBot = 97)>
+  [182] getglobal 63 ............................ <gBattleBot>
+  [185] pushint8 101 ............................ <101>
+  [188] eq ...................................... <gBattleBot = 101>
+  [189] or ...................................... <(gBattleBot = 96) or (gBattleBot = 97) or (gBattleBot = 101)>
+  [190] getglobal 63 ............................ <gBattleBot>
+  [193] pushint8 102 ............................ <102>
+  [196] eq ...................................... <gBattleBot = 102>
+  [197] or ...................................... <(gBattleBot = 96) or (gBattleBot = 97) or (gBattleBot = 101) or (gBattleBot = 102)>
+  [198] getglobal 63 ............................ <gBattleBot>
+  [201] pushint8 103 ............................ <103>
+  [204] eq ...................................... <gBattleBot = 103>
+  [205] or ...................................... <(gBattleBot = 96) or (gBattleBot = 97) or (gBattleBot = 101) or (gBattleBot = 102) or (gBattleBot = 103)>
+  [206] jmpifz [213] ............................ if (gBattleBot = 96) or (gBattleBot = 97) or (gBattleBot = 101) or (gBattleBot = 102) or (gBattleBot = 103) then
+  [209] pushcons 112 ............................ <"BATTLEDOLL BIG">
+  [211] setlocal 16 ............................. nmeBig = "BATTLEDOLL BIG"
+  [213] getglobal 63 ............................ <gBattleBot>
+  [216] pushint8 105 ............................ <105>
+  [219] eq ...................................... <gBattleBot = 105>
+  [220] jmpifz [227] ............................ if gBattleBot = 105 then
+  [223] pushcons 120 ............................ <"TALLGEESE BIG">
+  [225] setlocal 16 ............................. nmeBig = "TALLGEESE BIG"
+  [227] pushint8 4 .............................. <4>
+  [230] getlocal 16 ............................. <nmeBig>
+  [232] pushint8 37 ............................. <37>
+  [235] set 6 ................................... set the member of sprite 4 to nmeBig
+  [237] pusharglistnoret 0 ...................... <>
+  [239] extcall 6 ............................... showAll()
+  [241] ret
+end

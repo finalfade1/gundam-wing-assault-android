@@ -1,0 +1,16 @@
+global gGundamWeapon, gBotWeapon, GundamAttack
+
+on exitFrame
+  [  0] getglobal 61 ............................ <gGundamWeapon>
+  [  3] getglobal 62 ............................ <gBotWeapon>
+  [  6] eq ...................................... <gGundamWeapon = gBotWeapon>
+  [  7] jmpifz [ 25] ............................ if gGundamWeapon = gBotWeapon then
+  [ 10] pushcons 0 .............................. <"Defend">
+  [ 12] setglobal 56 ............................ GundamAttack = "Defend"
+  [ 15] pusharglistnoret 0 ...................... <>
+  [ 17] extcall 9 ............................... FindWinner()
+  [ 19] pushcons 8 .............................. <"winner">
+  [ 21] pusharglistnoret 1 ...................... <"winner">
+  [ 23] extcall 20 .............................. go("winner")
+  [ 25] ret
+end

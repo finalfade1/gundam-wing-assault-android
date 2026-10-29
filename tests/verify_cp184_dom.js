@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const base=path.join(__dirname,'../android_studio/app/src/main/assets');
+const markup=fs.readFileSync(path.join(base,'index.html'),'utf8');
+for(const s of ['source_stage_pixels_cp184.js','source_stage_compositor_cp184.js','source_transition_cp184.js','source_stage_cp184_ui.js'])assert(markup.includes('<script src="'+s+'"></script>'));
+for(const s of ['original_frame103_showAll_cp184.png','original_frame104_showAll_cp184.png'])assert(markup.includes(s));
+const events=new Map(),nodes={'cp184Trace':{textContent:''},'cp184Audit':{addEventListener(t,cb){events.set(t,cb);}}};
+const c=vm.createContext({window:{},console,document:{getElementById:k=>nodes[k]||null}});
+for(const f of ['data.js','source_stage_pixels_cp184.js','source_stage_compositor_cp184.js','source_stage_cp184_ui.js'])vm.runInContext(fs.readFileSync(path.join(base,f),'utf8'),c,{filename:f});
+assert.equal(typeof events.get('click'),'function');events.get('click')();
+const report=JSON.parse(nodes.cp184Trace.textContent);
+assert.match(report.strictStop,/NATIVE_FLASH_SCALE_MODE_NOT_CERTIFIED/);
+assert.equal(report.originalDirectorScaleModeVerified,false);
+assert.equal(report.sourceCandidateAudit.stageFrameSnapshots.length,2);
+assert.equal(report.sourceCandidateAudit.nativeDirectorStagePictureCertified,false);
+console.log('PASS CP184 DOM: honest opt-in diagnostic panel executes real data decoder, strict stage gate unchanged.');

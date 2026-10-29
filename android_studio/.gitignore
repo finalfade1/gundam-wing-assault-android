@@ -1,0 +1,8 @@
+.gradle/
+.idea/
+.local/
+*.iml
+local.properties
+build/
+app/build/
+CP192_APK_BUILD_RESULT.json

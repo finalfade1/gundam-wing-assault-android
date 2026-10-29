@@ -1,0 +1,7 @@
+# Wing Assault CP85 — Android source event test harness
+
+This is an **offline source-inspection and manual Lingo event test project**, **not yet a playable native Director port**. Open the Android Studio project under `engine85/android`. AGP 8.7.3 / Gradle 8.10.2 / Java 17 is recommended from the existing checkpoint source. No local build, Android device run, or Razr Fold fold/unfold test was performed because Android SDK and Gradle CLI are unavailable in the working environment.
+
+The WebView bundles the same SHA-256-identical `app/src/main/assets` as the `engine85/web` browser demo. JavaScript controls support original-frame navigation and original `mouseDown`/`mouseUp` behavior candidates; `FindWinner` is an **isolated arithmetic simulation**, not gameplay. Test using the native score's labeled frame 48 (next-frame button), 114 (LASER/SWORD/GUN), 130 (ATTACK/DEFEND), and 149 (continue/fight endpoints). For bot random(3), explicitly choose a *mock* weapon; no historical RNG is invented. Touch on the 432×330 scaled stage or use the accessible bound-sprite dropdown. Export event-trace JSON in browser; diagnostic screenshots remain supported by the Android bridge.
+
+**Safety and fidelity:** No internet permission. Stage colors, sprite registration scaling, Director7 event dispatch/timing, audio, AI and Android rendering remain uncertified. The original DCR and checkpoint84 files remain unchanged.

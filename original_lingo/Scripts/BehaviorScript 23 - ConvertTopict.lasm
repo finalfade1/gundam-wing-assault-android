@@ -1,0 +1,40 @@
+global gStobeN
+
+on new me
+  [  0] pushzero ................................ <0>
+  [  1] setglobal 141 ........................... gStobeN = 0
+  [  4] ret
+end
+
+on exitFrame
+  [  0] getglobal 141 ........................... <gStobeN>
+  [  3] pushint8 1 .............................. <1>
+  [  6] add ..................................... <gStobeN + 1>
+  [  7] setglobal 141 ........................... gStobeN = gStobeN + 1
+  [ 10] pushsymb 142 ............................ <#bitmap>
+  [ 13] pusharglist 1 ........................... <#bitmap>
+  [ 15] extcall 88 .............................. <new(#bitmap)>
+  [ 18] setlocal 0 .............................. mem = new(#bitmap)
+  [ 20] getlocal 0 .............................. <mem>
+  [ 22] pusharglist 1 ........................... <mem>
+  [ 24] extcall 17 .............................. <member(mem)>
+  [ 26] getmovieprop 143 ........................ <the stage>
+  [ 29] getobjprop 144 .......................... <(the stage).picture>
+  [ 32] setobjprop 144 .......................... member(mem).picture = (the stage).picture
+  [ 35] pushcons 0 .............................. <"Strobes">
+  [ 37] pushint8 2 .............................. <2>
+  [ 40] get 8 ................................... <the number of castMembers of castLib "Strobes">
+  [ 42] pushint8 1 .............................. <1>
+  [ 45] add ..................................... <the number of castMembers of castLib "Strobes" + 1>
+  [ 46] setlocal 8 .............................. n = the number of castMembers of castLib "Strobes" + 1
+  [ 48] getlocal 0 .............................. <mem>
+  [ 50] pusharglist 1 ........................... <mem>
+  [ 52] extcall 17 .............................. <member(mem)>
+  [ 54] getglobal 141 ........................... <gStobeN>
+  [ 57] pushcons 8 .............................. <"Strobes">
+  [ 59] pusharglist 2 ........................... <gStobeN, "Strobes">
+  [ 61] extcall 17 .............................. <member(gStobeN, "Strobes")>
+  [ 63] pusharglistnoret 2 ...................... <member(mem), member(gStobeN, "Strobes")>
+  [ 65] extcall 145 ............................. move(member(mem), member(gStobeN, "Strobes"))
+  [ 68] ret
+end

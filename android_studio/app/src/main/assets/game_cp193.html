@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071320">
+<title>Gundam Wing Assault — CP193 Color and Audio Integration</title><style>
+:root{font:15px/1.45 system-ui,Arial,sans-serif;color:#e9f4ff;background:#060e19}*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom);background:radial-gradient(ellipse at top,#10263b 0,#060e19 73%)}header{padding:calc(12px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 12px calc(18px + env(safe-area-inset-left));background:#0c1a2c;border-bottom:1px solid #335775;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header strong{letter-spacing:.045em;color:#ffe0a2;font-size:1.16rem}header small{color:#aac4d8}main{display:grid;grid-template-columns:minmax(310px,1.75fr) minmax(255px,.9fr);gap:14px;max-width:1270px;margin:15px auto;padding:0 14px}.board{border:1px solid #42617f;border-radius:12px;background:#091729;overflow:hidden;padding:13px;align-self:start}.board canvas{width:100%;max-height:min(77dvh,740px);height:auto;aspect-ratio:432/330;display:block;object-fit:contain;image-rendering:auto;margin:auto;background:#112538;touch-action:manipulation;border:1px solid #56738e}.board p{margin:8px 0 0;color:#b5c7d9;font-size:.82rem}.panel{border:1px solid #38536f;background:#101e2e;border-radius:12px;padding:14px;min-width:0}.panel h2{font-size:1rem;color:#ffd08f;margin:0 0 9px}.badge{font:600 .78rem ui-monospace,monospace;color:#f4db9d;background:#233447;padding:5px 9px;border-radius:999px;display:inline-block}.state{font:12px/1.5 ui-monospace,monospace;color:#d0ddef;white-space:pre-line;margin:8px 0 14px}.btns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.btns button{min-width:0}.btns .full{grid-column:1/-1}button,a.link{background:#183451;border:1px solid #507ca1;color:#f7fbff;border-radius:9px;padding:11px;font:600 .93rem system-ui;min-height:45px;cursor:pointer;text-align:center;text-decoration:none}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible{outline:3px solid #f3bf69}button.primary{background:#a86d24;border-color:#e8aa53;color:#fff9e9}button.danger{background:#402d31;border-color:#a36170}button:hover:not(:disabled){filter:brightness(1.15)}.note{font-size:.81rem;color:#b6c9dd;padding:9px 0;line-height:1.5}.note strong{color:#ffe2a4}.trace{overflow:auto;max-height:155px;border:1px solid #32485b;background:#071220;padding:10px;color:#aec5da;font:11px/1.45 ui-monospace,monospace;white-space:pre-wrap;border-radius:8px}.errors{background:#482329;color:#ffe3e4;border:1px solid #b45866;border-radius:7px;padding:10px;font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere}#setup{padding:16px;border:1px solid #52657e;border-radius:10px;background:#172637}#setup button{width:100%}label{display:flex;gap:7px;align-items:start;font-size:.86rem;color:#e3e9ef;margin:10px 0 13px}input{accent-color:#e6aa65;min-width:18px;min-height:18px}#gameControls[hidden],#setup[hidden],#err[hidden]{display:none!important}.muted{color:#acc4da;font-size:.78rem}.side{display:grid;gap:12px;align-content:start}@media(max-width:790px){main{display:flex;flex-direction:column;padding:0 8px;margin:8px auto}.board{padding:7px;width:100%}.side{width:100%}.board canvas{max-height:58dvh}header{padding:calc(9px + env(safe-area-inset-top)) calc(9px + env(safe-area-inset-right)) 9px calc(9px + env(safe-area-inset-left))}button{min-height:48px}}@media(min-width:791px) and (orientation:landscape){.board{position:sticky;top:10px}}@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<header><div><strong>GUNDAM WING ASSAULT</strong><br><small>Original source assets · reconstructed Android edition</small></div><span class="badge" id="frameBadge">WING ASSAULT</span></header>
+<main><div class="board"><canvas id="stage" width="432" height="330" aria-label="Source-derived Gundam battlefield and battle screens. Tap units and green hexes to move."></canvas><p>Original score artwork with calibrated V8.21 color overlays and original PCM audio. Exact Director 7 palette remapping and timing remain under investigation.</p></div>
+<div class="side"><section class="panel"><h2>Play</h2>
+<div id="setup"><p class="note">This build executes the recovered original movement, AI, weapon, damage and successive battle-return paths, while preserving the research dashboard separately. It does <strong>not</strong> claim the complete original game or a historical Director 7 parity or full victory/defeat art.</p><label><input id="researchConsent" type="checkbox">Use the clearly labeled experimental Flash scaling and Director event-continuation compatibility modes</label><button id="startGame" class="primary" disabled>Start source gameplay</button></div>
+<div id="gameControls" hidden><span class="badge" id="phaseBadge">GRID</span><div id="gameState" class="state"></div><div id="buttons" class="btns"></div><p class="note" id="instruction">Tap a Gundam to select it, then tap a highlighted hex.</p><label><input type="checkbox" id="soundEnabled">Enable original intro and battle PCM music (user-started; scheduling experimental)</label><div class="btns"><button id="pauseButton">Pause event clock</button><button id="stepButton">Step one source event</button><button id="exportButton" class="full">Export trace (Android Save dialog)</button></div></div><p id="err" hidden class="errors" role="alert"></p></section>
+<details class="panel"><summary style="cursor:pointer;font-weight:700">Technical diagnostics / export details</summary><h2>Source integrity</h2><p class="note">Engines in use: CP86 grid · CP87 AI · CP168 damage · CP170 per-encounter one-time grid commit + CP191 guarded persistent rearm · CP175/181 score events · CP178–180 stage · CP184 Flash candidate · CP185–189 battle and return.</p><div id="trace" class="trace">Debug trace includes original failing handler, stack, and the last 90 source events.</div><div class="btns" style="margin-top:9px"><a class="link full" href="index.html">Open full CP93–189 research diagnostics</a></div><p class="muted">Offline assets only. No network permissions. Gameplay clock uses provisional event cadence; it is not the original Director scheduler.</p></details></div></main>
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="behavior85_data.js"></script>
+<script src="compiled_source_cp167.js"></script>
+<script src="strategy86_data.js"></script>
+<script src="grid86.js"></script>
+<script src="ai87.js"></script>
+<script src="battle85_data.js"></script>
+<script src="battle85.js"></script>
+<script src="combat_rules_cp168.js"></script>
+<script src="original_combat_cp168.js"></script>
+<script src="original_event_binding_cp169.js"></script>
+<script src="source_encounter_bridge_cp170.js"></script>
+<script src="source_handler_catalog_cp175.js"></script>
+<script src="source_score_actions_cp175.js"></script>
+<script src="source_frame_evidence_cp175.js"></script>
+<script src="director7_event_runtime_cp175.js"></script>
+<script src="source_frame_handlers_cp175.js"></script>
+<script src="original_guard_binding_evidence_cp177.js"></script>
+<script src="source_binding_correction_cp177.js"></script>
+<script src="director_movie_bootstrap_cp177.js"></script>
+<script src="native_cast_evidence_cp178.js"></script>
+<script src="director_battlefield_cp178.js"></script>
+<script src="director_battlefield_cp179.js"></script>
+<script src="director_guard_reentrancy_cp180.js"></script>
+<script src="director_navigation_cp181.js"></script>
+<script src="source_transition_cp181.js"></script>
+<script src="native_strobes_cast_cp182.js"></script>
+<script src="original_stage_cast_cp182.js"></script>
+<script src="source_transition_cp182.js"></script>
+<script src="source_battleinit_cp182.js"></script>
+<script src="source_stage_pixels_cp184.js"></script>
+<script src="source_stage_compositor_cp184.js"></script>
+<script src="source_transition_cp184.js"></script>
+<script src="director_source_ports_cp176.js"></script>
+<script src="source_weapon_init_cp185.js"></script>
+<script src="source_battle_continue_cp186.js"></script>
+<script src="source_event_routing_cp187.js"></script>
+<script src="source_grid_return_cp188.js"></script>
+<script src="source_post_battle_tail_cp189.js"></script>
+<script src="native_audio89_data.js"></script>
+<script src="native_pcm90_data.js"></script>
+<script src="audio90.js"></script>
+<script src="source_game_cp190.js"></script>
+<script src="source_encounter_lifecycle_cp191.js"></script>
+<script src="source_color_cp193.js"></script>
+<script src="source_audio_cp193.js"></script>
+<script src="source_game_cp193_ui.js"></script>
+</body></html>

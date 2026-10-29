@@ -1,0 +1,213 @@
+{
+  "checkpoint": 178,
+  "scope": "CP177 inherited preservation, CP75 complete cast provenance, original DCR/Lingo, 19 regression commands, Android build availability",
+  "date_utc": "2026-10-21T04:17:10Z",
+  "full_Director7_fidelity_certified": false,
+  "native_pixels_certified": false,
+  "apk_built": false,
+  "source_preservation": {
+    "inherited_file_count": 710,
+    "unchanged": 709,
+    "modified_inherited": [
+      "android_studio/app/src/main/assets/index.html"
+    ],
+    "missing": [],
+    "new_files_before_audit": [
+      "CP178_AUDIT_RESULTS.json",
+      "CP178_CAST_EVIDENCE.json",
+      "CP178_NATIVE_CAST_WITNESSES.json",
+      "CP178_PRIOR_RESOURCE_REUSE_MAP.json",
+      "CP178_REGRESSION_AUDIT.json",
+      "README_CP178.md",
+      "android_studio/app/src/main/assets/director_battlefield_cp178.js",
+      "android_studio/app/src/main/assets/director_battlefield_cp178_ui.js",
+      "android_studio/app/src/main/assets/native_cast_evidence_cp178.js",
+      "historical_reference/cp75/CAST_MEMBER_NAME_PROVENANCE.json",
+      "historical_reference/cp75/DUPLICATE_NATIVE_CAST_LINKS.json",
+      "historical_reference/cp75/DYNAMIC_CAST_WRITES.json",
+      "historical_reference/cp75/ORIGINAL_SCORE_VS_DYNAMIC_CHANNELS.json",
+      "tests/verify_cp178_battlefield.js",
+      "tests/verify_cp178_dom.js",
+      "tools/audit_cp178.py",
+      "tools/package_cp178.py"
+    ]
+  },
+  "original_dcr_sha256": "7f2b439d1956b465016b62f6d95e083ed21dc322cb1b90ca3230e5ad9b7b63aa",
+  "original_scripts_hash_verified": 38,
+  "saved_original_score_frames": 363,
+  "cast_provenance": {
+    "source_archive": "CP75 original internal CAS_-2893.bin",
+    "newly_recovered_dynamic_members": [
+      17,
+      18,
+      19,
+      21
+    ],
+    "duplicate_grid6": {
+      "candidates": [
+        20,
+        32
+      ],
+      "name_lookup_precedence": "NOT_VERIFIED",
+      "terminal_move_preflight_blocks_before_commit": true
+    },
+    "CP75_portable_witness_files": 4,
+    "palette_ink_and_bitmap_research_reused_as_provenance": true
+  },
+  "regression_commands_passed": 19,
+  "regressions": [
+    {
+      "file": "tests/verify_cp167.js",
+      "exit": 0,
+      "summary": [
+        "PASS CP167: preserved original source hashes, all seven exact Lingo strategies, roster, armor, AI/grid offsets and runtime source order."
+      ]
+    },
+    {
+      "file": "tests/verify_cp168.js",
+      "exit": 0,
+      "summary": [
+        "PASS CP168: 702 independent checks, 27 weapon/stance cases, 55 pilot/enemy mappings, 6 native artwork overrides, kill/draw/timeout and no-mutation regressions."
+      ]
+    },
+    {
+      "file": "tests/verify_cp169.js",
+      "exit": 0,
+      "summary": [
+        "}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp170.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":170,\"status\":\"PASS\",\"checks\":19,\"native_legal_movement_tested\":true,\"source_original_damage_used_once\":true,\"go_runtimes_executed\":false}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp171.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":171,\"status\":\"PASS\",\"assertion_groups\":22,\"source_hitboxes\":5,\"damage_engine\":\"existing CP168/CP85\",\"original_event_loop_executed\":false,\"device_tested\":false}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp172.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":172,\"status\":\"PASS\",\"tests\":14,\"non_tie_automated_calculation_paths\":12,\"original_Director_full_execution\":false,\"experimental_score_playback_not_certified\":true,\"return_to_grid_blocked\":true}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp173.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":173,\"status\":\"PASS\",\"cases\":22,\"core_engine_reused\":true,\"source_score_not_native_runtime\":true,\"AI_next_turn_NOT_verified\":true}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp174.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":174,\"status\":\"PASS\",\"groups\":17,\"original_AI_reused\":true,\"original_Director_scheduler_verified\":false,\"original_rng_seed_verified\":false,\"physical_android_tested\":false}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp175_runtime.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":175,\"status\":\"PASS\",\"tests\":17,\"sourceScripts\":38,\"sourceHandlers\":118,\"fullDirectorRuntimeCertified\":false,\"originalScoreSourceUsed\":true,\"nativeSourceGraphicsChanged\":false}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp176_live_bridge.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":176,\"status\":\"PASS\",\"checks\":12,\"authored_battle_handlers\":\"CP168/CP169/CP170 reused\",\"native_source_collision\":true,\"fullDirectorRuntimeCertified\":false,\"physicalAPKTested\":false}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp177_startup.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":177,\"status\":\"PASS\",\"checks\":15,\"nativeDirectorRuntimeEquivalent\":false,\"completeGamePlayable\":false,\"startitFromUnfilteredOriginalScore\":true}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp177_dom.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":177,\"status\":\"PASS\",\"actualAppUIHandlersExecuted\":true,\"nativeSourceBindingsUnfiltered\":true,\"originalMovieStartup\":true,\"stageEffectsRendered\":false,\"realBrowserTested\":false}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp178_battlefield.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":178,\"status\":\"PASS\",\"checks\":13,\"fullOriginalFrame89Bindings\":true,\"cp86Reused\":true,\"nativeDirectorTimingVerified\":false,\"actualAndroidPixelsVerified\":false}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp178_dom.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":178,\"status\":\"PASS\",\"actualInterfaceHandlers\":true,\"nativeDirectorCompatible\":false,\"sourceScoreFull\":true}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp171_dom.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":171,\"status\":\"PASS\",\"simulated_dom_events\":true,\"native_score_pointer_verified\":true,\"touch_then_accessible_click\":true,\"damage_once\":true,\"fold_doesnt_replace_bank\":true,\"real_browser\":false}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp172_dom.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":172,\"status\":\"PASS\",\"actual_UI_script_loaded\":true,\"one_shared_CP170_bridge\":true,\"reused_audio_manager\":true,\"research_score_playback_only\":true,\"real_browser\":false}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp173_dom.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":173,\"status\":\"PASS\",\"real_UI_handlers_tested\":true,\"reuses_CP172_scheduler\":true,\"reuses_CP170_bridge\":true,\"reuses_CP86_grid\":true,\"no_second_audio_bank\":true,\"real_browser\":false}"
+      ]
+    },
+    {
+      "file": "tests/verify_cp174_dom.js",
+      "exit": 0,
+      "summary": [
+        "{\"checkpoint\":174,\"status\":\"PASS\",\"actual_cp174_UI_handlers_loaded\":true,\"shared_CP86_CP87_CP173\":true,\"no_duplicate_audio_bank\":true,\"explicit_research_gate\":true,\"real_browser\":false}"
+      ]
+    },
+    {
+      "file": "historical_reference/v821/smoke_v821.cjs",
+      "exit": 0,
+      "summary": [
+        "PASS: 3 weapons x 3 stances, 5 pilot swords and shields, independent opponent equipment, intro audio loop and transition"
+      ]
+    }
+  ],
+  "build_toolchain": {
+    "gradle": null,
+    "adb": null,
+    "aapt2": null,
+    "apksigner": null,
+    "zipalign": null,
+    "java": "/usr/bin/java",
+    "javac": "/usr/bin/javac"
+  },
+  "source_blocking_fidelity_gates": [
+    "No original native Director RNG state; test input random(7) required",
+    "Original rollOver pixel/ink-aware hit testing not reconstructed; explicit sprite slot pointer only",
+    "Original soundBusy(2) requires explicit truth-source input before hovered-Grid4 transition",
+    "CP75 source proves duplicate native Grid6 cast members 20 and 32; actual name lookup unknown; source terminal MOVEIT blocked BEFORE CP86 state mutation",
+    "GridScript.mouseUp member-object/number Lingo comparison unresolved, source path blocked",
+    "Player move noncollision invokes MovieScript.Ozmove; original guard/strategy/NATIVE RNG not yet fully wired",
+    "No native Android RGB renderer, Director audio clock, full score navigation, or complete event scheduler",
+    "No actual APK compilation or Razr Fold install/test in this checkpoint",
+    "CP86 selected-unit and occupancy gates need further comparison to original GridScript hit-mask behavior"
+  ]
+}

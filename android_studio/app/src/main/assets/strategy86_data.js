@@ -1,0 +1,1 @@
+window.SOURCE_STRATEGY86={"source":"MovieScript 1 - Start Script.ls :: startit","source_sha256":"b17327a77c7fe4771f457e5f2b919863e880706e0b84a14ba379bc4be1bab002","historical_rng_or_guard_policy_emulated":false,"use":"MANUAL STRATEGY LOOKUP ONLY; GuardStation and bot lifecycle not bypassed","strategies":window.WING_LINGO_CP167.strategies};

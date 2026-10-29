@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="theme-color" content="#020613"/>
+<title>Gundam Wing Assault — Score Fidelity</title><style>
+:root{color-scheme:dark;font-family:system-ui,Arial;background:#020613;color:#e3e9f5}*{box-sizing:border-box}body{margin:0;min-height:100dvh;overflow:hidden;background:#020613}
+#shell{display:flex;justify-content:center;align-items:center;width:100vw;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#game{width:min(100%,calc(100dvh * 432 / 330));height:auto;max-height:100%;aspect-ratio:432/330;display:block;touch-action:none;image-rendering:auto;box-shadow:0 0 20px #000}
+#menu{position:fixed;right:calc(8px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));font-size:19px;line-height:1;border-radius:50%;width:38px;height:38px;color:#e1e6ea;background:rgba(9,21,38,.55);border:1px solid rgba(128,182,194,.3);opacity:.55;z-index:4}#menu:focus,#menu:hover{opacity:1}
+#phase{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top));font:10px monospace;color:#9ab9b7;opacity:.3;pointer-events:none}
+#diagnostics{position:fixed;right:6px;top:53px;width:min(380px,96vw);z-index:6;background:rgba(11,22,40,.97);border:1px solid #426278;border-radius:9px;padding:13px;box-shadow:0 10px 36px #000a}#diagnostics[hidden],#devError[hidden],#resumeHint[hidden]{display:none!important}
+#diagnostics p{color:#bed6db;font:12px/1.6 system-ui;margin:5px 0}#diagnostics button{background:#1b3958;color:white;border:1px solid #648399;border-radius:6px;padding:9px;margin:4px}#debugText{font:10px/1.4 monospace;white-space:pre-wrap;max-height:120px;overflow:auto}
+#devError{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:8px;right:8px;background:#3a121bdf;padding:9px;border:1px solid #bc5b62;border-radius:7px;font:12px monospace;z-index:5}
+#resumeHint{position:fixed;inset:0;background:#000c;border:0;color:#fff;font:600 23px system-ui;z-index:10}
+</style></head><body><div id="shell"><canvas id="game" width="432" height="330" aria-label="Gundam Wing Assault, touch the original game controls"></canvas></div>
+<span id="phase" aria-hidden="true"></span><button id="menu" aria-label="Open diagnostics" title="Diagnostics">⚙</button>
+<section id="diagnostics" hidden><strong>Game diagnostics</strong><p>Core mechanics: recovered Director source and CP191 persistent game.<br/>Visuals: original cast plus V8.21 calibrations. Director 7 pixel and clock parity remain unverified.</p><div><button id="export">Export trace</button><button id="pause">Pause</button><button id="mute">Mute</button></div><pre id="debugText"></pre></section>
+<div id="devError" hidden role="alert"></div><button id="resumeHint" hidden>Tap to resume game and audio</button>
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="behavior85_data.js"></script>
+<script src="compiled_source_cp167.js"></script>
+<script src="strategy86_data.js"></script>
+<script src="grid86.js"></script>
+<script src="ai87.js"></script>
+<script src="battle85_data.js"></script>
+<script src="battle85.js"></script>
+<script src="combat_rules_cp168.js"></script>
+<script src="original_combat_cp168.js"></script>
+<script src="original_event_binding_cp169.js"></script>
+<script src="source_encounter_bridge_cp170.js"></script>
+<script src="source_handler_catalog_cp175.js"></script>
+<script src="source_score_actions_cp175.js"></script>
+<script src="source_frame_evidence_cp175.js"></script>
+<script src="director7_event_runtime_cp175.js"></script>
+<script src="source_frame_handlers_cp175.js"></script>
+<script src="original_guard_binding_evidence_cp177.js"></script>
+<script src="source_binding_correction_cp177.js"></script>
+<script src="director_movie_bootstrap_cp177.js"></script>
+<script src="native_cast_evidence_cp178.js"></script>
+<script src="director_battlefield_cp178.js"></script>
+<script src="director_battlefield_cp179.js"></script>
+<script src="director_guard_reentrancy_cp180.js"></script>
+<script src="director_navigation_cp181.js"></script>
+<script src="source_transition_cp181.js"></script>
+<script src="native_strobes_cast_cp182.js"></script>
+<script src="original_stage_cast_cp182.js"></script>
+<script src="source_transition_cp182.js"></script>
+<script src="source_battleinit_cp182.js"></script>
+<script src="source_stage_pixels_cp184.js"></script>
+<script src="source_stage_compositor_cp184.js"></script>
+<script src="source_transition_cp184.js"></script>
+<script src="director_source_ports_cp176.js"></script>
+<script src="source_weapon_init_cp185.js"></script>
+<script src="source_battle_continue_cp186.js"></script>
+<script src="source_event_routing_cp187.js"></script>
+<script src="source_grid_return_cp188.js"></script>
+<script src="source_post_battle_tail_cp189.js"></script>
+<script src="native_audio89_data.js"></script>
+<script src="native_pcm90_data.js"></script>
+<script src="audio90.js"></script>
+<script src="source_game_cp190.js"></script>
+<script src="source_encounter_lifecycle_cp191.js"></script>
+<script src="source_color_cp193.js"></script>
+<script src="source_audio_cp193.js"></script>
+<script src="legacy_visual_config_cp194.js"></script>
+<script src="wing_runtime194.js"></script>
+<script src="wing_stage194.js"></script>
+<script src="wing_audio194.js"></script>
+<script src="wing_score_stage195.js"></script>
+<script src="wing_event_clock195.js"></script>
+<script src="wing_source_fidelity196.js"></script>
+<script src="wing_event_guard197.js"></script>
+<script src="wing_app197.js"></script>
+</body></html>

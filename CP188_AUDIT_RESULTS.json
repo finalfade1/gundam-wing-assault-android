@@ -1,0 +1,27 @@
+{
+  "checkpoint": 188,
+  "verified_at_utc": "2026-10-21T19:11:36Z",
+  "baseline_inherited_files": 867,
+  "unchanged_inherited_files": 866,
+  "changed_inherited_files": [
+    "android_studio/app/src/main/assets/index.html"
+  ],
+  "original_lingo_sources": 38,
+  "original_main_score_frames": 363,
+  "passed_validation_commands": 60,
+  "inherited_validation_commands": 56,
+  "new_behavior_test_groups": 7,
+  "research_frame165_gridplay89_reentry": true,
+  "native_movieState1_new_behaviors": 90,
+  "CP170_damage_commit_exactly_once": true,
+  "nonlethal_bot_initiated_source_retreat_and_subsequent_AI_turn": true,
+  "dead_initiator_original_startmoving_request_recorded_but_not_executed": true,
+  "cp173_legacy_both_alive_simplification_identified_as_inaccurate": true,
+  "cp178_stage_projection_battle_cast_member_scene_leak_fixed_in_cp188_adapter": true,
+  "native_Director7_go_tail_certified": false,
+  "original_flash_scale_mode_certified": false,
+  "source_effects_journaled_not_pixels": true,
+  "new_android_apk_built": false,
+  "native_original_video_pixel_parity": false,
+  "all_gameplay_complete": false
+}

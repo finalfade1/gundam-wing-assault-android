@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm');
+const p=path.join(__dirname,'../android_studio/app/src/main/assets');
+const html=fs.readFileSync(path.join(p,'index.html'),'utf8');
+assert(html.includes('id="cp189Audit"')&&html.includes('id="cp189Trace"'));
+assert(html.includes('source_post_battle_tail_cp189.js')&&html.includes('source_post_battle_tail_cp189_ui.js'));
+const calls={},nodes={};
+for(const id of ['cp189Audit','cp189Trace'])nodes[id]={textContent:'',addEventListener:(type,handler)=>{calls[id+':'+type]=handler;}};
+const window={document:{getElementById:(id)=>nodes[id]||null},GundamSourcePostBattleTailCP189:{},GundamCP175OriginalScoreActions:{score_frame_actions:{'165':{script_file:'Back to the grid Script.ls',script_member:18}}}};
+vm.runInNewContext(fs.readFileSync(path.join(p,'source_post_battle_tail_cp189_ui.js'),'utf8'),{window});
+assert.equal(typeof calls['cp189Audit:click'],'function');calls['cp189Audit:click']();
+const report=JSON.parse(nodes.cp189Trace.textContent);
+assert.equal(report.checkpoint,189);assert.equal(report.moduleLoaded,true);
+assert.equal(report.originalGameHitTestingVerified,false);assert.equal(report.newAndroidAPKBuilt,false);
+assert.match(report.originalDeadInitiatorMovement,/UNVERIFIED/);
+console.log('PASS CP189 read-only Android DOM integration');

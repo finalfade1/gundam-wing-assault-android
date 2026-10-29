@@ -1,0 +1,114 @@
+{
+  "checkpoint": 176,
+  "status": "PASSED",
+  "parent_cp175_file_count": 682,
+  "inherited_files_unchanged": 681,
+  "intentional_modified_files": [
+    "android_studio/app/src/main/assets/index.html"
+  ],
+  "missing_inherited_files": [],
+  "original_DCR_sha256": "7f2b439d1956b465016b62f6d95e083ed21dc322cb1b90ca3230e5ad9b7b63aa",
+  "recovered_original_lingo_scripts_sha_verified": 38,
+  "identified_original_handlers": 118,
+  "score_actions_mapped": 21,
+  "verified_score_handlers": {
+    "114": "Scripts/BehaviorScript 14 - WeaponSelecterScript.ls",
+    "126": "Scripts/BehaviorScript 24 - Tie Tester.ls",
+    "130": "Scripts/BehaviorScript 16 - AttackScript.ls",
+    "149": "Scripts/BehaviorScript 11 - LoopNOOop.ls"
+  },
+  "legacy_signed_APK_build_reports_preserved": [
+    "CP94",
+    "CP95",
+    "CP101"
+  ],
+  "original_bitmap_palette_stage_evidence_preserved_from_checkpoint75": true,
+  "historical_signed_APK_binaries_in_this_archive": 0,
+  "modern_CP93_Android_Java_source_preserved": true,
+  "old_V821_Android_game_source_and_audio_preserved": true,
+  "android_gradle_executable_available": false,
+  "android_sdk_platform_available": false,
+  "javaScript_regression_suites": [
+    {
+      "test": "verify_cp167.js",
+      "passed": true,
+      "last_line": "PASS CP167: preserved original source hashes, all seven exact Lingo strategies, roster, armor, AI/grid offsets and runtime source order."
+    },
+    {
+      "test": "verify_cp168.js",
+      "passed": true,
+      "last_line": "PASS CP168: 702 independent checks, 27 weapon/stance cases, 55 pilot/enemy mappings, 6 native artwork overrides, kill/draw/timeout and no-mutation regressions."
+    },
+    {
+      "test": "verify_cp169.js",
+      "passed": true,
+      "last_line": "}"
+    },
+    {
+      "test": "verify_cp170.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":170,\"status\":\"PASS\",\"checks\":19,\"native_legal_movement_tested\":true,\"source_original_damage_used_once\":true,\"go_runtimes_executed\":false}"
+    },
+    {
+      "test": "verify_cp171.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":171,\"status\":\"PASS\",\"assertion_groups\":22,\"source_hitboxes\":5,\"damage_engine\":\"existing CP168/CP85\",\"original_event_loop_executed\":false,\"device_tested\":false}"
+    },
+    {
+      "test": "verify_cp172.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":172,\"status\":\"PASS\",\"tests\":14,\"non_tie_automated_calculation_paths\":12,\"original_Director_full_execution\":false,\"experimental_score_playback_not_certified\":true,\"return_to_grid_blocked\":true}"
+    },
+    {
+      "test": "verify_cp173.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":173,\"status\":\"PASS\",\"cases\":22,\"core_engine_reused\":true,\"source_score_not_native_runtime\":true,\"AI_next_turn_NOT_verified\":true}"
+    },
+    {
+      "test": "verify_cp174.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":174,\"status\":\"PASS\",\"groups\":17,\"original_AI_reused\":true,\"original_Director_scheduler_verified\":false,\"original_rng_seed_verified\":false,\"physical_android_tested\":false}"
+    },
+    {
+      "test": "verify_cp175_runtime.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":175,\"status\":\"PASS\",\"tests\":17,\"sourceScripts\":38,\"sourceHandlers\":118,\"fullDirectorRuntimeCertified\":false,\"originalScoreSourceUsed\":true,\"nativeSourceGraphicsChanged\":false}"
+    },
+    {
+      "test": "verify_cp176_live_bridge.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":176,\"status\":\"PASS\",\"checks\":12,\"authored_battle_handlers\":\"CP168/CP169/CP170 reused\",\"native_source_collision\":true,\"fullDirectorRuntimeCertified\":false,\"physicalAPKTested\":false}"
+    },
+    {
+      "test": "verify_cp171_dom.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":171,\"status\":\"PASS\",\"simulated_dom_events\":true,\"native_score_pointer_verified\":true,\"touch_then_accessible_click\":true,\"damage_once\":true,\"fold_doesnt_replace_bank\":true,\"real_browser\":false}"
+    },
+    {
+      "test": "verify_cp172_dom.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":172,\"status\":\"PASS\",\"actual_UI_script_loaded\":true,\"one_shared_CP170_bridge\":true,\"reused_audio_manager\":true,\"research_score_playback_only\":true,\"real_browser\":false}"
+    },
+    {
+      "test": "verify_cp173_dom.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":173,\"status\":\"PASS\",\"real_UI_handlers_tested\":true,\"reuses_CP172_scheduler\":true,\"reuses_CP170_bridge\":true,\"reuses_CP86_grid\":true,\"no_second_audio_bank\":true,\"real_browser\":false}"
+    },
+    {
+      "test": "verify_cp174_dom.js",
+      "passed": true,
+      "last_line": "{\"checkpoint\":174,\"status\":\"PASS\",\"actual_cp174_UI_handlers_loaded\":true,\"shared_CP86_CP87_CP173\":true,\"no_duplicate_audio_bank\":true,\"explicit_research_gate\":true,\"real_browser\":false}"
+    },
+    {
+      "test": "historical_reference/v821/smoke_v821.cjs",
+      "passed": true,
+      "last_line": "PASS: 3 weapons x 3 stances, 5 pilot swords and shields, independent opponent equipment, intro audio loop and transition"
+    }
+  ],
+  "js_regression_commands_passed": 15,
+  "source_combat_bridge_verified": true,
+  "fullDirectorScheduler_equivalence_certified": false,
+  "physical_RazrFold_test_performed": false,
+  "new_APK_compiled": false,
+  "notice": "CP176 uses actual CP86 native collision and prior CP168/169/170 handlers but explicit RNG choices and a labeled movie-bootstrap test fixture. Native Director 7 timing/palettes/rendering and complete unattended gameplay remain unverified."
+}

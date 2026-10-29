@@ -1,0 +1,17 @@
+# Local build results and IDE settings - never commit signing credentials
+.gradle/
+**/.gradle/
+.idea/
+**/.idea/
+**/build/
+*.iml
+local.properties
+**/local.properties
+**/__pycache__/
+*.pyc
+.DS_Store
+*.keystore
+*.jks
+*.p12
+android_studio/CI_CP202_APK_BUILD_RESULT.json
+android_studio/CI_CP202_APK_SHA256.txt

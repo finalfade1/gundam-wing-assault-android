@@ -1,0 +1,1 @@
+CP202 updates the Android Studio launcher to game_cp202.html, adding observation-only Lingo callback trace witness over CP201. Run `python ../cp202/audit202.py` from archive root. No new APK compiled, no native Macromedia Director 7 runtime available, original Flash Xtra options not certified. See ../README_CP202.md.

@@ -1,0 +1,66 @@
+{
+  "checkpoint": 185,
+  "audited_at_utc": "2026-10-21T17:33:45Z",
+  "inherited_cp184_manifest_files": 843,
+  "inherited_byte_identical": 842,
+  "intentional_modified_inherited": [
+    "android_studio/app/src/main/assets/index.html"
+  ],
+  "missing_inherited": [],
+  "original_lingo_scripts": 38,
+  "original_declared_handlers": 118,
+  "original_main_score_frames": 363,
+  "original_S1_S2_stage_source_data_integrity": true,
+  "inherited_cp184_validation_runs": 44,
+  "new_cp185_test_commands": 2,
+  "new_cp185_test_groups": 6,
+  "new_cp185_syntax_checks": 2,
+  "source_validation_runs_including_new": 48,
+  "new_cp185_tests": [
+    {
+      "script": "tests/verify_cp185_weapon_path.js",
+      "status": "PASS",
+      "summary": "PASS CP185 original weapon source path: 6 test groups"
+    },
+    {
+      "script": "tests/verify_cp185_dom.js",
+      "status": "PASS",
+      "summary": "PASS CP185 DOM source binding inventory and research safety labels"
+    },
+    {
+      "script": "two CP185 JavaScript syntax checks",
+      "status": "PASS"
+    }
+  ],
+  "original_frame114_weaponinit_slots": [
+    5,
+    6
+  ],
+  "original_frame114_weaponbuttons": [
+    30,
+    31,
+    32
+  ],
+  "original_frame130_attackbuttons": [
+    31,
+    32
+  ],
+  "original_frame130_continueinit_slots": [
+    51
+  ],
+  "non_tie_reachable_original_frame": 130,
+  "tie_reached_original_winner_frame": 146,
+  "attack_clicked_reached_original_frame": 131,
+  "non_tie_next_missing_callback": "Scripts/BehaviorScript 16 - AttackScript.ls:exitFrame",
+  "after_attack_click_next_missing_callback": "Scripts/BehaviorScript 19 - Continue Fight script.ls:exitFrame",
+  "source_weaponinit_new_ported": true,
+  "source_continue_new_ported": true,
+  "reused_cp175_frame_exit_loop": true,
+  "reused_cp176_weapon_and_attack_handlers": true,
+  "source_battle_armor_committed_to_grid": false,
+  "native_Adobe_Director7_event_order_certified": false,
+  "native_Flash_scaleMode_verified": false,
+  "research_stage_mode": "#showAll (explicitly experimental)",
+  "modern_android_apk_built": false,
+  "android_foldable_tested": false
+}
