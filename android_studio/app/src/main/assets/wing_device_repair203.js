@@ -27,7 +27,23 @@ class WingSound203 extends OldAudio {
   nativeDirectorTitleAudioCertified:false};}
 }
 class WingPresentation203 extends OldPresentation {
- constructor(canvas){super(canvas);this.calibratedCombatFrames=0;}
+ constructor(canvas){super(canvas);this.calibratedCombatFrames=0;this.mirroredEnemyWeaponDraws=0;
+  const prior=this.scoreStage._drawBitmap.bind(this.scoreStage);
+  this.scoreStage._drawBitmap=(op,preferLegacy=true)=>{
+   // The original Score uses the same cast 66 for weapons on both sides.
+   // CP202 drew them identically, pointing the enemy weapon outwards.
+   // Mirror only when both visible weapon slots use the same recovered cast;
+   // do not alter distinct enemy weapon artwork.
+   const peer=this.scoreStage.lastProjection.find(x=>x.slot===5&&x.visible);
+   if(this.scoreStage.activeFrame>=114&&this.scoreStage.activeFrame<=149&&
+      op.slot===6&&!op.filmChild&&peer&&peer.member===op.member){
+    const rect=op.renderRect||{x:op.cx-op.w/2,w:op.w};
+    const c=this.ctx;c.save();c.translate(2*rect.x+rect.w,0);c.scale(-1,1);
+    try{return prior(op,preferLegacy);}finally{c.restore();this.mirroredEnemyWeaponDraws++;}
+   }
+   return prior(op,preferLegacy);
+  };
+ }
  draw(snapshot,game,now){
   // CP199's experimental 8-bit index->RGB candidate is not verified.
   // Keep that on the user's approved GRID, but reuse preexisting CP194
@@ -37,7 +53,8 @@ class WingPresentation203 extends OldPresentation {
   if(inCombat)this.calibratedCombatFrames++;
   return super.draw(snapshot,game,now);
  }
- audit(){return {...super.audit(),checkpoint:203,calibratedCombatFrames:this.calibratedCombatFrames,
+ audit(){return {...super.audit(),checkpoint:203,calibratedCombatFrames:this.calibratedCombatFrames,mirroredEnemyWeaponDraws:this.mirroredEnemyWeaponDraws,
+  originalEnemyWeaponTransformCertified:false,
   combatPaletteSource:'CP194 calibrated assets, NOT native Director7 certified',
   gridCandidatePaletteRetained:true};}
 }
