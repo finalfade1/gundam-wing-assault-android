@@ -14,8 +14,11 @@ class CallbackWitness202{
   if(log.length && this.cursor && log[0].n>this.cursor+1)
    this.warnings.push({type:'LOG_GAP',from:this.cursor,to:log[0].n});
   for(const x of newest){this.cursor=Math.max(this.cursor,x.n);
-   if(x.kind==='AUTHORED_SCORE_HANDLER_CALL'||x.kind==='AUTHORED_SCORE_HANDLER_RETURN'||x.kind==='AUTHORED_HANDLER_CALL'||x.kind==='AUTHORED_HANDLER_RETURN'||x.kind==='CONTROL_TRANSFER_APPLIED'||x.kind==='ORIGINAL_LINGO_CALLER_SUSPENDED'||x.kind==='LINGO_CALLER_RESUMED_AFTER_FRAME_ENTRY'||x.kind==='FRAME_CHANGED'){
-    this.events.push({seq:x.n,frame:x.frame,kind:x.kind,name:x.name||null,script:x.script||null,reason});
+   // CP175's _invoke() emits CALL / RETURN, not AUTHORED_HANDLER_CALL.
+   // Include these real emissions; changing this observer does not alter game execution.
+   if(x.kind==='CALL'||x.kind==='RETURN'||x.kind==='AUTHORED_SCORE_HANDLER_CALL'||x.kind==='AUTHORED_SCORE_HANDLER_RETURN'||x.kind==='AUTHORED_HANDLER_CALL'||x.kind==='AUTHORED_HANDLER_RETURN'||x.kind==='CONTROL_TRANSFER_APPLIED'||x.kind==='ORIGINAL_LINGO_CALLER_SUSPENDED'||x.kind==='LINGO_CALLER_RESUMED_AFTER_FRAME_ENTRY'||x.kind==='FRAME_CHANGED'){
+    const observedKind=x.kind==='CALL'?'AUTHORED_HANDLER_CALL':x.kind==='RETURN'?'AUTHORED_HANDLER_RETURN':x.kind;
+    this.events.push({seq:x.n,frame:x.frame,kind:observedKind,name:x.name||x.handler||null,script:x.script||null,slot:x.slot??null,reason});
    }
   }
   if(this.events.length>this.limit)this.events.splice(0,this.events.length-this.limit);
