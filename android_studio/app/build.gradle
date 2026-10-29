@@ -1,5 +1,23 @@
 plugins { id 'com.android.application' }
+// When GitHub Actions provides a permanent debug key, use it explicitly.
+// Local development without the variable retains Android's normal debug key.
+def gundamCiDebugKeyPath = System.getenv('GUNDAM_CI_DEBUG_KEYSTORE')
 android {
+ signingConfigs {
+  debug {
+   if (gundamCiDebugKeyPath) {
+    storeFile file(gundamCiDebugKeyPath)
+    storePassword 'android'
+    keyAlias 'androiddebugkey'
+    keyPassword 'android'
+   }
+  }
+ }
+ buildTypes {
+  debug {
+   signingConfig signingConfigs.debug
+  }
+ }
  namespace 'org.finalfade1.wingassault.source'
  compileSdk 35
  defaultConfig {
