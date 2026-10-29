@@ -13,6 +13,7 @@ REQUIRED_ASSETS = (
     "game_cp202.html",
     "wing_app202.js",
     "wing_callback_witness202.js",
+    "wing_device_repair203.js",
 )
 APK_DEFAULT = PROJECT / "app/build/outputs/apk/debug/app-debug.apk"
 
