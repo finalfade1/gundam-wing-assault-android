@@ -62,7 +62,8 @@ function render(now=0){const snap=controller.snapshot();stage.draw(snap,controll
  if(!diagnostics.hidden){el('debugText').textContent=`${snap.scene}  ·  frame ${snap.frame}  ·  ${snap.phase}\n${snap.error?.stack||''}\n${controller.history.slice(-6).map(v=>v.name+' '+v.frame).join('\n')}`;}
 }
 function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*432/r.width,y:(e.clientY-r.top)*330/r.height};}
-function onPoint(e){if(paused||blocked)return;const p=point(e),hit=stage.hit(p.x,p.y);
+function onPoint(e){if(paused||blocked)return;
+ if(audio&&!audio.unlocked){audio.resumeGesture();audio.onScoreFrame(controller.snapshot().frame);}const p=point(e),hit=stage.hit(p.x,p.y);
  if(hit){dispatch(hit.type,hit.value);return;}
  const s=controller.snapshot();if(s.scene!=='GRID'||s.locked||s.control!=='GRID')return;
  const g=s.state;
@@ -99,4 +100,7 @@ root.GundamWingApp202={state:()=>controller.snapshot(),dispatch,step:()=>control
 // Its native onPause() already calls this legacy bridge by name.
 root.GundamSourceGameCP192_UI={suspend:()=>root.GundamWingApp202.suspend(),state:()=>controller.snapshot()};
 render();eventClock.start();
+// CP203: request the original first title music cue from CP203 compatibility layer.
+// WebView permits playback without a gesture; the first pointer is a fallback.
+ensureAudio();audio?.startOnGesture();audio?.onScoreFrame(controller.snapshot().frame);
 })(window);
