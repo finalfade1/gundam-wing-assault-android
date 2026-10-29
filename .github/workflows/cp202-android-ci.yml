@@ -99,6 +99,7 @@ jobs:
           chmod 600 "$HOME/.android/debug.keystore"
           keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey >/dev/null
           echo 'Permanent signing key restored and recognized (private key not printed).'
+          echo "GUNDAM_CI_DEBUG_KEYSTORE=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
 
       - name: Compile actual CP202 Android debug APK
         working-directory: android_studio
