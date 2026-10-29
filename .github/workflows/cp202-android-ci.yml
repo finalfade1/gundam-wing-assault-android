@@ -18,12 +18,15 @@ jobs:
       - name: Check out full CP202 reconstruction source
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.13
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
-      - name: Set up Node 20
+      - name: Install historical audit dependencies
+        run: python -m pip install --disable-pip-version-check pillow pyyaml
+
+      - name: Set up Node 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
