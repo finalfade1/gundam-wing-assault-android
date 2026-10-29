@@ -63,7 +63,8 @@ public final class MainActivity extends Activity {
         settings.setAllowUniversalAccessFromFileURLs(false);
         settings.setDomStorageEnabled(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setMediaPlaybackRequiresUserGesture(true);
+        // CP203: enable the original title cue at launch; the WebView remains offline.
+        settings.setMediaPlaybackRequiresUserGesture(false);
         // JavaScript bridge is available only to the trusted offline document.
         // Deny navigation and resource access to other file origins and networks.
         webView.setWebViewClient(new WebViewClient() {
@@ -138,11 +139,20 @@ public final class MainActivity extends Activity {
                 byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
                 if (bytes.length < 100 || bytes.length > MAX_SOURCE_TRACE_BYTES) return false;
                 JSONObject payload = new JSONObject(json);
-                if (!"FINALFADE1_WINGASSAULT_SOURCE_TRACE_CP192".equals(payload.optString("format"))
-                    || payload.optInt("checkpoint") != 192 || !payload.optBoolean("researchMode")
-                    || payload.optBoolean("directorRuntimeCertified")
-                    || payload.optJSONObject("audit") == null
-                    || payload.optJSONObject("sourceState") == null) return false;
+                // Keep historical CP192 trace acceptance, plus the distinct
+                // CP202 callback-witness JSON payload emitted by wing_app202.
+                // Neither format asserts certification by native Director 7.
+                boolean cp192 = "FINALFADE1_WINGASSAULT_SOURCE_TRACE_CP192".equals(payload.optString("format"))
+                    && payload.optInt("checkpoint") == 192 && payload.optBoolean("researchMode")
+                    && !payload.optBoolean("directorRuntimeCertified")
+                    && payload.optJSONObject("audit") != null
+                    && payload.optJSONObject("sourceState") != null;
+                boolean cp202 = payload.optInt("checkpoint") == 202
+                    && payload.optJSONObject("controller") != null
+                    && payload.optJSONObject("callbackWitness") != null
+                    && payload.optJSONObject("presentation") != null
+                    && payload.optJSONObject("eventClock") != null;
+                if (!cp192 && !cp202) return false;
                 runOnUiThread(() -> {
                     if (pendingSourceTrace != null) {
                         Toast.makeText(MainActivity.this, "Finish the current export first", Toast.LENGTH_SHORT).show();
@@ -152,7 +162,7 @@ public final class MainActivity extends Activity {
                     Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                     intent.addCategory(Intent.CATEGORY_OPENABLE);
                     intent.setType("application/json");
-                    intent.putExtra(Intent.EXTRA_TITLE, "Gundam_CP192_Source_Trace.json");
+                    intent.putExtra(Intent.EXTRA_TITLE, "Gundam_Source_Trace.json");
                     try { startActivityForResult(intent, REQUEST_SOURCE_TRACE_CP192); }
                     catch (Exception ex) {
                         pendingSourceTrace = null;
