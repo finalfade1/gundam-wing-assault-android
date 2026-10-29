@@ -21,15 +21,43 @@ jobs:
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.13'
 
       - name: Set up Node 20
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Audit preserved Director source and CP202 reconstruction tests
         run: python cp202/audit202.py
+
+      - name: Diagnose inherited baseline if source audit fails
+        if: failure()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys, tempfile, shutil, subprocess, json
+          source = Path.cwd()
+          with tempfile.TemporaryDirectory(prefix='cp198_diag_') as directory:
+              work = Path(directory) / 'source'
+              shutil.copytree(source, work, ignore=shutil.ignore_patterns('.git', '__pycache__', '*.pyc'))
+              for original, destination in (
+                  ('tests/baselines_cp198/build.gradle', 'android_studio/app/build.gradle'),
+                  ('tests/baselines_cp198/MainActivity.java', 'android_studio/app/src/main/java/org/finalfade1/wingassault/source/MainActivity.java'),
+              ):
+                  shutil.copy2(work / original, work / destination)
+              result = subprocess.run([sys.executable, 'audit198.py'], cwd=work, capture_output=True, text=True)
+              print('--- CP198 baseline stdout/stderr ---', flush=True)
+              print((result.stdout + result.stderr)[-6000:], flush=True)
+              for report_name in ('CP198_AUDIT_RESULTS.json', 'CP197_AUDIT_RESULTS.json'):
+                  report_path = work / report_name
+                  if report_path.exists():
+                      report = json.loads(report_path.read_text())
+                      failures = report.get('failures', [])
+                      failures += [item for item in report.get('results', []) if not item.get('ok', True)]
+                      print(report_name, 'failed checks:', json.dumps(failures, indent=2)[-12000:], flush=True)
+              sys.exit(result.returncode)
+          PY
 
       - name: Test APK validator against synthetic failure cases
         run: python -m unittest discover -s tests -p 'test_ci_*.py' -v
