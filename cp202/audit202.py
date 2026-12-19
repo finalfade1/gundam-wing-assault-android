@@ -4,6 +4,8 @@ for n,expected in [('reference/Auway_FG-Y-Gundam-Wing-Assault_original.dir','1e5
  assert hashlib.sha256((r/n).read_bytes()).hexdigest()==expected,n
 checks=[['python',str(r/'audit201.py')],['node',str(p/'test_cp202.js')],['node',str(p/'test_cp202_app_boot.js')],['python',str(p/'test_evidence_tools.py')],['node','--check',str(r/'android_studio/app/src/main/assets/wing_app202.js')],['node','--check',str(r/'android_studio/app/src/main/assets/wing_callback_witness202.js')]]
 checks.insert(0, ['node', str(r / 'tests' / 'continue-fight.cjs')])
+checks.insert(0, ['node', str(r / 'tests' / 'battle-display.cjs')])
+checks.insert(0, ['node', str(p / 'title204.cjs')])
 for args in checks:
  print('$',' '.join(args),flush=True);z=subprocess.run(args,cwd=r,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True);print(z.stdout[-1700:]);assert z.returncode==0,('FAILED',args)
 assert 'game_cp202.html' in (r/'android_studio/app/src/main/java/org/finalfade1/wingassault/source/MainActivity.java').read_text()

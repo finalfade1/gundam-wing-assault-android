@@ -45,6 +45,7 @@ function dispatch(type,value){let result;
    if(type==='INTRO_NEXT'&&!audio){ensureAudio();audio?.startOnGesture();}
    if(audio&&!audio.unlocked){audio.resumeGesture();audio.change(controller.game?'GRID':'INTRO');}
    result=controller.dispatch(type,value);
+   if(type==='PLAY'&&controller.game)stage.prepareBattle(controller.game);
    if(result.status!=='IGNORED_LOCKED'&&result.status!=='IGNORED_TRANSITION_OR_NONINTERACTIVE')audio?.action(type);
   }
  }catch(e){blocked={message:String(e.message),stack:String(e.stack||e)};sourceErrors.push(blocked);}
@@ -54,7 +55,9 @@ function dispatch(type,value){let result;
  audio?.onScoreFrame(controller.snapshot().frame);
  render();return result;
 }
-function render(now=0){const snap=controller.snapshot();stage.draw(snap,controller.game,now);
+let lastPaintTick=-1,lastScene='';
+function render(now=eventClock?.visualTime??0){const snap=controller.snapshot();stage.draw(snap,controller.game,now);
+ lastPaintTick=eventClock?.ticks??-1;lastScene=snap.scene;
  // Score audio is updated by source game events, never by redraw.
  if(snap.error||blocked){el('devError').hidden=false;el('devError').textContent=(snap.error?.message||blocked?.message||'Unknown error').slice(0,400);}
  else el('devError').hidden=true;
@@ -84,12 +87,28 @@ root.addEventListener('pagehide',()=>{paused=true;eventClock?.pause();audio?.sus
 root.addEventListener('focus',()=>{if(paused){el('resumeHint').hidden=false;}});
 el('resumeHint').addEventListener('click',()=>{paused=false;eventClock?.resume();audio?.resumeGesture();audio?.change(controller.game?'GRID':'INTRO');el('resumeHint').hidden=true;render();});
 function sourceStep(){if(paused||blocked)return {status:'PAUSED'};
- const r=controller.step();callbackWitness.observe(controller.game,'SOURCE_STEP');if(controller.game)audio?.update(controller.snapshot(),controller.game);
- audio?.onScoreFrame(controller.snapshot().frame);
+ const r=controller.step();callbackWitness.observe(controller.game,'SOURCE_STEP');
+ const snap=controller.snapshot();if(controller.game)audio?.update(snap,controller.game);
+ audio?.onScoreFrame(snap.frame);
  if(r?.status==='BLOCKED')sourceErrors.push({event:'game blocked',snapshot:controller.snapshot()});return r;}
-function frameDraw(now){if(!paused&&!blocked)render(eventClock?.visualTime??now);}
+function frameDraw(now){
+ if(paused||blocked)return;
+ // 90/120 Hz displays otherwise paint the same 20 Hz combat frame up to
+ // six times. Pointer actions always paint immediately in dispatch().
+ if(lastScene==='BATTLE'&&eventClock.ticks===lastPaintTick)return;
+ render(eventClock?.visualTime??now);
+}
+function requestFrame(cb){
+ return requestAnimationFrame(t=>{
+  cb(t);
+  if(!eventClock.running&&eventClock.errors.length){
+   blocked={message:eventClock.errors.at(-1)};sourceErrors.push(blocked);
+   el('devError').textContent=blocked.message.slice(0,400);el('devError').hidden=false;
+  }
+ });
+}
 eventClock=new root.GundamWingEventClock201.WingEventClock201({
- step:sourceStep,draw:frameDraw,readFrame:()=>controller.snapshot().frame,requestFrame:cb=>requestAnimationFrame(cb),
+ step:sourceStep,draw:frameDraw,readFrame:()=>controller.game?.runtime?.frame??controller.snapshot().frame,requestFrame,
  cancelFrame:id=>cancelAnimationFrame(id),now:()=>performance.now(),
  // Original VWSC Score specifies 246/20 through frame 259, then inherited.
  ticksPerSecond:20,maxCatchup:3,

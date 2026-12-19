@@ -1,5 +1,5 @@
-/* CP203 device-specific presentation and audio compatibility experiments.
- * Evidence: CP202 Razr Fold recording 70836.mp4. No changes to CP191 combat,
+/* CP204 touch combat and Director title palette over CP203 audio.
+ * Evidence: Razr Fold recordings 70836.mp4 and 78941.mp4. No changes to CP191 combat,
  * AI, sprite cast, original Director bytes or callback ordering. These are
  * explicitly NOT native Director 7 certified render/audio substitutions.
  */
@@ -26,37 +26,178 @@ class WingSound203 extends OldAudio {
   titlePreviewRequests:this.compatTitleCueRequests,introLoopCandidateRequests:this.compatIntroLoops,
   nativeDirectorTitleAudioCertified:false};}
 }
+// Mobile presentation repair. The Score has Laser (66) in BOTH slots.
+// The combat script writes names. A case-insensitive global lookup would
+// pick the later button bitmaps (94..96) instead of held items (66..68).
+const held={LASER:66,SWORD:67,GUN:68};
+const normalize=name=>String(name||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const equipment=new Map(Object.entries(root.GUNDAM_CONFIG.assets)
+ .filter(([id])=>id>=50&&id<=54||id>=74&&id<=81)
+ .map(([id,asset])=>[normalize(asset.name),Number(id)]));
+function equipmentId(unit,weapon){
+ const special=root.WING_COMBAT_RULES_CP168.special_weapon_art.find(a=>a.unit===unit&&a.weapon===weapon);
+ return equipment.get(normalize(special?.cast_member))||held[weapon];
+}
+class BattleStage extends root.GundamWingStage200.ScoreStage200{
+ resolve(frame,s,game,now){
+  const layers=super.resolve(frame,s,game,now);
+  if(frame<114||frame>149||!s.combat)return layers;
+  const fight=s.combat;
+  for(const op of layers){
+   // The touch panel replaces the entire lower strip, including the
+   // unrendered text fields and inactive buttons from the previous phase.
+   if((op.slot>=27&&op.slot<=32)||(op.slot>=46&&op.slot<=51)){op.visible=false;continue;}
+   if(op.slot!==5&&op.slot!==6)continue;
+   const player=op.slot===5;
+   const weapon=player?fight.gGundamWeapon:fight.gBotWeapon;
+   const unit=player?fight.playerName:fight.botName;
+   const down=player?s.result?.playerNeutralized:s.result?.botNeutralized;
+   // Continue Fight clears both globals but can leave the old sprite live.
+   const shield=player&&fight.GundamAttack==='DEFEND'&&fight.gGundamWeapon!==fight.gBotWeapon;
+   const id=shield?equipment.get(normalize(unit+' shield')):equipmentId(unit,weapon);
+   op.visible=!!(weapon&&id&&!down);
+   if(!op.visible)continue;
+   op.member=id;op.blend=100;op.kind='bitmap';
+   op.renderRect=root.GundamWingStage198.projectedRect(op);
+  }
+  this.lastProjection=layers.map(({slot,member,z,kind,visible,ink})=>({slot,member,z,kind,visible,ink}));
+  return layers;
+ }
+ _drawBitmap(op,legacy=true){
+  if(this.activeFrame<114||this.activeFrame>149||op.filmChild||![5,6].includes(op.slot))
+   return super._drawBitmap(op,legacy);
+  // Recovered RGBA weapons already carry their alpha. Reflect a shared
+  // right-facing weapon about the opponent's hand, not its bounding box.
+  const c=this.stage.ctx,r=op.renderRect;
+  const mirror=op.slot===6&&op.member!==81;
+  c.save();
+  if(mirror){c.translate(2*op.cx,0);c.scale(-1,1);this.stage.mirroredEnemyWeaponDraws++;}
+  try{return this.stage.drawImage('m'+String(op.member).padStart(3,'0')+'.png',r.x,r.y,r.w,r.h);}
+  finally{c.restore();}
+ }
+}
 class WingPresentation203 extends OldPresentation {
- constructor(canvas){super(canvas);this.calibratedCombatFrames=0;this.mirroredEnemyWeaponDraws=0;
-  const prior=this.scoreStage._drawBitmap.bind(this.scoreStage);
-  this.scoreStage._drawBitmap=(op,preferLegacy=true)=>{
-   // The original Score uses the same cast 66 for weapons on both sides.
-   // CP202 drew them identically, pointing the enemy weapon outwards.
-   // Mirror only when both visible weapon slots use the same recovered cast;
-   // do not alter distinct enemy weapon artwork.
-   const peer=this.scoreStage.lastProjection.find(x=>x.slot===5&&x.visible);
-   if(this.scoreStage.activeFrame>=114&&this.scoreStage.activeFrame<=149&&
-      op.slot===6&&!op.filmChild&&peer&&peer.member===op.member){
-    const rect=op.renderRect||{x:op.cx-op.w/2,w:op.w};
-    const c=this.ctx;c.save();c.translate(2*rect.x+rect.w,0);c.scale(-1,1);
-    try{return prior(op,preferLegacy);}finally{c.restore();this.mirroredEnemyWeaponDraws++;}
+ constructor(canvas){
+  super(canvas);this.scoreStage=new BattleStage(this);this.transitions=new Map();
+  this.calibratedCombatFrames=0;this.mirroredEnemyWeaponDraws=0;
+ }
+ load(name){
+  if(name!=='title.png')return super.load(name);
+  const image=new Image(),rec={image,ready:false};
+  this.images.set(name,rec);image.onload=()=>{rec.ready=true;};
+  image.onerror=()=>{rec.error=true;};image.src='title204.png';return image;
+ }
+ intro(s){
+  if(s.scene!=='TITLE')return super.intro(s);
+  this.drawImage('title.png',0,0,432,330);
+  this.button('START',154,283,273,44,{type:'INTRO_NEXT'});
+ }
+ // Each painted control owns its complete input rectangle. Preserve old
+ // tap centers and their order, including the two frame-149 radio buttons.
+ action(label,x,y,w,h,type,value,slot){
+  this.buttons.push({label,x,y,w,h,type,value,slot});
+  const c=this.ctx;
+  c.fillStyle='#10223c';c.fillRect(x+2,y+2,w-4,h-4);
+  c.strokeStyle='#f4e76a';c.lineWidth=1;c.strokeRect(x+2.5,y+2.5,w-5,h-5);
+  this.text(label,x+w/2,y+h/2+0.5,{size:h>30?15:12,color:'#fffa78'});
+ }
+ drawImage(name,x,y,w,h){
+  // The backplate is a 6x restoration. Rasterize it to stage resolution
+  // once instead of downsampling millions of pixels on each Score tick.
+  if(name!=='battle_blue_original.png'||!root.document||!this.images.get(name)?.ready)
+   return super.drawImage(name,x,y,w,h);
+  if(!this.backplate){
+   const surface=root.document.createElement('canvas');
+   surface.width=432;surface.height=330;
+   surface.getContext('2d').drawImage(this.images.get(name).image,0,0,432,330);
+   this.backplate=surface;
+  }
+  this.ctx.drawImage(this.backplate,x,y,w,h);return true;
+ }
+ prepareFrame(frame,game){
+  const cache=game.transition.cp184Compositor.cache;
+  if(!cache.has(frame))cache.set(frame,root.GundamDirectorStageCP184.decode(frame));
+  if(!this.transitions.has(frame)){
+   const data=this.ctx.createImageData(432,330);
+   data.data.set(cache.get(frame));this.transitions.set(frame,data);
+  }
+  return this.transitions.get(frame);
+ }
+ prepareBattle(game){
+  // Do this off the transition path. Share the checked pixels with
+  // ConvertToPict rather than decompressing both pictures during a fight.
+  const idle=fn=>root.requestIdleCallback?root.requestIdleCallback(fn,{timeout:500}):root.setTimeout?.(fn,16);
+  idle(()=>{this.prepareFrame(103,game);idle(()=>this.prepareFrame(104,game));});
+  for(let n=1;n<=25;n++)this.extraImage('assets/kaboom_'+String(n).padStart(2,'0')+'.png');
+ }
+ battle(s){
+  const f=s.frame;
+  if(f>=98&&f<=104){
+   // Member 138 is held on 98..103. Member 139 replaces it at 104.
+   this.ctx.putImageData(this.prepareFrame(f===104?104:103,s.game),0,0);return;
+  }
+  if(f<114||f>149||!s.combat)return super.battle(s);
+  this.scoreStage.draw(f,s,s.game,this._now||0);
+  const c=this.ctx,g=s.combat,r=s.result,control=s.locked?null:s.control;
+  const down=r?.botNeutralized||r?.playerNeutralized;
+  if(down){
+   this.impactStart??=this._now;
+   const index=1+Math.max(0,Math.floor((this._now-this.impactStart)/50));
+   const img=this.extraImage('assets/kaboom_'+String(Math.min(25,index)).padStart(2,'0')+'.png');
+   if(img)c.drawImage(img,r.botNeutralized?257:10,105,165,165);
+  }
+  c.fillStyle='#020610';c.fillRect(88,9,121,18);
+  this.text(g.pilotName,149,18,{size:13,color:'#65ff7f'});
+  if(g.gGundamWeapon&&g.gBotWeapon){
+   for(const [x,name] of [[153,g.gGundamWeapon],[278,g.gBotWeapon]]){
+    c.fillStyle='#021c22';c.fillRect(x-46,59,92,24);
+    this.text(name,x,71,{size:15,color:'#67ffb0'});
    }
-   return prior(op,preferLegacy);
-  };
+  }
+  c.fillStyle='#040811';c.fillRect(0,277,432,53);
+  c.fillStyle='#90a2d2';c.fillRect(0,277,432,2);
+  if(control==='WEAPON'){
+   this.action('LASER',7,282,104,46,'WEAPON','LASER',30);
+   this.action('SWORD',111,282,85,46,'WEAPON','SWORD',31);
+   this.action('GUN',196,282,90,46,'WEAPON','GUN',32);
+   ['LASER > SWORD','SWORD > GUN','GUN > LASER'].forEach((line,i)=>
+    this.text(line,359,290+15*i,{size:12,color:'#e3eaff'}));
+  }else if(control==='STANCE'){
+   this.action('DEFEND',7,282,140,46,'STANCE','DEFEND',32);
+   this.action('ATTACK',147,282,140,46,'STANCE','ATTACK',31);
+   this.text('CHOOSE NOW',360,296,{size:13,color:'#fffa78'});
+   c.fillStyle='#3f4965';c.fillRect(301,310,117,6);
+   c.fillStyle='#7affa4';c.fillRect(301,310,117*Math.max(0,21-g.pTimer)/21,6);
+  }else if(control==='RESULT_CHOICE'||down){
+   const [first,...rest]=String(r.winnerText).split('. ');
+   this.text(first,134,rest.length?295:305,{size:15,color:'#fffa78'});
+   if(rest.length)this.text(rest.join('. '),134,314,{size:13});
+   if(control==='RESULT_CHOICE'){
+    this.action('CONTINUE FIGHT',268,279,162,25,'CONTINUE_FIGHT',undefined,46);
+    this.action('END FIGHT',268,304,162,26,'END_FIGHT',undefined,47);
+   }else this.text('RETURNING TO GRID',348,305,{size:12,color:'#89fbff'});
+  }else{
+   const resolving=s.phase==='RESULT_TRANSITION';
+   const message=resolving?(g.gGundamWeapon===g.gBotWeapon?'DRAW':
+    g.GundamAttack==='NONE'?'TIME UP':g.GundamAttack+'   vs   ATTACK'):
+    g.gGundamWeapon+'   vs   '+g.gBotWeapon;
+   this.text(message,216,300,{size:17,color:'#fffa78'});
+   const progress=resolving?(f-130)/19:(f-114)/16;
+   c.fillStyle='#293a5f';c.fillRect(48,318,336,3);
+   c.fillStyle='#78f4cb';c.fillRect(48,318,336*progress,3);
+  }
  }
  draw(snapshot,game,now){
-  // CP199's experimental 8-bit index->RGB candidate is not verified.
-  // Keep that on the user's approved GRID, but reuse preexisting CP194
-  // calibrated sprites during BATTLE instead of unverified RGB choices.
   const inCombat=snapshot?.scene==='BATTLE'||snapshot?.scene==='TIMELINE';
   this.scoreStage.ink199.useIndexedPaletteCandidate=!inCombat;
   if(inCombat)this.calibratedCombatFrames++;
+  if(!snapshot?.result)this.impactStart=null;
   return super.draw(snapshot,game,now);
  }
- audit(){return {...super.audit(),checkpoint:203,calibratedCombatFrames:this.calibratedCombatFrames,mirroredEnemyWeaponDraws:this.mirroredEnemyWeaponDraws,
-  originalEnemyWeaponTransformCertified:false,
+ audit(){return {...super.audit(),checkpoint:204,calibratedCombatFrames:this.calibratedCombatFrames,
+  mirroredEnemyWeaponDraws:this.mirroredEnemyWeaponDraws,originalEnemyWeaponTransformCertified:false,
   combatPaletteSource:'CP194 calibrated assets, NOT native Director7 certified',
-  gridCandidatePaletteRetained:true};}
+  titlePalette:'119 observed indices, Director 7 Win98 frame 3',gridCandidatePaletteRetained:true};}
 }
 root.GundamWingAudio201.WingSound201=WingSound203;
 root.GundamWingStage200.WingPresentation200=WingPresentation203;
