@@ -2,7 +2,7 @@ const fs=require('node:fs'), path=require('node:path'),assert=require('node:asse
 global.window=globalThis;
 const root=path.resolve('android_studio/app/src/main/assets');
 for (const [,file] of fs.readFileSync(path.join(root,'game_cp202.html'),'utf8').matchAll(/script src="([^"]+)"/g)){
- if (/^(engine|native_pcm|audio|wing_audio|wing_flash|native_audio|source_audio|legacy_visual|wing_palette|source_color|wing_source_fidelity|wing_score_stage19[89]|wing_score_stage200|wing_device|wing_app)/.test(file))continue;
+ if (/^(engine|native_pcm|audio|wing_audio|wing_flash|native_audio|source_audio|legacy_visual|wing_palette|source_color|wing_source_fidelity|wing_score_stage19[89]|wing_score_stage200|wing_device|wing_finale|wing_app)/.test(file))continue;
  require(path.join(root,file));
 }
 const one=()=>1;
