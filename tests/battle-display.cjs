@@ -85,6 +85,75 @@ function result(){
  assert(labels.includes(snap().result.winnerText.split('. ')[0]));
  assert(labels.includes('CONTINUE FIGHT')&&labels.includes('END FIGHT'));
 }
+// Exercise the real page through scaled taps and the 20 Hz application clock.
+if(typeof trowa==='string'){
+ const strategy=trowa==='station'?1:trowa==='guard'||trowa==='earth'?7:4;
+ draw=(strategy-.5)/7;
+ tick();tap(207,303);for(let i=0;i<3;i++)tap(205,288);
+ draw=.001;
+ function attack(winning=true){
+  reach('WEAPON');tap(winning?260:156,305);reach('STANCE');tap(215,304);
+ }
+ function finish(winning=true){
+  for(let i=0;i<4;i++){
+   attack(winning);
+   if(snap().result.botNeutralized||snap().result.playerNeutralized)return;
+   result();tap(297,297);
+  }
+  assert.fail('expected knockout');
+ }
+ function ending(scene){
+  for(let i=0;i<60&&snap().scene!==scene;i++)tick();
+  assert.equal(snap().scene,scene);
+  assert(labels.includes(scene==='WIN'?'MISSION COMPLETE':'MISSION FAILED'));
+  assert(labels.includes('TRY AGAIN'));tap(216,228);
+  assert.equal(snap().scene,'TITLE');
+  tap(207,303);for(let i=0;i<3;i++)tap(205,288);
+  reach('GRID');assert.equal(snap().state.units.filter(u=>u.alive).length,16);
+ }
+ if(trowa==='earth'){
+  move(15,91);for(let i=0;i<8;i++)move(i%2?42:43,93);
+  ending('LOSE');
+ }else if(trowa==='station'){
+  for(const h of [35,36,37,38])move(h,93);
+  finish();move(39,93);finish();move(40,93);ending('WIN');
+ }else if(trowa==='guard'){
+  for(const h of [35,36,37,28,19,20])move(h,93);
+  finish();reach('GRID');
+  // Only one guard can attack cell 21. A hard-coded random(3) selects
+  // nonexistent guard #3 with this draw and halts the grid handler.
+  draw=.999;move(21,93);reach('WEAPON');draw=.001;
+  assert.equal(snap().state.encounter.initiator,104);
+  attack();result();tap(331,312);reach('GRID');
+  assert.equal(snap().state.units.find(u=>u.slot===104).grid,30);
+ }else{
+  // Heavy Arms kills Delta, then loses to Treize. Sandrock approaches
+  // Treize while Alpha advances to 5. Its next step attacks Wing at 14.
+  for(const h of [35,36,37,38])move(h,93);
+  finish();move(39,93);finish(false);
+  for(const h of [53,54,55,56,47,38])move(h,94);
+  reach('GRID');
+  const unit=n=>snap().state.units.find(u=>u.slot===n);
+  assert.equal(unit(96).grid,5);assert.equal(unit(97).grid,19);
+  assert(!unit(93).alive&&!unit(99).alive);
+  move(39,94);
+  if(trowa==='retreat'){attack();result();tap(331,312);}
+  else finish(false);
+  reach('WEAPON');
+  const s=snap().state;
+  assert.equal(s.encounter.initiator,96);assert.equal(s.encounter.player,91);
+  assert.equal(s.completedBattles,3);assert.equal(s.battlesOpened,4);
+  assert.equal(unit(94).alive,trowa==='retreat');
+  if(trowa==='retreat'){assert.equal(unit(94).grid,38);assert.equal(unit(105).armor,3);}
+  attack();result();tap(331,312);reach('GRID');
+  assert.equal(unit(91).grid,14);assert.equal(unit(96).grid,5);
+  assert.equal(unit(96).armor,1);assert.equal(snap().state.completedBattles,4);
+  move(4,92);reach('GRID');assert.equal(unit(92).grid,4);
+ }
+ assert.deepEqual([...missing],[]);
+ console.log('PASS grid scenario',trowa);
+ return;
+}
 tick();tap(207,303);for(let i=0;i<3;i++)tap(205,288);
 const fight=win.SOURCE_AUDIO89.sounds.find(s=>s.name_exact==='gundam_fight_loop');
 const music=()=>starts.filter(s=>s.buffer.length===fight.sample_count&&!s.stopped);
@@ -188,3 +257,4 @@ console.log('PASS animated S1/S2, no explosions on armor loss, one sound per kno
 }
 run(false);
 run(true);
+for(const scenario of ['retreat','knockout','guard','station','earth'])run(scenario);

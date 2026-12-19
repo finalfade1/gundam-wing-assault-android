@@ -10,7 +10,7 @@ let audio=null,bank=null,paused=false,blocked=null,sourceErrors=[];
 let eventClock=null;
 const callbackWitness=new root.GundamWingCallbackWitness202.CallbackWitness202();
 const rng=n=>1+Math.floor(Math.random()*n);
-let controller=new root.GundamWingUnified197.UnifiedWing197({random7:()=>rng(7),random3:()=>rng(3),guardDraw:()=>rng(3),fallbackDraw:()=>rng(3)});
+let controller=new root.GundamWingUnified197.UnifiedWing197({random7:()=>rng(7),random3:()=>rng(3),guardDraw:rng,fallbackDraw:rng});
 root.addEventListener('error',e=>{sourceErrors.push({message:String(e.message),source:e.filename,line:e.lineno});});
 root.addEventListener('unhandledrejection',e=>{sourceErrors.push({message:String(e.reason?.stack||e.reason)});});
 const diagnostics=el('diagnostics');
@@ -59,7 +59,11 @@ let lastPaintTick=-1,lastScene='';
 function render(now=eventClock?.visualTime??0){const snap=controller.snapshot();stage.draw(snap,controller.game,now);
  lastPaintTick=eventClock?.ticks??-1;lastScene=snap.scene;
  // Score audio is updated by source game events, never by redraw.
- if(snap.error||blocked){el('devError').hidden=false;el('devError').textContent=(snap.error?.message||blocked?.message||'Unknown error').slice(0,400);}
+ if(snap.error||blocked){
+  const cause=snap.error?.runtime?.error?.split('\n')[0];
+  el('devError').hidden=false;
+  el('devError').textContent=(cause||snap.error?.message||blocked?.message||'Unknown error').slice(0,400);
+ }
  else el('devError').hidden=true;
  el('phase').textContent=['TITLE','BRIEFING','INSTRUCTIONS','BATTLE_KEY'].includes(snap.scene)?'':snap.scene;
  if(!diagnostics.hidden){el('debugText').textContent=`${snap.scene}  ·  frame ${snap.frame}  ·  ${snap.phase}\n${snap.error?.stack||''}\n${controller.history.slice(-6).map(v=>v.name+' '+v.frame).join('\n')}`;}

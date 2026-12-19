@@ -97,12 +97,12 @@ class OriginalBattlefield179 extends root.GundamBattlefieldCP178.OriginalBattlef
   let candidate=ai.choose();
   if(candidate?.code==='RANDOM_GUARD_CHOICE_REQUIRED'){
    requireTrue(typeof this.guardDraw==='function','DIRECTOR_RANDOM_GUARD_DRAW_NOT_SUPPLIED');
-   const draw=this.guardDraw();requireTrue(Number.isInteger(draw),'INVALID_EXPLICIT_GUARD_RNG');
+   const draw=this.guardDraw(candidate.threats.length);requireTrue(Number.isInteger(draw),'INVALID_EXPLICIT_GUARD_RNG');
    candidate=ai.choose({guardDraw:draw});
   }
   if(candidate?.code==='RANDOM_FALLBACK_CHOICE_REQUIRED'){
    requireTrue(typeof this.fallbackDraw==='function','DIRECTOR_RANDOM_FALLBACK_DRAW_NOT_SUPPLIED');
-   const fall=this.fallbackDraw();requireTrue(Number.isInteger(fall),'INVALID_EXPLICIT_FALLBACK_RNG');
+   const fall=this.fallbackDraw(candidate.guards.length);requireTrue(Number.isInteger(fall),'INVALID_EXPLICIT_FALLBACK_RNG');
    candidate=ai.choose({fallbackDraw:fall});
   }
   requireTrue(candidate?.status!=='BLOCKED','ORIGINAL_AI_SOURCE_CONSTRAINT_'+candidate?.code);
