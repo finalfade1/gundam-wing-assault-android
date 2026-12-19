@@ -18,6 +18,7 @@ class CP202APKValidationTests(unittest.TestCase):
         self.assets=self.path/'assets'
         self.assets.mkdir()
         for name in mod.REQUIRED_ASSETS:
+            (self.assets/name).parent.mkdir(parents=True,exist_ok=True)
             (self.assets/name).write_text('test:'+name)
 
     def write_mock_apk(self, omit=None, stale=None):
@@ -38,6 +39,10 @@ class CP202APKValidationTests(unittest.TestCase):
     def test_missing_asset_fails_closed(self):
         with self.assertRaisesRegex(ValueError,'MISSING COMPILED APK CONTENT'):
             mod.validate_apk(self.write_mock_apk(omit='assets/wing_app202.js'),self.assets)
+
+    def test_missing_ending_cast_fails_closed(self):
+        with self.assertRaisesRegex(ValueError,"MISSING COMPILED APK CONTENT"):
+            mod.validate_apk(self.write_mock_apk(omit="assets/assets/m148_mtw.png"),self.assets)
 
     def test_stale_asset_fails_closed(self):
         with self.assertRaisesRegex(ValueError,'STALE/MODIFIED APK ASSET'):

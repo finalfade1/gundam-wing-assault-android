@@ -28,10 +28,19 @@ class UnifiedWing197 extends Base {
   // A source return may produce frame 89 before CP189's tail completes.
   // Prevent clicks during that inter-frame barrier, including on the same
   // user gesture that caused the navigation.
-  if(this.pendingOriginalReturn()&&['SELECT','MOVE','WEAPON','STANCE','END_FIGHT'].includes(type)){
+  if(this.pendingOriginalReturn()&&['SELECT','MOVE','WEAPON','STANCE','CONTINUE_FIGHT','END_FIGHT'].includes(type)){
    this.retreatInputSuppressions++;
    this.record('SOURCE_RETURN_INPUT_BARRIER',{type});
    return {status:'IGNORED_SOURCE_RETURN_NOT_COMMITTED',source:'CP188/189/191'};
+  }
+  // Bound automatic work between genuine player decisions. CP175's
+  // lifetime fixture budget otherwise halts a long, healthy match.
+  const e=this.game?.runtime;
+  if(e&&!e.halted&&!e.pendingGo&&!this.error&&!this.busy&&!this.touchLocked){
+   const control=this.snapshot().control;
+   if((control==='GRID'&&type==='MOVE')||(control==='WEAPON'&&type==='WEAPON')){
+    e.guard=0;e.dispatched=0;
+   }
   }
   return super.dispatch(type,value);
  }

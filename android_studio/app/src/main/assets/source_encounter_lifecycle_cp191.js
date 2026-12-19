@@ -14,7 +14,7 @@ class SourceEncounterLifecycle191 {
   yes(game?.runtime&&game?.bridge&&game?.boot?.grid&&game?.combat&&game?.return189&&game?.routing187,'CP190_LIVE_SOURCE_FOUNDATION_REQUIRED');
   this.game=game;this.completed=[];this.generations=1;this.rearms=0;this.activeGeneration=1;this.bridgeTraceStart=0;
  }
- rearmAfterVerifiedRetreat(){
+ rearmAfterVerifiedRetreat(nextMove=null){
   const game=this.game,e=game.runtime,bridge=game.bridge,c=game.combat,
    boot=game.boot,g=boot.grid,tail=game.return189,router=game.routing187;
   yes(game.researchCompatibility&&game.completedReturn===true,'EXPLICIT_RESEARCH_RETURN_REQUIRED');
@@ -24,7 +24,16 @@ class SourceEncounterLifecycle191 {
   yes(tail.sourceReturn&&tail.reentry.length===90&&tail.tailStarted&&tail.tailFinished&&
    !tail.awaitingReturn,'ORIGINAL_SOURCE_POST_GO_TAIL_MUST_COMPLETE');
   yes(!tail.sourceReturn.authoredRetreatTargetsDeadActor,'DEAD_RETREAT_BEHAVIOR_UNVERIFIED');
-  yes(!g.motion&&!g.encounter&&g.selected===null&&g.turn===1,'PERSISTENT_GRID_NOT_PLAYER_READY');
+  if(nextMove){
+   // The next AI action can start inside the retreat handler. Until it
+   // lands, the occupancy index still describes the completed battle.
+   const ai=game.field.aiDispatches.at(-1);
+   yes(nextMove===g.motion&&nextMove.mode==='bot'&&g.turn===-1&&
+    !g.encounter&&g.selected===null&&ai?.bot===nextMove.slot&&ai.dest===nextMove.dest&&
+    g.units[nextMove.slot]?.alive&&g.grid[nextMove.from].occupant===nextMove.slot&&
+    (tail.playerRetreatFinished&&tail.automaticAITriggered||game.lethalTailStarted&&!tail.sourceReturn.retreatRequired),
+    'UNVERIFIED_POST_BATTLE_AI_MOVE');
+  }else yes(!g.motion&&!g.encounter&&g.selected===null&&g.turn===1,'PERSISTENT_GRID_NOT_PLAYER_READY');
   yes(boot.globals.MovieState===1&&boot.globals.gTurn===g.turn&&
    g.armor.length===16&&g.armor.every((x,i)=>x===boot.globals.gArmorList[i]),
    'ORIGINAL_PERSISTENT_ARMOR_OR_TURN_DRIFT');
@@ -98,6 +107,27 @@ class SourceGame191 extends root.GundamSourceGameCP190.SourceGame190 {
    completed:this.completedBattles,frame:this.runtime.frame});
   return {...r,rearm};
  }
+ // Compatibility choice for an ambiguous Lingo branch. The board has
+ // already removed this unit and put the surviving defender on the hex.
+ // Keep the original plan in the audit and omit only the dead unit's move.
+ resumeDefeatedInitiator(){
+  const t=this.return189,s=t?.sourceReturn,g=this.boot.grid,e=s?.encounter;
+  yes(this.researchCompatibility&&this.runtime.frame===89&&this.bridge.committed&&
+   !this.runtime.pendingGo&&!this.runtime.halted&&t.reentry.length===90&&
+   !t.awaitingReturn&&!t.tailStarted&&s?.authoredRetreatTargetsDeadActor&&s.retreatRequired&&
+   !g.motion&&!g.encounter&&g.turn===null,'DEFEATED_ACTOR_RETURN_NOT_READY');
+  const loser=g.units[e.initiator],winner=g.units[e.defender];
+  yes(loser&&!loser.alive&&loser.armor<=0&&winner?.alive&&winner.armor>0&&
+   winner.grid===e.target&&g.grid[e.target].occupant===e.defender&&
+   !Object.values(g.grid).some(cell=>cell.occupant===e.initiator),'DEFEATED_ACTOR_OCCUPANCY');
+  const moves=s.plan.filter(op=>op.op==='sendSprite');
+  yes(moves.length===1&&moves[0].sprite===e.initiator&&moves[0].method==='startmoving'&&
+   moves[0].args?.[0]===e.entryFrom,'UNEXPECTED_RETREAT_MESSAGE');
+  t.events.push({event:'COMPAT_SKIP_DEFEATED_RETREAT',original:copy(s),nativeParity:false});
+  t.sourceReturn={...s,plan:s.plan.filter(op=>op!==moves[0]),retreatRequired:false,
+   authoredRetreatTargetsDeadActor:false,skippedDefeatedRetreat:true};
+  return this.startSourceNoRetreatTail();
+ }
  /** The literal original source may omit a retreat on a lethal result. It
   * then calls Ozmove iff gTurn==-1, and may request a terminal score label.
   * This method executes ONLY that verified subset in explicit research mode.
@@ -163,9 +193,42 @@ class SourceGame191 extends root.GundamSourceGameCP190.SourceGame190 {
    completed:this.completedBattles,status:rearm.status});
   return {status:'CP191_LETHAL_DEFENDER_SOURCE_RETURN_COMPLETE',rearm};
  }
+ // CP208: once an AI reply is in flight, finish the previous battle
+ // before that move can start another one or move the previous defender.
+ // Do not touch the new motion, its AI choice, the turn or the damage.
+ _handoffAIReply(){
+  const t=this.return189,g=this.boot.grid,m=g.motion;
+  if(!this.bridge.committed||!t?.tailStarted||t.tailFinished||m?.mode!=='bot'||
+     this.runtime.frame!==89||this.runtime.pendingGo||this.terminal)return;
+  const source=t.sourceReturn;
+  // A bot backing out of a fight still belongs to the prior encounter.
+  if(source.retreatRequired&&!t.playerRetreatStarted)return;
+  const target=g.units[g.grid[m.dest]?.occupant];
+  if(target?.side!=='player'&&m.slot!==source.encounter.defender&&m.dest!==32)return;
+  if(t.playerRetreatStarted)t.auditCompletedPlayerRetreat();
+  else{
+   yes(this.lethalTailStarted&&!source.retreatRequired,'AI_REPLY_BEFORE_RETURN');
+   t.tailFinished=true;
+  }
+  this.completedReturn=true;
+  this.lifecycle.rearmAfterVerifiedRetreat(m);
+  this.completedBattles=this.lifecycle.completed.length;
+  this.lethalTailStarted=false;
+  this.events.push({event:'POST_BATTLE_AI_HANDOFF',bot:m.slot,dest:m.dest,completed:this.completedBattles});
+ }
  tick(){
-  if(this.terminal&&this.runtime.frame===this.terminal.frame)return {status:'CP191_ORIGINAL_TERMINAL_SOURCE_SCORE_REACHED',frame:this.runtime.frame,sourceLabel:this.terminal.sourceLabel};
-  const before=this.bridge?.opened;const result=super.tick();
+  this._handoffAIReply();
+  if(this.terminal&&!this.runtime.pendingGo&&this.runtime.frame===this.terminal.frame)return {status:'CP191_ORIGINAL_TERMINAL_SOURCE_SCORE_REACHED',frame:this.runtime.frame,sourceLabel:this.terminal.sourceLabel};
+  const before=this.bridge?.opened,from=this.runtime.frame;
+  const result=super.tick();
+  // A move onto Earth or the station jumps directly to the end label.
+  // No battle return runs in that path to set the terminal state.
+  if(from===89&&!this.terminal&&result.status==='GO_APPLIED'){
+   const labels=this.runtime.bindings.labels,frame=this.runtime.frame;
+   const label=frame===labels.botwin?'BotWin':frame===labels.gundamwin?'GundamWin':null;
+   if(label)this.terminal={sourceLabel:label,frame,armor:this.boot.grid.armor.slice(),
+    nativeDirector7NavigationCertified:false};
+  }
   if(this.lifecycle&&!before&&this.bridge.opened){
    yes(this.bridge.combat.phase==='WEAPON'&&this.runtime.frame===90,
     'SECOND_BATTLE_DID_NOT_ENTER_SOURCE_FRAME90');

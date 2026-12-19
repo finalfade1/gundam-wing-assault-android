@@ -4,7 +4,7 @@
  */
 (function(root){'use strict';
 const INTRO=['TITLE','BRIEFING','INSTRUCTIONS','BATTLE_KEY'];
-const ACTIVE=new Set(['MOVING','BATTLE_TRANSITION','WEAPON_TRANSITION','RESULT_TRANSITION','SOURCE_TIMELINE','RETURN']);
+const ACTIVE=new Set(['MOVING','STANCE','BATTLE_TRANSITION','WEAPON_TRANSITION','RESULT_TRANSITION','SOURCE_TIMELINE','RETURN']);
 const clone=v=>JSON.parse(JSON.stringify(v));
 function require(ok,msg){if(!ok)throw Error('CP194_GAME: '+msg);}
 class UnifiedWing194 {
@@ -21,7 +21,8 @@ class UnifiedWing194 {
     s.frame===89?'GRID':s.frame>=90&&s.frame<=165?'BATTLE':'TIMELINE';}
   const control=s?.mode==='WEAPON'&&this.game?.combat?.phase==='WEAPON'&&!this.game.runtime.pendingGo?'WEAPON':
     s?.mode==='STANCE'&&this.game?.combat?.phase==='ATTACK_SELECTION'&&!this.game.runtime.pendingGo?'STANCE':
-    s?.mode==='RESULT_CHOICE'&&!this.game.runtime.pendingGo?'RESULT_CHOICE':
+    s?.mode==='RESULT_CHOICE'&&!this.game.runtime.pendingGo&&
+     !this.game.combat?.result?.playerNeutralized&&!this.game.combat?.result?.botNeutralized?'RESULT_CHOICE':
     s?.mode==='GRID'&&!this.game.runtime.pendingGo?'GRID':null;
   return {scene,phase:s?.mode||this.scene,frame:s?.frame??({TITLE:2,BRIEFING:48,INSTRUCTIONS:48,BATTLE_KEY:81}[this.scene]||2),
    locked:this.busy||this.touchLocked||!!this.game?.runtime?.pendingGo||!!s?.halted||!!this.error,
@@ -70,6 +71,7 @@ class UnifiedWing194 {
   if(type==='MOVE'&&snap.control==='GRID')return this._act('SOURCE_GRID_MOVE',()=>this.game.move(value));
   if(type==='WEAPON'&&snap.control==='WEAPON')return this._act('SOURCE_WEAPON_SELECT',()=>this.game.weapon(value));
   if(type==='STANCE'&&snap.control==='STANCE')return this._act('SOURCE_STANCE_SELECT',()=>this.game.stance(value));
+  if(type==='CONTINUE_FIGHT'&&snap.control==='RESULT_CHOICE')return this._act('SOURCE_CONTINUE_FIGHT',()=>this.game.continueFight());
   if(type==='END_FIGHT'&&snap.control==='RESULT_CHOICE')return this._act('SOURCE_END_FIGHT',()=>this.game.endFight());
   return {status:'IGNORED_NOT_AUTHORED_FOR_CURRENT_SCENE',phase:s.mode,type};
  }
@@ -78,7 +80,7 @@ class UnifiedWing194 {
   if(pending)return this._act('SCHEDULED_ORIGINAL_NAVIGATION',()=>this.game.tick());
   if(s.mode==='RETURN_AWAITING_RETREAT'){
    if(this.game.return189.sourceReturn?.authoredRetreatTargetsDeadActor)
-    return this._act('UNVERIFIED_DEAD_ACTOR_RETREAT',()=>{throw Error('DIRECTOR7_DEFEATED_INITIATOR_RETREAT_UNVERIFIED')});
+    return this._act('COMPAT_DEFEATED_INITIATOR',()=>this.game.resumeDefeatedInitiator());
    return this._act('SOURCE_RETURN_RETREAT',()=>this.game.resumeRetreat());
   }
   if(s.mode==='NO_RETREAT_SOURCE_TAIL')return this._act('SOURCE_LETHAL_NO_RETREAT',()=>this.game.startSourceNoRetreatTail());

@@ -31,6 +31,7 @@ class SourceEncounterBridge170 {
   const native={player:e.player,bot:e.bot,initiator:e.initiator,defender:e.defender,target:e.target,entryFrom:e.entryFrom};
   const rec=this.combat.begin({playerSprite:e.player,botSprite:e.bot,armor:before,sourceFrame:114,gTurn:sourceTurn,gStratCycle});
   this.baseline={encounter:native,armor:before,gridTurn:g.turn};
+  this.roundArmor=null;
   this.opened=true;this.trace.push({action:'OPEN_NATIVE_ENCOUNTER',record:rec});
   return {status:'SOURCE_ENCOUNTER_OPEN',record:rec,sourceTurn_injected:true,native,
    grid_damage_applied:false,director_go_executed:false};
@@ -59,7 +60,9 @@ class SourceEncounterBridge170 {
   if(rec.status==='SOURCE_BOUND_HANDLER_EXECUTED')this.trace.push({action:'ATTACK_HANDLER',record:rec.record});
   return rec;
  }
- commit(){
+ // Validate each exchange against the previous exchange. The board stays
+ // frozen at the original encounter baseline until the single grid return.
+ _validateRound(){
   if(!this.opened||this.committed)return this.block('NOT_OPEN_OR_ALREADY_COMMITTED');
   const g=this.grid,s=this.combat.session,r=this.combat.result,base=this.baseline;
   if(this.combat.phase!=='RESOLVED'||!r||!s)return this.block('SOURCE_FINDWINNER_NOT_RESOLVED');
@@ -70,9 +73,32 @@ class SourceEncounterBridge170 {
   if(s.gBattleGun!==e.player||s.gBattleBot!==e.bot||r.original_damage_evaluator!=='SourceBattle85.resolve'||
      r.playerIndex!==e.player-90||r.botIndex!==e.bot-90)return this.block('SOURCE_RESULT_IDENTITY_MISMATCH');
   if(!Array.isArray(r.armor)||r.armor.length!==16||!r.armor.every(Number.isInteger)||freezeJSON(s.gArmorList)!==freezeJSON(r.armor))return this.block('SOURCE_RESULT_INVALID_ARMOR');
-  const expected=base.armor.slice();expected[r.playerIndex-1]+=r.playerDelta;expected[r.botIndex-1]+=r.botDelta;
+  const expected=(this.roundArmor??base.armor).slice();
+  if(expected[r.playerIndex-1]!==r.playerBefore||expected[r.botIndex-1]!==r.botBefore)
+   return this.block('ROUND_ARMOR_DRIFT');
+  expected[r.playerIndex-1]+=r.playerDelta;expected[r.botIndex-1]+=r.botDelta;
   if(freezeJSON(expected)!==freezeJSON(r.armor)||r.playerAfter!==expected[r.playerIndex-1]||r.botAfter!==expected[r.botIndex-1])return this.block('SOURCE_RESULT_DAMAGE_PARITY_FAILED');
   if(!['gundam','bot','tie'].includes(r.winner)||r.playerNeutralized!==(r.playerAfter<=0)||r.botNeutralized!==(r.botAfter<=0))return this.block('SOURCE_RESULT_OUTCOME_INCONSISTENT');
+  return {status:'ROUND_VALIDATED',expected};
+ }
+ continueRound(){
+  const checked=this._validateRound();
+  if(checked.status==='BLOCKED')return checked;
+  const c=this.combat;
+  if(c.result.playerNeutralized||c.result.botNeutralized)return this.block('BATTLE_ALREADY_OVER');
+  this.roundArmor=checked.expected;
+  this.trace.push({action:'ROUND_CONTINUED',record:copy(c.result)});
+  // WeaponSelect reuses both combatants, remaining armor, turn and strategy.
+  // Do not run BATTLEINIT or open a second encounter.
+  Object.assign(c.session,{gGundamWeapon:'',gBotWeapon:'',GundamAttack:null,BotAttack:null,pTimer:0});
+  c.result=null;
+  c.phase='WEAPON';
+  return {status:'ROUND_CONTINUED'};
+ }
+ commit(){
+  const checked=this._validateRound();
+  if(checked.status==='BLOCKED')return checked;
+  const {expected}=checked,g=this.grid,r=this.combat.result;
   // This is the first CP170 mutation of the grid; all checks above are pre-commit.
   g.armor=expected.slice();for(const u of Object.values(g.units)){u.armor=expected[u.index-1];u.alive=u.armor>0;}
   g.encounter=null;g.turn=null;

@@ -58,7 +58,10 @@ class SourceGame190 {
   this.weapon185=new root.GundamSourceWeaponInitCP185.SourceWeaponInit185(e,this.boot,this.bridge).register();
   this.continue185=new root.GundamSourceWeaponInitCP185.SourceContinueInit185(e,this.bridge).register();
   root.GundamDirector7RecoveredFramePortsCP175.registerVerifiedSourceFrameHandlers175(e);
-  this.continue186=new root.GundamSourceBattleContinueCP186.SourceBattleContinue186(e,this.bridge).register();
+  this.continue186=new root.GundamSourceBattleContinueCP186.SourceBattleContinue186(e,this.bridge,{
+   researchTimeout:this.researchCompatibility,
+   onTimeout:(record,ctx)=>this.ports176.journalRecord(record,ctx,'AttackScript.timeit')
+  }).register();
   this.routing187=new root.GundamSourceEventRoutingCP187.SourceEventRouting187(e,this.bridge,this.ports176,
    {researchExitFrameOrder:true,bootstrap:this.boot}).install();
   this.return189=new root.GundamSourcePostBattleTailCP189.SourcePostBattleTail189(e,
@@ -83,6 +86,17 @@ class SourceGame190 {
  stance(name){this._ensure();verify(this.runtime.frame===130,'NOT_ATTACK_DEFEND');
   const ch={ATTACK:31,DEFEND:32}[name];verify(ch,'UNKNOWN_ORIGINAL_STANCE');
   return this._run(this.runtime.mouseDown(ch),'STANCE_'+name);}
+ continueFight(){
+  this._ensure();
+  verify(this.runtime.frame===149&&!this.runtime.pendingGo,'NOT_ORIGINAL_RESULTS_FRAME');
+  const click=this._run(this.runtime.mouseDown(46),'USER_CONTINUE_FIGHT');
+  if(click.status==='BLOCKED')return click;
+  verify(this.runtime.pendingGo?.to===114,'EXPECTED_WEAPON_SELECT');
+  const next=this.bridge.continueRound();
+  if(next.status==='BLOCKED')return next;
+  this.continue186.researchTimeoutUsed=false;
+  return click;
+ }
  endFight(){this._ensure();verify(this.runtime.frame===149,'NOT_ORIGINAL_RESULTS_FRAME');
   return this._run(this.runtime.mouseDown(47),'USER_END_FIGHT');}
  tick(){this._ensure();const e=this.runtime;const before=e.frame;

@@ -59,7 +59,7 @@ class SourceEventRouting187 {
    if(unknown.length)fail('UNPORTABLE_SOURCE_SPRITE_MESSAGE');
    if(!events.length)return result;
    if(self.deliveredRecords.has(rec.seq))fail('DUPLICATE_FINDWINNER_SOURCE_RECORD');
-   if(!['AttackButtonScript.mouseDown','Tie Tester.exitFrame'].includes(expected))fail('INCORRECT_SOURCE_CALLER');
+   if(!['AttackButtonScript.mouseDown','Tie Tester.exitFrame','AttackScript.timeit'].includes(expected))fail('INCORRECT_SOURCE_CALLER');
    const battle=self.bridge.combat;
    if(battle.phase!=='RESOLVED'||!self.bridge.opened||self.bridge.committed||!battle.result)fail('NOT_IN_SOURCE_RESULTS');
    const expectedCount=Number(!!battle.result.playerNeutralized)+Number(!!battle.result.botNeutralized);
