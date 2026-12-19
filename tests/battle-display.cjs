@@ -105,11 +105,32 @@ if(typeof trowa==='string'){
  function ending(scene){
   for(let i=0;i<60&&snap().scene!==scene;i++)tick();
   assert.equal(snap().scene,scene);
-  assert(labels.includes(scene==='WIN'?'MISSION COMPLETE':'MISSION FAILED'));
-  assert(labels.includes('TRY AGAIN'));tap(216,228);
+  const suit=scene==='WIN'?'assets/m148_mtw.png':'assets/m149_mtw.png';
+  const cue=name=>starts.filter(v=>v.buffer.length===win.SOURCE_AUDIO89.sounds.find(s=>s.name_exact===name).sample_count).length;
+  const boom=cue('explosion_02');
+  let blasts=0;
+  for(let i=0;i<90;i++){
+   assert.equal(snap().scene,scene);
+   assert(!images.includes('title204.png'));
+   assert(images.includes(suit)&&images.includes('ending209.png'),'missing ending cast at '+i);
+   if(images.some(p=>p.startsWith('assets/kaboom_')))blasts++;
+   if(i===25)tap(216,306); // ignore accidental touch during the sequence
+   tick();
+  }
+  assert(blasts>10);assert.equal(cue('explosion_02'),boom+1);
+  assert(labels.some(t=>t.includes(scene==='WIN'?'Libra':'Treize')));
+  listeners['mute:click']();
+  const voices=starts.length;
+  tap(216,306);
+  assert.equal(starts.length,voices);
+  listeners['mute:click']();
   assert.equal(snap().scene,'TITLE');
   tap(207,303);for(let i=0;i<3;i++)tap(205,288);
   reach('GRID');assert.equal(snap().state.units.filter(u=>u.alive).length,16);
+  assert.equal(snap().state.completedBattles,0);
+  for(const h of [35,36,37,38])move(h,93);
+  attack();result();tap(331,312);reach('GRID');
+  assert.equal(snap().state.completedBattles,1);
  }
  if(trowa==='earth'){
   move(15,91);for(let i=0;i<8;i++)move(i%2?42:43,93);

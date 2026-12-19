@@ -2,8 +2,9 @@
 // Leave a one-pixel gutter on each edge for scaled canvas draws.
 (function(root){
  'use strict';
- const rows=[[34,35,36,37],[38,39,40,41],[22,23,58,59,60,61,62,112,113],
+ const battle=[[34,35,36,37],[38,39,40,41],[22,23,58,59,60,61,62,112,113],
   [50,51,52,53,54,66,67,68],[74,75,76,77,78,81],[1,4]];
+ function layout(rows){
  const rects=new Map();
  let width=0,height=0;
  for(const row of rows){
@@ -15,5 +16,8 @@
   }
   height+=h;width=Math.max(width,x);
  }
- root.GundamBattle205={rects,width,height};
+ return {rects,width,height};
+ }
+ root.GundamBattle205=layout(battle);
+ root.GundamEnd209=layout([[122,136,131,135],[123,124],[130,125],[24]]);
 })(typeof window!=='undefined'?window:globalThis);

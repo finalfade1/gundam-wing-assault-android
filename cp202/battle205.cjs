@@ -5,9 +5,11 @@ const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),ass
 const A=path.resolve(__dirname,'../android_studio/app/src/main/assets');
 global.window=globalThis;
 require(path.join(A,'data.js'));require(path.join(A,'wing_battle205.js'));
-const {rects,width,height}=GundamBattle205;
+const ending=process.argv.includes('--ending');
+const {rects,width,height}=ending?GundamEnd209:GundamBattle205;
 assert.equal(SOURCE_84.native_palette_commands[114],-8);
-assert.equal(rects.size,33);
+assert.equal(rects.size,ending?9:33);
+for(const f of [176,266])assert.equal(SOURCE_84.native_palette_commands[f],-8);
 // Frame 114 uses Web216 in Windows order, starting at index 10.
 // The endpoint colors outside the cube are approximations. In particular
 // 244 is dark outline ink in the Director 7 Sandrock reference.
@@ -53,7 +55,8 @@ const pixels=Buffer.alloc((width+1)*height,1);
 for(let y=0;y<height;y++)pixels[y*(width+1)]=0;
 for(const [id,[x,y,w,h]] of rects){
  const name='m'+String(id).padStart(3,'0'),src=read(name,w,h,3);
- const mask=id===1||id>=58&&id<=62?null:read(name+'_mt0',w,h,4);
+ const opaque=ending?![122,131,135,136].includes(id):id===1||id>=58&&id<=62;
+ const mask=opaque?null:read(name+'_mt0',w,h,4);
  let count=0;
  for(let i=0;i<src.length;i++){
   const k=src[i];assert((k>=10&&k<=225)||Object.hasOwn(endpoints,k));
@@ -75,10 +78,10 @@ function chunk(type,bytes){
 const header=Buffer.alloc(13);header.writeUInt32BE(width);header.writeUInt32BE(height,4);header[8]=8;header[9]=3;
 const start=Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',header),
  chunk('PLTE',palette),chunk('tRNS',Buffer.from([255,0]))]);
-const file=path.join(A,'battle205.png');
+const file=path.join(A,ending?'ending209.png':'battle205.png');
 if(process.argv.includes('--write'))fs.writeFileSync(file,Buffer.concat([start,
  chunk('IDAT',z.deflateSync(pixels,{level:9})),chunk('IEND',Buffer.alloc(0))]));
 const packed=fs.readFileSync(file),n=start.length;
 assert(packed.subarray(0,n).equals(start));
 assert(z.inflateSync(packed.subarray(n+8,n+8+packed.readUInt32BE(n))).equals(pixels));
-console.log('PASS 33 battle and transition bitmaps, RGB palette and source mattes',width,height);
+console.log('PASS',rects.size,ending?'ending':'battle and transition','bitmaps, RGB palette and source mattes',width,height);

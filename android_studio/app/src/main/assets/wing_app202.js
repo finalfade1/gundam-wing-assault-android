@@ -5,10 +5,11 @@
  * Developer diagnostics can be opened separately and never overlay play.
  */
 (function(root){'use strict';
-const el=id=>document.getElementById(id),canvas=el('game'),stage=new root.GundamWingStage200.WingPresentation200(canvas);
+const el=id=>document.getElementById(id),canvas=el('game');
+let stage=new root.GundamWingStage200.WingPresentation200(canvas);
 let audio=null,bank=null,paused=false,blocked=null,sourceErrors=[];
 let eventClock=null;
-const callbackWitness=new root.GundamWingCallbackWitness202.CallbackWitness202();
+let callbackWitness=new root.GundamWingCallbackWitness202.CallbackWitness202();
 const rng=n=>1+Math.floor(Math.random()*n);
 let controller=new root.GundamWingUnified197.UnifiedWing197({random7:()=>rng(7),random3:()=>rng(3),guardDraw:rng,fallbackDraw:rng});
 root.addEventListener('error',e=>{sourceErrors.push({message:String(e.message),source:e.filename,line:e.lineno});});
@@ -40,7 +41,23 @@ function exportTrace(){const trace=JSON.stringify({checkpoint:202,at:new Date().
 function ensureAudio(){if(bank)return;try{bank=new root.GundamWingAudioBank200.SoundBank200(root.SOURCE_AUDIO89,root.SOURCE_PCM90);audio=new root.GundamWingAudio201.WingSound201(bank);}catch(e){sourceErrors.push({message:'Audio init failed: '+String(e)});}}
 function dispatch(type,value){let result;
  try{
-  if(type==='RESTART'){controller.restart();result={status:'RESTARTED'};if(audio)audio.change('INTRO');}
+  if(type==='RESTART'){
+   controller.restart();
+   // The next game's effects journals start at zero. Keep the audio
+   // context and mute preference, discard the old voices and cursors.
+   const previous=stage;
+   stage=new root.GundamWingStage200.WingPresentation200(canvas);
+   stage.images=previous.images;stage.extra=previous.extra;
+   callbackWitness=new root.GundamWingCallbackWitness202.CallbackWitness202();
+   sourceErrors=[];
+   if(audio){
+    const muted=audio.muted;
+    bank.stopAll();
+    audio=new root.GundamWingAudio201.WingSound201(bank);
+    audio.startOnGesture();audio.mute(muted);
+   }
+   result={status:'RESTARTED'};
+  }
   else {
    if(type==='INTRO_NEXT'&&!audio){ensureAudio();audio?.startOnGesture();}
    if(audio&&!audio.unlocked){audio.resumeGesture();audio.change(controller.game?'GRID':'INTRO');}
@@ -52,12 +69,12 @@ function dispatch(type,value){let result;
  callbackWitness.observe(controller.game,'DISPATCH');
  if(controller.game)audio?.update(controller.snapshot(),controller.game);
  // A Score channel becomes active on a newly entered frame, not on redraw.
- audio?.onScoreFrame(controller.snapshot().frame);
+ audio?.onScoreFrame(stage.scoreFrame(controller.snapshot()));
  render();return result;
 }
-let lastPaintTick=-1,lastScene='';
+let lastPaintTick=-1,lastScene='',stepScene='';
 function render(now=eventClock?.visualTime??0){const snap=controller.snapshot();stage.draw(snap,controller.game,now);
- lastPaintTick=eventClock?.ticks??-1;lastScene=snap.scene;
+ lastPaintTick=eventClock?.ticks??-1;lastScene=stepScene=snap.scene;
  // Score audio is updated by source game events, never by redraw.
  if(snap.error||blocked){
   const cause=snap.error?.runtime?.error?.split('\n')[0];
@@ -70,7 +87,7 @@ function render(now=eventClock?.visualTime??0){const snap=controller.snapshot();
 }
 function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*432/r.width,y:(e.clientY-r.top)*330/r.height};}
 function onPoint(e){if(paused||blocked)return;
- if(audio&&!audio.unlocked){audio.resumeGesture();audio.onScoreFrame(controller.snapshot().frame);}const p=point(e),hit=stage.hit(p.x,p.y);
+ if(audio&&!audio.unlocked){audio.resumeGesture();audio.onScoreFrame(stage.scoreFrame(controller.snapshot()));}const p=point(e),hit=stage.hit(p.x,p.y);
  if(hit){dispatch(hit.type,hit.value);return;}
  const s=controller.snapshot();if(s.scene!=='GRID'||s.locked||s.control!=='GRID')return;
  const g=s.state;
@@ -91,15 +108,17 @@ root.addEventListener('pagehide',()=>{paused=true;eventClock?.pause();audio?.sus
 root.addEventListener('focus',()=>{if(paused){el('resumeHint').hidden=false;}});
 el('resumeHint').addEventListener('click',()=>{paused=false;eventClock?.resume();audio?.resumeGesture();audio?.change(controller.game?'GRID':'INTRO');el('resumeHint').hidden=true;render();});
 function sourceStep(){if(paused||blocked)return {status:'PAUSED'};
+ const scene=stepScene;
+ if(scene==='WIN'||scene==='LOSE')stage.endTick++;
  const r=controller.step();callbackWitness.observe(controller.game,'SOURCE_STEP');
- const snap=controller.snapshot();if(controller.game)audio?.update(snap,controller.game);
- audio?.onScoreFrame(snap.frame);
+ const snap=controller.snapshot();stepScene=snap.scene;if(controller.game)audio?.update(snap,controller.game);
+ audio?.onScoreFrame(stage.scoreFrame(snap));
  if(r?.status==='BLOCKED')sourceErrors.push({event:'game blocked',snapshot:controller.snapshot()});return r;}
 function frameDraw(now){
  if(paused||blocked)return;
  // 90/120 Hz displays otherwise paint the same 20 Hz combat frame up to
  // six times. Pointer actions always paint immediately in dispatch().
- if(lastScene==='BATTLE'&&eventClock.ticks===lastPaintTick)return;
+ if((lastScene==='BATTLE'||lastScene==='WIN'||lastScene==='LOSE')&&eventClock.ticks===lastPaintTick)return;
  render(eventClock?.visualTime??now);
 }
 function requestFrame(cb){
@@ -125,5 +144,5 @@ root.GundamSourceGameCP192_UI={suspend:()=>root.GundamWingApp202.suspend(),state
 render();eventClock.start();
 // CP203: request the original first title music cue from CP203 compatibility layer.
 // WebView permits playback without a gesture; the first pointer is a fallback.
-ensureAudio();audio?.startOnGesture();audio?.onScoreFrame(controller.snapshot().frame);
+ensureAudio();audio?.startOnGesture();audio?.onScoreFrame(stage.scoreFrame(controller.snapshot()));
 })(window);
