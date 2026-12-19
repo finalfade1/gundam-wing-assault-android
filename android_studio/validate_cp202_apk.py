@@ -14,6 +14,14 @@ REQUIRED_ASSETS = (
     "wing_app202.js",
     "wing_callback_witness202.js",
     "wing_device_repair203.js",
+    "source_battle_continue_cp186.js",
+    "source_encounter_bridge_cp170.js",
+    "source_encounter_lifecycle_cp191.js",
+    "source_event_routing_cp187.js",
+    "source_game_cp190.js",
+    "wing_event_guard197.js",
+    "wing_runtime194.js",
+    "wing_score_stage195.js",
 )
 APK_DEFAULT = PROJECT / "app/build/outputs/apk/debug/app-debug.apk"
 

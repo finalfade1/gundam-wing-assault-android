@@ -119,11 +119,19 @@ class WingPresentation195 extends root.GundamWingStage194.WingPresentation194 {
   let controls=[];
   if(mode==='WEAPON')controls=[[30,'WEAPON','LASER'],[31,'WEAPON','SWORD'],[32,'WEAPON','GUN']];
   if(mode==='STANCE')controls=[[31,'STANCE','ATTACK'],[32,'STANCE','DEFEND']];
-  if(mode==='RESULT_CHOICE')controls=[[47,'END_FIGHT',null]];
+  if(mode==='RESULT_CHOICE'){
+   if(s.control===null||s.result?.playerNeutralized||s.result?.botNeutralized)return;
+   // Each label and its radio button form a single touch target.
+   for(const [slot,type,label] of [[46,'CONTINUE_FIGHT','CONTINUE FIGHT'],[47,'END_FIGHT','END FIGHT']]){
+    const text=this.scoreStage.hotspot(s.frame,slot),dot=this.scoreStage.hotspot(s.frame,slot+4);
+    if(text&&dot){
+     const x=Math.min(text.x,dot.x),right=Math.max(text.x+text.w,dot.x+dot.w);
+     this.buttons.push({x,y:text.y+text.h/2-7.5,w:right-x,h:15,slot,type,label});
+    }else this.button(label,slot===46?40:220,306,168,21,{type});
+   }
+   return;
+  }
   for(const [slot,type,value] of controls){const r=this.scoreStage.hotspot(s.frame,slot);if(r&&r.w>5&&r.h>5)this.buttons.push({...r,type,value,label:value||type});}
-  // Some score members are Xtra-only and unreadable as a native transparent
-  // button; use a clearly marked fallback ONLY if no authentic hotspot exists.
-  if(mode==='RESULT_CHOICE'&&!this.buttons.length)this.button('END FIGHT',139,306,154,21,{type:'END_FIGHT'});
  }
  draw(s,game,now=0){this._now=now;return super.draw(s,game);}
  audit(){return {...super.audit(),scoreDriven:this.scoreStage.audit(),legacyCompositingUsedAsResearchFallback:true};}

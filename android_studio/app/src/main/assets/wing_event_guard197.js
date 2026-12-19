@@ -28,7 +28,7 @@ class UnifiedWing197 extends Base {
   // A source return may produce frame 89 before CP189's tail completes.
   // Prevent clicks during that inter-frame barrier, including on the same
   // user gesture that caused the navigation.
-  if(this.pendingOriginalReturn()&&['SELECT','MOVE','WEAPON','STANCE','END_FIGHT'].includes(type)){
+  if(this.pendingOriginalReturn()&&['SELECT','MOVE','WEAPON','STANCE','CONTINUE_FIGHT','END_FIGHT'].includes(type)){
    this.retreatInputSuppressions++;
    this.record('SOURCE_RETURN_INPUT_BARRIER',{type});
    return {status:'IGNORED_SOURCE_RETURN_NOT_COMMITTED',source:'CP188/189/191'};

@@ -98,6 +98,27 @@ class SourceGame191 extends root.GundamSourceGameCP190.SourceGame190 {
    completed:this.completedBattles,frame:this.runtime.frame});
   return {...r,rearm};
  }
+ // Compatibility choice for an ambiguous Lingo branch. The board has
+ // already removed this unit and put the surviving defender on the hex.
+ // Keep the original plan in the audit and omit only the dead unit's move.
+ resumeDefeatedInitiator(){
+  const t=this.return189,s=t?.sourceReturn,g=this.boot.grid,e=s?.encounter;
+  yes(this.researchCompatibility&&this.runtime.frame===89&&this.bridge.committed&&
+   !this.runtime.pendingGo&&!this.runtime.halted&&t.reentry.length===90&&
+   !t.awaitingReturn&&!t.tailStarted&&s?.authoredRetreatTargetsDeadActor&&s.retreatRequired&&
+   !g.motion&&!g.encounter&&g.turn===null,'DEFEATED_ACTOR_RETURN_NOT_READY');
+  const loser=g.units[e.initiator],winner=g.units[e.defender];
+  yes(loser&&!loser.alive&&loser.armor<=0&&winner?.alive&&winner.armor>0&&
+   winner.grid===e.target&&g.grid[e.target].occupant===e.defender&&
+   !Object.values(g.grid).some(cell=>cell.occupant===e.initiator),'DEFEATED_ACTOR_OCCUPANCY');
+  const moves=s.plan.filter(op=>op.op==='sendSprite');
+  yes(moves.length===1&&moves[0].sprite===e.initiator&&moves[0].method==='startmoving'&&
+   moves[0].args?.[0]===e.entryFrom,'UNEXPECTED_RETREAT_MESSAGE');
+  t.events.push({event:'COMPAT_SKIP_DEFEATED_RETREAT',original:copy(s),nativeParity:false});
+  t.sourceReturn={...s,plan:s.plan.filter(op=>op!==moves[0]),retreatRequired:false,
+   authoredRetreatTargetsDeadActor:false,skippedDefeatedRetreat:true};
+  return this.startSourceNoRetreatTail();
+ }
  /** The literal original source may omit a retreat on a lethal result. It
   * then calls Ozmove iff gTurn==-1, and may request a terminal score label.
   * This method executes ONLY that verified subset in explicit research mode.

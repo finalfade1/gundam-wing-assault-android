@@ -3,7 +3,7 @@
  * authorities. CP168 owns battle/damage, CP170 owns grid commit, CP173 has a
  * separate explicit research-only return model. No second battle engine.
  * The original runtime's nested go/time-out and bitmap/ink parity are NOT
- * certified; the timeout resolver deliberately halts before mutation there.
+ * certified. Strict mode halts, compatibility mode follows the Battle transfer.
  */
 (function(root){'use strict';
 const ATTACK_SHA='ce12230ada5e423db419d70c4e9db04a3bd44ae2708d20c1bcb22ca906f3c2e6';
@@ -13,11 +13,13 @@ const HOT_SHA={27:'d0d01f34c2a70bdeaa4b317200c54c6e3e6f0f5de38a9141c498bd34eaf1c
 const copy=x=>JSON.parse(JSON.stringify(x));
 function check(ok,msg){if(!ok)throw Error('CP186_SOURCE_CONTEXT:'+msg);}
 class SourceBattleContinue186 {
- constructor(runtime,bridge,{researchTimeout=false}={}){
+ constructor(runtime,bridge,{researchTimeout=false,onTimeout=null}={}){
   check(!!runtime?.registerFrameScript&&!!runtime?.register&&!!runtime?.active,'REQUIRES_CP175_RUNTIME');
   check(!!bridge?.combat?.attackExitFrameStep&&!!bridge?.binding?.match&&!!bridge?.grid,'REQUIRES_CP168_CP170');
   check(typeof researchTimeout==='boolean','EXPLICIT_TIMEOUT_MODE');
   this.e=runtime;this.bridge=bridge;this.researchTimeout=researchTimeout;
+  check(onTimeout===null||typeof onTimeout==='function','TIMEOUT_OBSERVER_REQUIRED');
+  this.onTimeout=onTimeout;
   this.events=[];this.journal=[];this.sequence=0;this.autoClicks=0;this.researchTimeoutUsed=false;
  }
  log(handler,ctx,more={}){const r={seq:++this.sequence,handler,frame:ctx.frame,slot:ctx.slot??null,...copy(more)};
@@ -87,6 +89,9 @@ class SourceBattleContinue186 {
     check(result.handler==='AttackScript.timeit'&&b.combat.phase==='RESOLVED',
      'PREVIOUS_CP168_TIMEOUT_RESULT_DRIFT');
     this.researchTimeoutUsed=true;
+    // Forward the existing result once, including any BattleOver message.
+    // As in the click path, transfer before resuming the old frame.
+    if(this.onTimeout)this.onTimeout(result,ctx);
     this.log('ORIGINAL_TIMEIT_21_RESEARCH_ONLY',ctx,{timer:21,nativeDirectorGoParity:false,
       omittedAfterBattle:'sendAllSprites(doyourthing);go(the frame)',resultSeq:result.seq});
     return ctx.go('the frame + 1');
