@@ -1,5 +1,5 @@
-/* CP205 battle palette and fight loop over CP204 touch combat.
- * Evidence: Razr Fold recordings 70836.mp4, 78941.mp4, 78970.mp4. No changes to CP191 combat,
+/* CP206 battle film loops, impact cues and colored return to grid.
+ * Evidence: Razr Fold recordings 70836.mp4, 78941.mp4, 78970.mp4 and 78984.mp4. No changes to CP191 combat,
  * AI, sprite cast, original Director bytes or callback ordering. These are
  * explicitly NOT native Director 7 certified render/audio substitutions.
  */
@@ -7,7 +7,24 @@
 const OldAudio=root.GundamWingAudio201?.WingSound201;
 const OldPresentation=root.GundamWingStage200?.WingPresentation200;
 if(!OldAudio||!OldPresentation)throw Error('CP203_REQUIRES_UNMODIFIED_CP202_DEPENDENCIES');
+// The original clips are recovered. Mapping them to damage and knockout
+// is a playback policy, independent of the combat arithmetic.
+function impact(result){
+ if(result?.playerNeutralized||result?.botNeutralized)return 'explosion_02';
+ return result?.botDelta<0||result?.playerDelta<0?'explosion_01':null;
+}
 class WingSound203 extends OldAudio {
+ update(snapshot,game){
+  super.update(snapshot,game);
+  // The result survives all the way through the retreat. Consume the
+  // original object once, even when muted, without replaying on resume.
+  const r=snapshot.scene==='BATTLE'&&snapshot.frame<=149?snapshot.result:null;
+  if(r===this.lastImpactResult)return;
+  this.lastImpactResult=r;
+  const cue=impact(r);
+  if(cue)this.play(cue,5,false);
+  else if(this.bank.isChannelBusy(5))this.bank.stop(5);
+ }
  constructor(bank){super(bank);this.compatTitleCueRequests=0;this.compatIntroLoops=0;}
  onScoreFrame(frame){
   // The preserved title page is held at Score frame 2, with no audio cell;
@@ -33,7 +50,7 @@ class WingSound203 extends OldAudio {
    this.lastScoreFrame=null;this.lastScoreSounds[0]=null;
   }
  }
- audit(){return {...super.audit(),checkpoint:205,battleLoopOnScoreChannelOne:true,titleCueFromOriginalFrame3Candidate:true,
+ audit(){return {...super.audit(),checkpoint:206,impactChannel:5,impactTimingCertified:false,battleLoopOnScoreChannelOne:true,titleCueFromOriginalFrame3Candidate:true,
   titlePreviewRequests:this.compatTitleCueRequests,introLoopCandidateRequests:this.compatIntroLoops,
   nativeDirectorTitleAudioCertified:false};}
 }
@@ -50,8 +67,28 @@ function equipmentId(unit,weapon){
  return equipment.get(normalize(special?.cast_member))||held[weapon];
 }
 class BattleStage extends root.GundamWingStage200.ScoreStage200{
+ _film(op,now){
+  if(op.member!==140&&op.member!==141)return super._film(op,now);
+  // Strobe1 holds each picture for five score ticks. Strobe2 alternates.
+  // Use the film children themselves, including the final repeated frame.
+  // The movie can wait for input at frames 114, 130 and 149.
+  const film=root.SOURCE_84.films[op.member];
+  if(this.strobe?.id!==op.member)this.strobe={id:op.member,start:now};
+  const tick=Math.floor(Math.max(0,now-this.strobe.start)*root.GundamNativeScore201.nativeScoreFps/1000);
+  const child=film.frames[tick%film.frames.length][0];
+  const pic=this.stage.transitions.get(102+child.member);
+  if(!pic)return super._film(op,now);
+  this.stage.ctx.putImageData(pic,0,0);
+  this.filmSamples++;
+  return true;
+ }
  resolve(frame,s,game,now){
   const layers=super.resolve(frame,s,game,now);
+  if(frame>=105&&frame<=113){
+   // The portrait is a separate slot. Attach it to the sliding panel.
+   const panel=layers.find(o=>o.slot===23),face=layers.find(o=>o.slot===26);
+   if(panel&&face)face.renderRect.x+=panel.cx-120;
+  }
   if(frame<114||frame>149||!s.combat)return layers;
   const fight=s.combat;
   for(const op of layers){
@@ -75,10 +112,19 @@ class BattleStage extends root.GundamWingStage200.ScoreStage200{
   return layers;
  }
  _drawBitmap(op,legacy=true){
-  if(this.activeFrame<105||this.activeFrame>149||op.filmChild)return super._drawBitmap(op,legacy);
+  const f=this.activeFrame;
+  // Keep the same member 4 colors when the returning banner settles on the grid.
+  const gridBanner=f>=81&&f<=89&&op.slot===2&&op.member===4;
+  if((f<90&&!gridBanner)||f>165||op.filmChild)return super._drawBitmap(op,legacy);
+  // During the grid fold/unfold, use the recovered transparent green
+  // hexes instead of the uncolored index view of member 16.
+  if((f>=159||f<=97)&&op.member===16){
+   const r=op.renderRect;
+   return this.stage.drawImage('m016.png',r.x,r.y,r.w,r.h);
+  }
   const id=Number(op.member),src=root.GundamBattle205.rects.get(id);
   const atlas=src&&this.stage.extraImage('battle205.png');
-  const hand=this.activeFrame>=114&&(op.slot===5||op.slot===6);
+  const hand=f>=114&&f<=149&&(op.slot===5||op.slot===6);
   if(!atlas&&!hand)return super._drawBitmap(op,legacy);
   const c=this.stage.ctx,r=op.renderRect||root.GundamWingStage198.projectedRect(op);
   c.save();
@@ -91,15 +137,16 @@ class BattleStage extends root.GundamWingStage200.ScoreStage200{
    c.drawImage(atlas,...src,r.x,r.y,r.w,r.h);
   }finally{c.restore();}
   if(op.slot===22&&id===23&&this.activeBot>=96&&this.activeBot<=106&&this.activeBot!==105){
-   this.drawDoll(atlas,this.activeBot);this.mobileDollHudRestorations++;
+   this.drawDoll(atlas,this.activeBot,r.x-208);this.mobileDollHudRestorations++;
   }
   return true;
  }
- drawDoll(atlas,bot){
+ drawDoll(atlas,bot,dx){
   // Cover the fixed Treize name/face on member 23 only for a Mobile Doll.
   const c=this.stage.ctx,id=[98,99,100,104,106].includes(bot)?39:40;
   const [x,y,w,h]=root.GundamBattle205.rects.get(id);
   c.save();
+  c.translate(dx,0);
   c.fillStyle='#000';c.fillRect(230,34,111,16);
   this.stage.text('MOBILE DOLL',285,42,{size:12,color:'#46ff45'});
   c.fillStyle='#002f31';c.fillRect(351,9,72,77);
@@ -108,6 +155,10 @@ class BattleStage extends root.GundamWingStage200.ScoreStage200{
   c.restore();
  }
 }
+const blast=root.GundamWingFlash199.SWFS.kaboom,blastStarts=new Map();
+root.SOURCE_84.films[120].frames.forEach((children,tick)=>{
+ for(const child of children)if(!blastStarts.has(child.slot))blastStarts.set(child.slot,tick);
+});
 class WingPresentation203 extends OldPresentation {
  constructor(canvas){
   super(canvas);this.extraImage('battle205.png');this.scoreStage=new BattleStage(this);this.transitions=new Map();
@@ -164,6 +215,10 @@ class WingPresentation203 extends OldPresentation {
  }
  battle(s){
   const f=s.frame;
+  if(f<105||f>149)this.scoreStage.strobe=null;
+  if(f>=105&&f<=149&&this.transitions.size<2){
+   this.prepareFrame(103,s.game);this.prepareFrame(104,s.game);
+  }
   if(f>=98&&f<=104){
    // Member 138 is held on 98..103. Member 139 replaces it at 104.
    this.ctx.putImageData(this.prepareFrame(f===104?104:103,s.game),0,0);return;
@@ -174,9 +229,21 @@ class WingPresentation203 extends OldPresentation {
   const down=r?.botNeutralized||r?.playerNeutralized;
   if(down){
    this.impactStart??=this._now;
-   const index=1+Math.max(0,Math.floor((this._now-this.impactStart)/50));
-   const img=this.extraImage('assets/kaboom_'+String(Math.min(25,index)).padStart(2,'0')+'.png');
-   if(img)c.drawImage(img,r.botNeutralized?257:10,105,165,165);
+   const elapsed=Math.max(0,this._now-this.impactStart);
+   const film=root.SOURCE_84.films[120],fps=root.GundamNativeScore201.nativeScoreFps;
+   const tick=Math.floor(elapsed*fps/1000);
+   const [top,left,bottom,right]=film.rect;
+   const cx=r.botNeutralized?340:91,cy=188;
+   // Explosions2 inserts its three children on ticks 0, 4 and 10.
+   // Each Flash instance has an independent 12 fps playback clock.
+   for(const sprite of film.frames[tick]||[]){
+    const age=elapsed-blastStarts.get(sprite.slot)*1000/fps;
+    const index=1+Math.floor(age*blast.fps/1000);
+    if(index<1||index>blast.showFrames)continue;
+    const img=this.extraImage('assets/kaboom_'+String(index).padStart(2,'0')+'.png');
+    if(img)c.drawImage(img,cx+sprite.cx-(left+right+sprite.w)/2,
+     cy+sprite.cy-(top+bottom+sprite.h)/2,sprite.w,sprite.h);
+   }
   }
   c.fillStyle='#000';c.fillRect(89,10,119,16);
   this.text(g.pilotName,149,18,{size:13,color:'#46ff45'});
@@ -226,7 +293,7 @@ class WingPresentation203 extends OldPresentation {
   if(!snapshot?.result)this.impactStart=null;
   return super.draw(snapshot,game,now);
  }
- audit(){return {...super.audit(),checkpoint:205,calibratedCombatFrames:this.calibratedCombatFrames,
+ audit(){return {...super.audit(),checkpoint:206,strobeFilm:this.scoreStage.strobe?.id,calibratedCombatFrames:this.calibratedCombatFrames,
   mirroredEnemyWeaponDraws:this.mirroredEnemyWeaponDraws,originalEnemyWeaponTransformCertified:false,
   combatPaletteSource:'Web216 battle atlas with estimated system colors',
   titlePalette:'119 observed indices, Director 7 Win98 frame 3',gridCandidatePaletteRetained:true};}

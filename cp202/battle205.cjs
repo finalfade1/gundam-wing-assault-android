@@ -7,7 +7,7 @@ global.window=globalThis;
 require(path.join(A,'data.js'));require(path.join(A,'wing_battle205.js'));
 const {rects,width,height}=GundamBattle205;
 assert.equal(SOURCE_84.native_palette_commands[114],-8);
-assert.equal(rects.size,31);
+assert.equal(rects.size,33);
 // Frame 114 uses Web216 in Windows order, starting at index 10.
 // The endpoint colors outside the cube are approximations. In particular
 // 244 is dark outline ink in the Director 7 Sandrock reference.
@@ -53,7 +53,7 @@ const pixels=Buffer.alloc((width+1)*height,1);
 for(let y=0;y<height;y++)pixels[y*(width+1)]=0;
 for(const [id,[x,y,w,h]] of rects){
  const name='m'+String(id).padStart(3,'0'),src=read(name,w,h,3);
- const mask=id>=58&&id<=62?null:read(name+'_mt0',w,h,4);
+ const mask=id===1||id>=58&&id<=62?null:read(name+'_mt0',w,h,4);
  let count=0;
  for(let i=0;i<src.length;i++){
   const k=src[i];assert((k>=10&&k<=225)||Object.hasOwn(endpoints,k));
@@ -81,4 +81,4 @@ if(process.argv.includes('--write'))fs.writeFileSync(file,Buffer.concat([start,
 const packed=fs.readFileSync(file),n=start.length;
 assert(packed.subarray(0,n).equals(start));
 assert(z.inflateSync(packed.subarray(n+8,n+8+packed.readUInt32BE(n))).equals(pixels));
-console.log('PASS 31 battle bitmaps, RGB palette and source mattes',width,height);
+console.log('PASS 33 battle and transition bitmaps, RGB palette and source mattes',width,height);

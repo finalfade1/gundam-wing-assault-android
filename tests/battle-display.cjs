@@ -5,10 +5,12 @@ const html=fs.readFileSync(path.join(A,'game_cp202.html'),'utf8');
 const sources=[...html.matchAll(/<script src="([^"]+)"/g)].map(x=>x[1]);
 // Exercise production input, clock, renderer and file names with a recording
 // canvas. This checks draw commands rather than claiming Android pixel parity.
-let images=[],labels=[],draw=0.001;
+function run(trowa){
+let background,images=[],labels=[],draw=0.001;
 let queued=[],listeners={},drawn=0;
 const dctx=new Proxy({measureText:s=>({width:String(s).length*6}),createImageData:()=>({data:new Uint8Array(432*330*4)})},
- {get(o,k){if(k in o)return o[k];return (...a)=>{if(k==='drawImage'){drawn++;images.push(a[0].path);
+ {get(o,k){if(k in o)return o[k];return (...a)=>{if(k==='putImageData')background=a[0].data;
+  if(k==='drawImage'){drawn++;images.push(a[0].path);
   if(a[0].path==='battle205.png'){
    const crop=[...win.GundamBattle205.rects].find(([,r])=>r.every((n,i)=>n===a[i+1]));
    if(crop)images.push('atlas/m'+String(crop[0]).padStart(3,'0')+'.png');
@@ -41,7 +43,7 @@ assert(images.includes('title204.png'));
 
 let now=0;
 const snap=win.GundamWingApp202.state;
-function resetDraw(){images=[];labels=[];}
+function resetDraw(){background=null;images=[];labels=[];}
 function tick(ms=50){
  assert(queued.length,'stopped clock');resetDraw();queued.shift()(now+=ms);
  assert(ids.devError.hidden,ids.devError.textContent);
@@ -58,9 +60,9 @@ function reach(ctl){
  }
  throw Error('Unable to reach '+ctl+' at '+snap().frame);
 }
-function move(id){
- reach('GRID');const u=snap().state.units.find(u=>u.slot===94);
- tap(u.x,u.y);assert.equal(snap().state.selected,94);
+function move(id,slot=94){
+ reach('GRID');const u=snap().state.units.find(u=>u.slot===slot);
+ tap(u.x,u.y);assert.equal(snap().state.selected,slot);
  const dest=win.SOURCE_84.frames[89].find(e=>e.slot===id);tap(dest.cx,dest.cy);
 }
 function pick(x,weapon,id,enemy,enemyId,random){
@@ -84,7 +86,6 @@ function result(){
  assert(labels.includes('CONTINUE FIGHT')&&labels.includes('END FIGHT'));
 }
 tick();tap(207,303);for(let i=0;i<3;i++)tap(205,288);
-for(const hex of [53,54,55,56,47])move(hex);
 const fight=win.SOURCE_AUDIO89.sounds.find(s=>s.name_exact==='gundam_fight_loop');
 const music=()=>starts.filter(s=>s.buffer.length===fight.sample_count&&!s.stopped);
 function loopVoice(){
@@ -92,17 +93,33 @@ function loopVoice(){
  const voice=live[0];assert.equal(voice.loop,true);assert.equal(voice.loopStart,0);
  assert.equal(voice.loopEnd,fight.sample_count/fight.sample_rate);return voice;
 }
+const cueStarts=name=>starts.filter(v=>v.buffer.length===win.SOURCE_AUDIO89.sounds.find(x=>x.name_exact===name).sample_count);
+const impacts=()=>[cueStarts('explosion_01').length,cueStarts('explosion_02').length];
+if(!trowa){
+for(const hex of [53,54,55,56,47])move(hex);
 reach('WEAPON');const n=drawn;
 const first=loopVoice();
 for(let i=0;i<5;i++)tick(8);
 assert.equal(drawn,n,'redrew unchanged combat at 125Hz');tick(10);
+// A held Score frame still advances the original two-image film.
+const backgrounds=new Set();
+for(let i=0;i<12;i++){
+ tick();assert.equal(snap().frame,114);assert.equal(background?.length,432*330*4);
+ backgrounds.add(background);
+}
+assert.equal(backgrounds.size,2,'expected two cached S1/S2 frames');
+const [a,b]=[...backgrounds];
+assert(!Buffer.from(a).equals(Buffer.from(b)),'both backgrounds show identical pixels');
 for(const args of [[73,'LASER',66,'LASER',66,0.001],[156,'SWORD',76,'SWORD',67,0.5],[260,'GUN',68,'GUN',68,0.9]]){
- pick(...args);result();assert.equal(snap().result.winner,'tie');assert.equal(loopVoice(),first);tap(297,297);
+ pick(...args);result();assert.equal(snap().result.winner,'tie');assert.deepEqual(impacts(),[0,0]);assert.equal(loopVoice(),first);tap(297,297);
 }
 pick(234,'GUN',68,'LASER',66,0.001);reach('STANCE');
 assert(labels.includes('ATTACK')&&labels.includes('DEFEND'));tap(215,304);
 assert.equal(snap().combat.GundamAttack,'ATTACK');
-result();assert.equal(snap().result.botAfter,2);tap(331,312);
+result();assert.equal(snap().result.botAfter,2);
+for(let i=0;i<10;i++)tick();
+assert.deepEqual(impacts(),[1,0]);assert.equal(cueStarts('explosion_01')[0].loop,false);
+assert.equal(loopVoice(),first);tap(331,312);
 reach('GRID');assert(first.stopped);assert.equal(music().length,0);
 move(47);reach('WEAPON');const second=loopVoice();assert.notEqual(second,first);
 listeners['mute:click']();tick();assert.equal(music().length,0);
@@ -116,3 +133,58 @@ assert.deepEqual([...missing],[]);
 assert.equal(music().length,0);
 console.log('PASS full PCM fight loop across rounds, silence on exit, rematch, mute and pause');
 console.log('PASS scaled taps, all weapons and displayed casts, tie, repeat, attack, timeout, exit and rematch');
+
+return;
+}
+// Replay Trowa vs Mobile Doll from the phone recording with deterministic AI.
+for(const hex of [35,36,37,38])move(hex,93);
+const baseline=impacts();
+pick(156,'SWORD',67,'SWORD',67,0.5);result();
+assert.deepEqual(impacts(),baseline);
+tap(313,296);pick(260,'GUN',78,'LASER',66,0.001);
+reach('STANCE');tap(215,304);result();
+assert.deepEqual(impacts(),[baseline[0]+1,baseline[1]]);
+tap(297,297);pick(73,'LASER',66,'SWORD',67,0.5);
+reach('STANCE');tap(215,304);
+assert(snap().result.botNeutralized);
+function knockoutReturn(){
+ let blasts=0,slide=false,unfold=false;
+for(let i=0;i<180&&snap().control!=='GRID';i++){
+ tick();const f=snap().frame;
+ if(f<=149&&f>=131)blasts=Math.max(blasts,images.filter(x=>x?.includes('kaboom_')).length);
+ if(f>=150&&f<=164){
+  assert(images.includes('atlas/m001.png'),'missing color starfield on '+f);
+  assert(images.includes('atlas/m004.png'),'missing color banner on '+f);
+  if(f<159){slide=true;assert(images.includes('atlas/m023.png'));}
+  else{unfold=true;assert(images.includes('legacy_presentation_194/m016.png'));}
+ }
+}
+assert.equal(blasts,3);assert(slide&&unfold);assert.equal(snap().frame,89);
+assert(images.includes('atlas/m004.png'),'grid banner changed palette on landing');
+}
+knockoutReturn();
+assert.deepEqual(impacts(),[baseline[0]+1,baseline[1]+1]);
+assert.equal(snap().state.units.find(u=>u.slot===99).alive,false);
+// Continue on the same board. Lose to Treize and check the opposite side.
+move(39,93);
+for(let round=0;round<2;round++){
+ pick(156,'SWORD',67,'LASER',66,0.001);reach('STANCE');tap(215,304);
+ assert.equal(snap().result.displayName,'TREIZE');
+ if(!round){result();assert.equal(snap().result.playerAfter,2);tap(297,297);}
+}
+assert(snap().result.playerNeutralized);knockoutReturn();
+assert.equal(snap().state.units.find(u=>u.slot===93).alive,false);
+assert.deepEqual(impacts(),[baseline[0]+2,baseline[1]+2]);
+assert(cueStarts('explosion_02').every(v=>!v.loop&&v.stopped));
+assert.equal(music().length,0);assert.deepEqual([...missing],[]);
+// An unchanged result or a muted hit must not fire on the next update.
+const bank=new win.GundamWingAudioBank200.SoundBank200(win.SOURCE_AUDIO89,win.SOURCE_PCM90);
+const router=new win.GundamWingAudio201.WingSound201(bank);router.startOnGesture();
+const emit=result=>router.update({scene:'BATTLE',frame:149,result},{});
+emit({botDelta:0,playerDelta:0});
+const muted={playerDelta:-1};router.mute(true);emit(muted);router.mute(false);emit(muted);
+assert.deepEqual(impacts(),[baseline[0]+2,baseline[1]+2]);
+console.log('PASS animated S1/S2, one-shot damage and KO cues, three blasts, colored slide and grid return');
+}
+run(false);
+run(true);
