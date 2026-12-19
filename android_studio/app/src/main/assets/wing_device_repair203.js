@@ -1,5 +1,5 @@
-/* CP204 touch combat and Director title palette over CP203 audio.
- * Evidence: Razr Fold recordings 70836.mp4 and 78941.mp4. No changes to CP191 combat,
+/* CP205 battle palette and fight loop over CP204 touch combat.
+ * Evidence: Razr Fold recordings 70836.mp4, 78941.mp4, 78970.mp4. No changes to CP191 combat,
  * AI, sprite cast, original Director bytes or callback ordering. These are
  * explicitly NOT native Director 7 certified render/audio substitutions.
  */
@@ -20,9 +20,20 @@ class WingSound203 extends OldAudio {
   // disclosed compatibility policy, not native Director sound certification.
   const candidateLoop=name==='gundam_intro'&&channel===1;
   if(candidateLoop)this.compatIntroLoops++;
-  return super.play(name,channel,candidateLoop||loop);
+  // Score channel 1 holds member 4 on frames 98..149. Loop the PCM in
+  // the existing voice. The empty cell at 150 stops it, even on a skip.
+  return super.play(name,channel,candidateLoop||loop||(name==='gundam_fight_loop'&&channel===1));
  }
- audit(){return {...super.audit(),checkpoint:203,titleCueFromOriginalFrame3Candidate:true,
+ mute(value){
+  const wasMuted=this.muted;
+  super.mute(value);
+  // stopAll discards the voice. Re-evaluate the held music cell on unmute
+  // without replaying channel 2 effects or waiting for a new battle.
+  if(wasMuted&&!this.muted){
+   this.lastScoreFrame=null;this.lastScoreSounds[0]=null;
+  }
+ }
+ audit(){return {...super.audit(),checkpoint:205,battleLoopOnScoreChannelOne:true,titleCueFromOriginalFrame3Candidate:true,
   titlePreviewRequests:this.compatTitleCueRequests,introLoopCandidateRequests:this.compatIntroLoops,
   nativeDirectorTitleAudioCertified:false};}
 }
@@ -64,21 +75,42 @@ class BattleStage extends root.GundamWingStage200.ScoreStage200{
   return layers;
  }
  _drawBitmap(op,legacy=true){
-  if(this.activeFrame<114||this.activeFrame>149||op.filmChild||![5,6].includes(op.slot))
-   return super._drawBitmap(op,legacy);
-  // Recovered RGBA weapons already carry their alpha. Reflect a shared
-  // right-facing weapon about the opponent's hand, not its bounding box.
-  const c=this.stage.ctx,r=op.renderRect;
-  const mirror=op.slot===6&&op.member!==81;
+  if(this.activeFrame<105||this.activeFrame>149||op.filmChild)return super._drawBitmap(op,legacy);
+  const id=Number(op.member),src=root.GundamBattle205.rects.get(id);
+  const atlas=src&&this.stage.extraImage('battle205.png');
+  const hand=this.activeFrame>=114&&(op.slot===5||op.slot===6);
+  if(!atlas&&!hand)return super._drawBitmap(op,legacy);
+  const c=this.stage.ctx,r=op.renderRect||root.GundamWingStage198.projectedRect(op);
   c.save();
-  if(mirror){c.translate(2*op.cx,0);c.scale(-1,1);this.stage.mirroredEnemyWeaponDraws++;}
-  try{return this.stage.drawImage('m'+String(op.member).padStart(3,'0')+'.png',r.x,r.y,r.w,r.h);}
-  finally{c.restore();}
+  try{
+   c.globalAlpha=Math.max(0,Math.min(1,(op.blend??100)/100));
+   if(hand&&op.slot===6&&id!==81){
+    c.translate(2*op.cx,0);c.scale(-1,1);this.stage.mirroredEnemyWeaponDraws++;
+   }
+   if(!atlas)return this.stage.drawImage('m'+String(id).padStart(3,'0')+'.png',r.x,r.y,r.w,r.h);
+   c.drawImage(atlas,...src,r.x,r.y,r.w,r.h);
+  }finally{c.restore();}
+  if(op.slot===22&&id===23&&this.activeBot>=96&&this.activeBot<=106&&this.activeBot!==105){
+   this.drawDoll(atlas,this.activeBot);this.mobileDollHudRestorations++;
+  }
+  return true;
+ }
+ drawDoll(atlas,bot){
+  // Cover the fixed Treize name/face on member 23 only for a Mobile Doll.
+  const c=this.stage.ctx,id=[98,99,100,104,106].includes(bot)?39:40;
+  const [x,y,w,h]=root.GundamBattle205.rects.get(id);
+  c.save();
+  c.fillStyle='#000';c.fillRect(230,34,111,16);
+  this.stage.text('MOBILE DOLL',285,42,{size:12,color:'#46ff45'});
+  c.fillStyle='#002f31';c.fillRect(351,9,72,77);
+  c.fillStyle='#161b20';c.fillRect(353,11,68,73);
+  c.drawImage(atlas,x+w*.29,y+h*.045,w*.42,h*.31,354,12,66,71);
+  c.restore();
  }
 }
 class WingPresentation203 extends OldPresentation {
  constructor(canvas){
-  super(canvas);this.scoreStage=new BattleStage(this);this.transitions=new Map();
+  super(canvas);this.extraImage('battle205.png');this.scoreStage=new BattleStage(this);this.transitions=new Map();
   this.calibratedCombatFrames=0;this.mirroredEnemyWeaponDraws=0;
  }
  load(name){
@@ -146,12 +178,12 @@ class WingPresentation203 extends OldPresentation {
    const img=this.extraImage('assets/kaboom_'+String(Math.min(25,index)).padStart(2,'0')+'.png');
    if(img)c.drawImage(img,r.botNeutralized?257:10,105,165,165);
   }
-  c.fillStyle='#020610';c.fillRect(88,9,121,18);
-  this.text(g.pilotName,149,18,{size:13,color:'#65ff7f'});
+  c.fillStyle='#000';c.fillRect(89,10,119,16);
+  this.text(g.pilotName,149,18,{size:13,color:'#46ff45'});
   if(g.gGundamWeapon&&g.gBotWeapon){
    for(const [x,name] of [[153,g.gGundamWeapon],[278,g.gBotWeapon]]){
-    c.fillStyle='#021c22';c.fillRect(x-46,59,92,24);
-    this.text(name,x,71,{size:15,color:'#67ffb0'});
+    c.fillStyle='#10b77a';c.fillRect(x-46,59,92,24);
+    this.text(name,x,71,{size:15,color:'#001710'});
    }
   }
   c.fillStyle='#040811';c.fillRect(0,277,432,53);
@@ -194,12 +226,12 @@ class WingPresentation203 extends OldPresentation {
   if(!snapshot?.result)this.impactStart=null;
   return super.draw(snapshot,game,now);
  }
- audit(){return {...super.audit(),checkpoint:204,calibratedCombatFrames:this.calibratedCombatFrames,
+ audit(){return {...super.audit(),checkpoint:205,calibratedCombatFrames:this.calibratedCombatFrames,
   mirroredEnemyWeaponDraws:this.mirroredEnemyWeaponDraws,originalEnemyWeaponTransformCertified:false,
-  combatPaletteSource:'CP194 calibrated assets, NOT native Director7 certified',
+  combatPaletteSource:'Web216 battle atlas with estimated system colors',
   titlePalette:'119 observed indices, Director 7 Win98 frame 3',gridCandidatePaletteRetained:true};}
 }
 root.GundamWingAudio201.WingSound201=WingSound203;
 root.GundamWingStage200.WingPresentation200=WingPresentation203;
-root.GundamCP203Compat={audio:'original-score-cue-preview-candidate',combatPalette:'CP194-calibrated-not-native'};
+root.GundamCP203Compat={audio:'original-score-cue-preview-candidate',combatPalette:'CP205-battle-atlas'};
 })(typeof window!=='undefined'?window:globalThis);

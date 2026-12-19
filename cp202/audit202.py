@@ -6,6 +6,7 @@ checks=[['python',str(r/'audit201.py')],['node',str(p/'test_cp202.js')],['node',
 checks.insert(0, ['node', str(r / 'tests' / 'continue-fight.cjs')])
 checks.insert(0, ['node', str(r / 'tests' / 'battle-display.cjs')])
 checks.insert(0, ['node', str(p / 'title204.cjs')])
+checks.insert(0, ['node', str(p / 'battle205.cjs')])
 for args in checks:
  print('$',' '.join(args),flush=True);z=subprocess.run(args,cwd=r,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True);print(z.stdout[-1700:]);assert z.returncode==0,('FAILED',args)
 assert 'game_cp202.html' in (r/'android_studio/app/src/main/java/org/finalfade1/wingassault/source/MainActivity.java').read_text()

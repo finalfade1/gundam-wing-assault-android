@@ -15,6 +15,8 @@ REQUIRED_ASSETS = (
     "wing_callback_witness202.js",
     "wing_device_repair203.js",
     "title204.png",
+    "battle205.png",
+    "wing_battle205.js",
     "source_battle_continue_cp186.js",
     "source_encounter_bridge_cp170.js",
     "source_encounter_lifecycle_cp191.js",
