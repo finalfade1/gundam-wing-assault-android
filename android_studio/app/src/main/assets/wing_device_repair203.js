@@ -1,4 +1,4 @@
-/* CP206 battle film loops, impact cues and colored return to grid.
+/* CP207 battle film loops, destruction audio and colored return to grid.
  * Evidence: Razr Fold recordings 70836.mp4, 78941.mp4, 78970.mp4 and 78984.mp4. No changes to CP191 combat,
  * AI, sprite cast, original Director bytes or callback ordering. These are
  * explicitly NOT native Director 7 certified render/audio substitutions.
@@ -7,11 +7,10 @@
 const OldAudio=root.GundamWingAudio201?.WingSound201;
 const OldPresentation=root.GundamWingStage200?.WingPresentation200;
 if(!OldAudio||!OldPresentation)throw Error('CP203_REQUIRES_UNMODIFIED_CP202_DEPENDENCIES');
-// The original clips are recovered. Mapping them to damage and knockout
-// is a playback policy, independent of the combat arithmetic.
-function impact(result){
- if(result?.playerNeutralized||result?.botNeutralized)return 'explosion_02';
- return result?.botDelta<0||result?.playerDelta<0?'explosion_01':null;
+// Match the Explosions2 sprite trigger on either side. Armor loss alone
+// has no explosion in the Director 7 reference (36s vs 43s).
+function destroyed(result){
+ return result?.playerNeutralized||result?.botNeutralized;
 }
 class WingSound203 extends OldAudio {
  update(snapshot,game){
@@ -21,8 +20,7 @@ class WingSound203 extends OldAudio {
   const r=snapshot.scene==='BATTLE'&&snapshot.frame<=149?snapshot.result:null;
   if(r===this.lastImpactResult)return;
   this.lastImpactResult=r;
-  const cue=impact(r);
-  if(cue)this.play(cue,5,false);
+  if(destroyed(r))this.play('explosion_02',5,false);
   else if(this.bank.isChannelBusy(5))this.bank.stop(5);
  }
  constructor(bank){super(bank);this.compatTitleCueRequests=0;this.compatIntroLoops=0;}
@@ -50,7 +48,7 @@ class WingSound203 extends OldAudio {
    this.lastScoreFrame=null;this.lastScoreSounds[0]=null;
   }
  }
- audit(){return {...super.audit(),checkpoint:206,impactChannel:5,impactTimingCertified:false,battleLoopOnScoreChannelOne:true,titleCueFromOriginalFrame3Candidate:true,
+ audit(){return {...super.audit(),checkpoint:207,impactChannel:5,impactTimingCertified:false,battleLoopOnScoreChannelOne:true,titleCueFromOriginalFrame3Candidate:true,
   titlePreviewRequests:this.compatTitleCueRequests,introLoopCandidateRequests:this.compatIntroLoops,
   nativeDirectorTitleAudioCertified:false};}
 }
@@ -226,7 +224,7 @@ class WingPresentation203 extends OldPresentation {
   if(f<114||f>149||!s.combat)return super.battle(s);
   this.scoreStage.draw(f,s,s.game,this._now||0);
   const c=this.ctx,g=s.combat,r=s.result,control=s.locked?null:s.control;
-  const down=r?.botNeutralized||r?.playerNeutralized;
+  const down=destroyed(r);
   if(down){
    this.impactStart??=this._now;
    const elapsed=Math.max(0,this._now-this.impactStart);
@@ -293,7 +291,7 @@ class WingPresentation203 extends OldPresentation {
   if(!snapshot?.result)this.impactStart=null;
   return super.draw(snapshot,game,now);
  }
- audit(){return {...super.audit(),checkpoint:206,strobeFilm:this.scoreStage.strobe?.id,calibratedCombatFrames:this.calibratedCombatFrames,
+ audit(){return {...super.audit(),checkpoint:207,strobeFilm:this.scoreStage.strobe?.id,calibratedCombatFrames:this.calibratedCombatFrames,
   mirroredEnemyWeaponDraws:this.mirroredEnemyWeaponDraws,originalEnemyWeaponTransformCertified:false,
   combatPaletteSource:'Web216 battle atlas with estimated system colors',
   titlePalette:'119 observed indices, Director 7 Win98 frame 3',gridCandidatePaletteRetained:true};}

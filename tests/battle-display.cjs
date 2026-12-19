@@ -118,7 +118,7 @@ assert(labels.includes('ATTACK')&&labels.includes('DEFEND'));tap(215,304);
 assert.equal(snap().combat.GundamAttack,'ATTACK');
 result();assert.equal(snap().result.botAfter,2);
 for(let i=0;i<10;i++)tick();
-assert.deepEqual(impacts(),[1,0]);assert.equal(cueStarts('explosion_01')[0].loop,false);
+assert.deepEqual(impacts(),[0,0],'surviving enemy must not explode');
 assert.equal(loopVoice(),first);tap(331,312);
 reach('GRID');assert(first.stopped);assert.equal(music().length,0);
 move(47);reach('WEAPON');const second=loopVoice();assert.notEqual(second,first);
@@ -127,7 +127,7 @@ listeners['mute:click']();tick();loopVoice();
 listeners['pause:click']();assert.equal(music().length,0);
 listeners['pause:click']();tick();tick();loopVoice();
 pick(234,'GUN',68,'LASER',66,0.001);reach('STANCE');
-result();assert.equal(snap().result.playerAfter,1);tap(296,312);reach('GRID');
+result();assert.equal(snap().result.playerAfter,1);assert.deepEqual(impacts(),[0,0]);tap(296,312);reach('GRID');
 assert.equal(snap().state.units[3].armor,1);
 assert.deepEqual([...missing],[]);
 assert.equal(music().length,0);
@@ -138,12 +138,12 @@ return;
 }
 // Replay Trowa vs Mobile Doll from the phone recording with deterministic AI.
 for(const hex of [35,36,37,38])move(hex,93);
-const baseline=impacts();
+assert.deepEqual(impacts(),[0,0]);
 pick(156,'SWORD',67,'SWORD',67,0.5);result();
-assert.deepEqual(impacts(),baseline);
+assert.deepEqual(impacts(),[0,0]);
 tap(313,296);pick(260,'GUN',78,'LASER',66,0.001);
 reach('STANCE');tap(215,304);result();
-assert.deepEqual(impacts(),[baseline[0]+1,baseline[1]]);
+assert.equal(snap().result.botAfter,2);assert.deepEqual(impacts(),[0,0]);
 tap(297,297);pick(73,'LASER',66,'SWORD',67,0.5);
 reach('STANCE');tap(215,304);
 assert(snap().result.botNeutralized);
@@ -163,28 +163,28 @@ assert.equal(blasts,3);assert(slide&&unfold);assert.equal(snap().frame,89);
 assert(images.includes('atlas/m004.png'),'grid banner changed palette on landing');
 }
 knockoutReturn();
-assert.deepEqual(impacts(),[baseline[0]+1,baseline[1]+1]);
+assert.deepEqual(impacts(),[0,1]);
 assert.equal(snap().state.units.find(u=>u.slot===99).alive,false);
 // Continue on the same board. Lose to Treize and check the opposite side.
 move(39,93);
 for(let round=0;round<2;round++){
  pick(156,'SWORD',67,'LASER',66,0.001);reach('STANCE');tap(215,304);
  assert.equal(snap().result.displayName,'TREIZE');
- if(!round){result();assert.equal(snap().result.playerAfter,2);tap(297,297);}
+ if(!round){result();assert.equal(snap().result.playerAfter,2);assert.deepEqual(impacts(),[0,1]);tap(297,297);}
 }
 assert(snap().result.playerNeutralized);knockoutReturn();
 assert.equal(snap().state.units.find(u=>u.slot===93).alive,false);
-assert.deepEqual(impacts(),[baseline[0]+2,baseline[1]+2]);
+assert.deepEqual(impacts(),[0,2]);
 assert(cueStarts('explosion_02').every(v=>!v.loop&&v.stopped));
 assert.equal(music().length,0);assert.deepEqual([...missing],[]);
-// An unchanged result or a muted hit must not fire on the next update.
+// An unchanged result or a muted knockout must not fire on the next update.
 const bank=new win.GundamWingAudioBank200.SoundBank200(win.SOURCE_AUDIO89,win.SOURCE_PCM90);
 const router=new win.GundamWingAudio201.WingSound201(bank);router.startOnGesture();
 const emit=result=>router.update({scene:'BATTLE',frame:149,result},{});
 emit({botDelta:0,playerDelta:0});
-const muted={playerDelta:-1};router.mute(true);emit(muted);router.mute(false);emit(muted);
-assert.deepEqual(impacts(),[baseline[0]+2,baseline[1]+2]);
-console.log('PASS animated S1/S2, one-shot damage and KO cues, three blasts, colored slide and grid return');
+const muted={playerDelta:-2,playerNeutralized:true};router.mute(true);emit(muted);router.mute(false);emit(muted);
+assert.deepEqual(impacts(),[0,2]);
+console.log('PASS animated S1/S2, no explosions on armor loss, one sound per knockout, three blasts, colored slide and grid return');
 }
 run(false);
 run(true);
