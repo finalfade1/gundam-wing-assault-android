@@ -7,6 +7,10 @@
 <p align="center">CP209 &nbsp; · &nbsp; Android 8.0+ &nbsp; · &nbsp; Offline &nbsp; · &nbsp; Touch controls</p>
 
 <p align="center">
+  <a href="https://github.com/finalfade1/gundam-wing-assault-android/releases"><img src="https://raw.githubusercontent.com/finalfade1/gundam-wing-assault-android/apk-stats/downloads.svg" height="26" alt="APK downloads across public releases"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/finalfade1/gundam-wing-assault-android/releases/download/cp209/Gundam-CP209.apk"><img src="docs/cp209/download.svg" alt="Download the Android APK, 36.4 MB" width="238"></a>
   &nbsp;
   <a href="https://ko-fi.com/finalfade1"><img src="docs/cp209/coffee.svg" alt="Buy FinalFade1 a coffee on Ko-fi" width="184"></a>
