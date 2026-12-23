@@ -1,5 +1,0 @@
-on exitFrame
-  [  0] pusharglistnoret 0 ...................... <>
-  [  2] extcall 6 ............................... showAll()
-  [  4] ret
-end

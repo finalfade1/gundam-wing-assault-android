@@ -1,3 +1,0 @@
-on exitFrame
-  startTimer()
-end

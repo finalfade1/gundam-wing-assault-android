@@ -1,5 +1,0 @@
-on exitFrame
-  [  0] pusharglistnoret 0 ...................... <>
-  [  2] extcall 147 ............................. startTimer()
-  [  5] ret
-end

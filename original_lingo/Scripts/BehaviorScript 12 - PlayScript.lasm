@@ -1,6 +1,0 @@
-on mouseUp
-  [  0] pushcons 0 .............................. <"grid">
-  [  2] pusharglistnoret 1 ...................... <"grid">
-  [  4] extcall 20 .............................. go("grid")
-  [  6] ret
-end
